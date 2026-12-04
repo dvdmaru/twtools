@@ -1633,6 +1633,9 @@
             });
             setCaptions(nextC);
             setCaptionMeta(nextM);
+          } else {
+            // 2026-12-04：撞 Gemini 花費上限時原本默默沒反應；改成顯示 worker 回的中文原因
+            alert('文案生成失敗：' + (data.error || `HTTP ${res.status}，沒有拿到文案`));
           }
         } catch (err) {
           console.error('Generate captions error:', err);
