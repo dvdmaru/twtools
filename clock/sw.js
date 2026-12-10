@@ -1,6 +1,6 @@
 /* 網路優先（network-first）的 service worker。
    線上時永遠拿最新版（避免部署後看到舊版），離線時用上次快取續用。*/
-const CACHE = "flipclock-v1";
+const CACHE = "flipclock-v2";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -14,6 +14,8 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
+  // 背景音樂（每首約 3 MB）不進快取，也不攔分段請求（Range），交給瀏覽器直接抓
+  if (e.request.headers.has("range") || new URL(e.request.url).pathname.includes("/music/")) return;
   e.respondWith(
     fetch(e.request)
       .then(res => {

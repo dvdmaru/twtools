@@ -227,6 +227,12 @@
   .preset-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
   .group-title{font-size:12px; letter-spacing:.12em; color:var(--muted); text-transform:uppercase; font-weight:700; margin:22px 0 2px}
   .file-name{font-size:12.5px; color:var(--accent); margin-top:8px; word-break:break-all}
+  /* 背景音樂 */
+  .iconbtn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+  .music-now{font-size:13px; color:var(--accent); margin-top:10px; line-height:1.5}
+  a.btn{text-decoration:none}
+  .field .hint a{color:var(--accent)}
+  #musicVol{flex:1 1 auto; max-width:200px; accent-color:var(--accent)}
 
   /* ============================ 資訊抽屜（左側） ============================ */
   .panel.left{right:auto; left:0; border-left:0; border-right:1px solid var(--line); transform:translateX(-100%)}
@@ -307,6 +313,14 @@
     .flip-clock .colon{display:none}
     .controls{padding:12px}
     .tab{padding:7px 13px; font-size:14px}
+    /* 右上四顆鍵（曆 ♪ ⚙ ⛶）在窄螢幕縮小，避免擠出畫面 */
+    .right-btns{gap:6px}
+    .iconbtn{width:38px; height:38px; font-size:17px}
+  }
+  @media (max-width:360px) and (orientation:portrait){
+    .tab{padding:7px 11px}
+    .right-btns{gap:4px}
+    .iconbtn{width:34px; height:34px; font-size:16px}
   }
   /* 尊重系統「減少動態效果」設定 */
   @media (prefers-reduced-motion:reduce){
@@ -341,6 +355,7 @@
     </div>
     <div class="right-btns">
       <button class="iconbtn" id="infoBtn" title="黃曆 / 節氣 / 日出 / 世界時區 (I)">曆</button>
+      <button class="iconbtn" id="musicBtn" title="背景音樂 (M)" aria-label="背景音樂" aria-pressed="false">♪</button>
       <button class="iconbtn" id="settingsBtn" title="設定 (S)">⚙</button>
       <button class="iconbtn" id="fsBtn" title="全螢幕 (F)">⛶</button>
     </div>
@@ -461,6 +476,22 @@
         <div class="hint">每到整點自動響。開啟「報出點數」會依小時敲對應次數（12 小時制，如下午 3 點敲 3 響）。瀏覽器需在頁面點過一次才允許發聲。</div>
       </div>
 
+      <div class="group-title">背景音樂</div>
+      <div class="field">
+        <div class="field-row"><label>播放背景音樂</label>
+          <span class="switch"><input type="checkbox" id="musicOn"><span class="slider"></span></span>
+        </div>
+        <div class="music-now" id="musicNow">未開啟</div>
+        <div class="preset-row">
+          <button class="btn" id="musicNext">下一首</button>
+          <a class="btn" id="musicYt" href="https://www.youtube.com/@duskquiet" target="_blank" rel="noopener">在 YouTube 聽 1 小時版</a>
+        </div>
+        <div class="field-row" id="musicVolRow" style="margin-top:14px"><label for="musicVol">音量</label>
+          <input type="range" id="musicVol" min="0" max="100" step="1">
+        </div>
+        <div class="hint">10 首適合工作、讀書的純音樂，隨機輪播，預設關閉。音樂來自我們的 YouTube 頻道 <a href="https://www.youtube.com/@duskquiet" target="_blank" rel="noopener">Duskquiet</a>。</div>
+      </div>
+
       <div class="group-title">倒數目標</div>
       <div class="field">
         <div class="field-row"><label>目標時間</label></div>
@@ -499,7 +530,7 @@
       <div class="group-title">關於</div>
       <div class="field" style="border-bottom:0">
         <div class="hint">
-          快捷鍵：F 全螢幕 · S 設定 · 空白鍵 碼錶開始/暫停。<br>
+          快捷鍵：F 全螢幕 · S 設定 · M 背景音樂 · 空白鍵 碼錶開始/暫停。<br>
           全螢幕後靜置數秒會自動隱藏控制列，當作螢幕保護程式使用。
         </div>
       </div>
@@ -545,6 +576,7 @@ const state = {
   showSec:true, showDate:true, showLunar:true, blink:false,
   showTerm:false, showSun:false,
   chime:false, chimeSound:"bell", chimeStrike:false,
+  music:false, musicVol:60,
   cdTarget:null, cdName:"", cdDone:false,
   customEnable:false, customBase:null, customActivatedReal:null,
   celebTime:null, celebFired:false,
@@ -1350,6 +1382,7 @@ addEventListener("keydown",e=>{
   if(k==="f") toggleFS();
   else if(k==="s"){ $("panel").classList.contains("open")?closePanel():openPanel(); }
   else if(k==="i"){ infoPanel.classList.contains("open")?closeInfo():openInfo(); }
+  else if(k==="m"){ $("musicBtn").click(); }
   else if(k===" " && state.mode==="stopwatch"){ e.preventDefault(); $("swStart").click(); }
   else if(k==="escape"){ stopCelebration(); closePanel(); closeInfo(); }
 });
@@ -1363,6 +1396,107 @@ poke();
 ["pointerdown","keydown","touchstart"].forEach(ev=>addEventListener(ev,()=>{ if(state.chime) getAudio(); },{passive:true}));
 
 /* ============================================================
+   背景音樂：Duskquiet 頻道的 10 首專注曲（預設關閉，使用者自己開）
+   音檔＝music/<f>.mp3；yt＝該曲 YouTube 1 小時版
+   ============================================================ */
+const MUSIC_TRACKS=[
+  {f:"warm-lofi",        n:"Warm Lofi",         yt:"fs3Bdo-Vgw8"},
+  {f:"deep-drone",       n:"Deep Focus Drone",  yt:"FvIkMutlWSA"},
+  {f:"rain-study",       n:"Rain Study",        yt:"TaiKnWslOwE"},
+  {f:"cafe-jazz",        n:"Cozy Cafe Jazz",    yt:"PGxZeD_i5fQ"},
+  {f:"piano-study",      n:"Piano Study",       yt:"0c36LGxOm6g"},
+  {f:"warm-pad",         n:"Warm Study Pad",    yt:"bbOtr1b2Um8"},
+  {f:"lofi-study-beats", n:"Lofi Study Beats",  yt:"HUlP9I4s7GE"},
+  {f:"sunrise-morning",  n:"Sunrise Morning",   yt:"mLvLNxcuIVw"},
+  {f:"cliffside",        n:"Cinematic Strings", yt:"e7lm17ZDvs0"},
+  {f:"forest-mist",      n:"Forest Mist",       yt:"yQPjr3ol1jE"},
+];
+const bgm=new Audio(); bgm.preload="none";
+let musicOrder=[], musicPos=0, musicFails=0, musicBlocked=false, musicFailed=false;
+function musicShuffle(avoid){
+  const a=MUSIC_TRACKS.map((_,i)=>i);
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  if(avoid!=null && a[0]===avoid) [a[0],a[1]]=[a[1],a[0]];   // 換輪時不要同一首連播
+  musicOrder=a; musicPos=0;
+}
+musicShuffle();
+function musicTrack(){ return MUSIC_TRACKS[musicOrder[musicPos]]; }
+function musicLoad(){
+  const t=musicTrack(); bgm.src="music/"+t.f+".mp3";
+  if("mediaSession" in navigator && window.MediaMetadata){
+    navigator.mediaSession.metadata=new MediaMetadata({title:t.n, artist:"Duskquiet", album:"TWTools 翻頁時鐘",
+      artwork:[{src:"icon-512.png", sizes:"512x512", type:"image/png"}]});
+  }
+  musicUI();
+}
+function musicUI(){
+  const playing=!bgm.paused, t=musicTrack();
+  $("musicBtn").classList.toggle("on",playing);
+  $("musicBtn").setAttribute("aria-pressed",playing?"true":"false");
+  $("musicOn").checked=state.music;
+  $("musicNow").textContent = playing ? "♪ 正在播放："+t.n+" — Duskquiet"
+    : (state.music && musicBlocked) ? "點一下畫面任一處就開始播放"
+    : state.music ? "載入中…"
+    : musicFailed ? "音樂載入失敗，請檢查網路後再試" : "未開啟";
+  $("musicYt").href = bgm.src ? "https://www.youtube.com/watch?v="+t.yt : "https://www.youtube.com/@duskquiet";
+}
+function musicPlay(){
+  if(!bgm.src) musicLoad();
+  bgm.volume=state.musicVol/100;
+  const p=bgm.play();
+  if(p) p.then(()=>{ musicBlocked=false; musicUI(); })
+         .catch(err=>{ if(err && err.name==="NotAllowedError"){ musicBlocked=true; } musicUI(); });
+  musicUI();
+}
+function setMusic(on,how){
+  state.music=on; save();
+  musicFailed=false;
+  if(on){ musicFails=0; musicPlay(); } else { musicBlocked=false; bgm.pause(); musicUI(); }
+  try{ gtag("event","clock_music",{music_action:on?"on":"off", music_via:how}); }catch(e){}
+}
+function musicNext(){
+  const last=musicOrder[musicPos];
+  if(++musicPos>=musicOrder.length) musicShuffle(last);
+  musicLoad();
+  if(state.music) musicPlay();
+}
+bgm.addEventListener("ended",()=>{ musicFails=0; musicNext(); });
+bgm.addEventListener("playing",()=>{ musicFails=0; musicBlocked=false; musicUI(); });
+bgm.addEventListener("pause",musicUI);
+bgm.addEventListener("error",()=>{
+  if(!state.music || !bgm.src) return;
+  if(++musicFails>=MUSIC_TRACKS.length){   // 全部載不到（例如離線）：關掉、說清楚，不無限重試
+    state.music=false; musicFailed=true; save();
+    bgm.pause(); bgm.removeAttribute("src"); bgm.load();   // 真的停下來，♪ 鍵才不會還亮著
+    musicUI(); return;
+  }
+  musicNext();
+});
+$("musicBtn").addEventListener("click",()=>setMusic(bgm.paused,"button"));
+$("musicOn").addEventListener("change",e=>setMusic(e.target.checked,"settings"));
+$("musicNext").addEventListener("click",()=>{ musicNext(); try{ gtag("event","clock_music",{music_action:"next"}); }catch(e){} });
+$("musicYt").addEventListener("click",()=>{ try{ gtag("event","clock_music",{music_action:"youtube", music_track:musicTrack().f}); }catch(e){} });
+$("musicVol").value=state.musicVol;
+$("musicVol").addEventListener("input",e=>{ state.musicVol=+e.target.value; bgm.volume=state.musicVol/100; save(); });
+// iPhone／iPad 的網頁不能調音量（只能用實體音量鍵），偵測到就把音量列藏起來
+bgm.volume=0.5; if(Math.abs(bgm.volume-0.5)>0.01) $("musicVolRow").style.display="none";
+if("mediaSession" in navigator){
+  try{
+    navigator.mediaSession.setActionHandler("play",()=>setMusic(true,"media-key"));
+    navigator.mediaSession.setActionHandler("pause",()=>setMusic(false,"media-key"));
+    navigator.mediaSession.setActionHandler("nexttrack",musicNext);
+  }catch(e){}
+}
+// 上次開著音樂：瀏覽器不准一打開就出聲，被擋時等使用者第一次點畫面再接著播
+// （點的是 ♪ 鍵／音樂開關或按 M 時交給它們自己處理，避免一按就播又被切掉）
+function musicResumeOnGesture(e){
+  if(!state.music || !musicBlocked) return;
+  if(e.type==="keydown" ? e.key.toLowerCase()==="m" : (e.target.closest && e.target.closest("#musicBtn,#musicOn"))) return;
+  musicPlay();
+}
+["pointerdown","keydown"].forEach(ev=>addEventListener(ev,musicResumeOnGesture,{passive:true}));
+
+/* ============================================================
    啟動
    ============================================================ */
 // 啟動守門：已過期的倒數不要在 reload 時重播慶祝（只在實際走到零那刻觸發）
@@ -1374,6 +1508,7 @@ if(state.celebTime) $("celebTime").value=localDTValue(state.celebTime);
 applyAll();
 resizeFW();
 loop();
+if(state.music) musicPlay(); else musicUI();
 
 // PWA：可安裝 / 加到主畫面 / 離線（僅 http(s) 下註冊，file:// 直接略過）
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
