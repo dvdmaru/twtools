@@ -486,9 +486,10 @@
           <button class="btn" id="musicNext">下一首</button>
           <a class="btn" id="musicYt" href="https://www.youtube.com/@duskquiet" target="_blank" rel="noopener">在 YouTube 聽 1 小時版</a>
         </div>
-        <div class="field-row" id="musicVolRow" style="margin-top:14px"><label for="musicVol">音量</label>
-          <input type="range" id="musicVol" min="0" max="100" step="1">
+        <div class="field-row" id="musicVolRow" style="margin-top:14px"><label for="musicVol">音樂音量</label>
+          <input type="range" id="musicVol" min="0" max="100" step="1" aria-label="音樂音量">
         </div>
+        <div class="hint">只調背景音樂；整點報時維持原本音量。</div>
         <div class="hint">10 首適合工作、讀書的純音樂，隨機輪播，預設關閉。音樂來自我們的 YouTube 頻道 <a href="https://www.youtube.com/@duskquiet" target="_blank" rel="noopener">Duskquiet</a>。</div>
       </div>
 
@@ -576,7 +577,7 @@ const state = {
   showSec:true, showDate:true, showLunar:true, blink:false,
   showTerm:false, showSun:false,
   chime:false, chimeSound:"bell", chimeStrike:false,
-  music:false, musicVol:60,
+  music:false, musicVol:50,
   cdTarget:null, cdName:"", cdDone:false,
   customEnable:false, customBase:null, customActivatedReal:null,
   celebTime:null, celebFired:false,
@@ -1440,9 +1441,29 @@ function musicUI(){
     : musicFailed ? "音樂載入失敗，請檢查網路後再試" : "未開啟";
   $("musicYt").href = bgm.src ? "https://www.youtube.com/watch?v="+t.yt : "https://www.youtube.com/@duskquiet";
 }
+/* 音樂音量：bgm → musicGain → 喇叭（與整點報時共用 audioCtx，但報時直接接喇叭、不經過 musicGain）
+   iPhone／iPad 不准網頁改 <audio>.volume，所以音量一律走 GainNode；滑桿用平方曲線，拉一半≈−12 dB */
+let musicGain=null;
+function musicLevel(){ const v=state.musicVol/100; return v*v; }
+function musicWire(){
+  if(musicGain) return true;
+  const ac=getAudio(); if(!ac) return false;
+  try{
+    const src=ac.createMediaElementSource(bgm);
+    musicGain=ac.createGain(); musicGain.gain.value=musicLevel();
+    src.connect(musicGain).connect(ac.destination);
+    bgm.volume=1;
+    return true;
+  }catch(e){ musicGain=null; return false; }
+}
+function musicApplyVol(){
+  if(musicGain) musicGain.gain.setTargetAtTime(musicLevel(), musicGain.context.currentTime, 0.05);
+  else bgm.volume=musicLevel();   // 沒有 Web Audio 的瀏覽器退回元素音量
+}
 function musicPlay(){
   if(!bgm.src) musicLoad();
-  bgm.volume=state.musicVol/100;
+  if(!musicWire()) bgm.volume=musicLevel();
+  else getAudio();   // 確保 audioCtx 在跑（被擋時等手勢再恢復）
   const p=bgm.play();
   if(p) p.then(()=>{ musicBlocked=false; musicUI(); })
          .catch(err=>{ if(err && err.name==="NotAllowedError"){ musicBlocked=true; } musicUI(); });
@@ -1477,9 +1498,11 @@ $("musicOn").addEventListener("change",e=>setMusic(e.target.checked,"settings"))
 $("musicNext").addEventListener("click",()=>{ musicNext(); try{ gtag("event","clock_music",{music_action:"next"}); }catch(e){} });
 $("musicYt").addEventListener("click",()=>{ try{ gtag("event","clock_music",{music_action:"youtube", music_track:musicTrack().f}); }catch(e){} });
 $("musicVol").value=state.musicVol;
-$("musicVol").addEventListener("input",e=>{ state.musicVol=+e.target.value; bgm.volume=state.musicVol/100; save(); });
-// iPhone／iPad 的網頁不能調音量（只能用實體音量鍵），偵測到就把音量列藏起來
-bgm.volume=0.5; if(Math.abs(bgm.volume-0.5)>0.01) $("musicVolRow").style.display="none";
+$("musicVol").addEventListener("input",e=>{ state.musicVol=+e.target.value; musicApplyVol(); save(); });
+// iPhone 鎖屏／切到別的 App 回來時 audioCtx 會被暫停，音樂會變成無聲：回到前景就恢復
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible" && state.music && audioCtx && audioCtx.state!=="running") audioCtx.resume().catch(()=>{});
+});
 if("mediaSession" in navigator){
   try{
     navigator.mediaSession.setActionHandler("play",()=>setMusic(true,"media-key"));
@@ -1490,6 +1513,7 @@ if("mediaSession" in navigator){
 // 上次開著音樂：瀏覽器不准一打開就出聲，被擋時等使用者第一次點畫面再接著播
 // （點的是 ♪ 鍵／音樂開關或按 M 時交給它們自己處理，避免一按就播又被切掉）
 function musicResumeOnGesture(e){
+  if(state.music && musicGain && audioCtx && audioCtx.state!=="running") audioCtx.resume().catch(()=>{});
   if(!state.music || !musicBlocked) return;
   if(e.type==="keydown" ? e.key.toLowerCase()==="m" : (e.target.closest && e.target.closest("#musicBtn,#musicOn"))) return;
   musicPlay();
