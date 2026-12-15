@@ -1,0 +1,563 @@
+<!DOCTYPE html><html lang="zh-TW"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><script>(function(){try{var s=localStorage.getItem('tw-sidebar-collapsed');var c=s===null?false:s==='1';if(c){document.documentElement.classList.add('sidebar-collapsed');}}catch(e){}})();</script><title>水庫水位、有效蓄水量和蓄水率怎麼看？用翡翠、曾文水庫讀懂水情 | TWTools</title><meta name="description" content="水位、有效蓄水量、蓄水率回答的是三個不同的問題。本文用翡翠與曾文水庫示範怎麼讀官方資料、怎麼核對資料時間，以及哪些決定不能只靠一個百分比。"><link rel="canonical" href="https://twtools.cc/blog/reservoir-level-storage-percentage-taiwan/"><link rel="icon" href="/favicon.png" type="image/png"><!-- RSS auto-discovery (Phase 1 Round 1 Task E) --><link rel="alternate" type="application/rss+xml" title="TWTools · Blog" href="/blog/rss.xml"><!-- Preconnect to critical third-party origins --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://www.googletagmanager.com"><!-- 2026-10-10 字重減重 10→8：去 Serif 500（0 用）、Mono 500（1 用→400）；Sans 300 保留（首頁 hero .accent 與放鬆頁副標是刻意的細體，拿掉會變常規字重）。每個 Noto 字重的 CSS 約 127KB raw。 --><!-- 2026-10-11 評估過字型自架（@fontsource 可變字重放 public/fonts，commit 7ced834）後回退：這頁本來就要抓 44 片／2.7MB 切片，
+       自架沒少 bytes，卻把它搬到 twtools.cc 同一條連線，把 island 的 JS chunk 餓到 55 秒才載完（DCL 3.3s→51.9s）。
+       GitHub Pages 自架不划算；要再減只能減字重或改設計。紀錄見 CoWork/Charlie/2026-10-10/twtools-review/README.md。 --><!-- Google Fonts: Noto Sans TC (UI/body) + Noto Serif TC (Hero/h2/編輯感) + JetBrains Mono (eyebrow/編號/mono 標籤) --><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400&display=swap"></noscript><!-- Open Graph --><meta property="og:type" content="article"><meta property="og:url" content="https://twtools.cc/blog/reservoir-level-storage-percentage-taiwan/"><meta property="og:title" content="水庫水位、有效蓄水量和蓄水率怎麼看？用翡翠、曾文水庫讀懂水情 | TWTools"><meta property="og:description" content="水位、有效蓄水量、蓄水率回答的是三個不同的問題。本文用翡翠與曾文水庫示範怎麼讀官方資料、怎麼核對資料時間，以及哪些決定不能只靠一個百分比。"><meta property="og:image" content="https://twtools.cc/blog-images/reservoir-level-storage-percentage-taiwan-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="水庫水位、有效蓄水量和蓄水率怎麼看？用翡翠、曾文水庫讀懂水情"><meta property="og:locale" content="zh_TW"><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="水庫水位、有效蓄水量和蓄水率怎麼看？用翡翠、曾文水庫讀懂水情 | TWTools"><meta name="twitter:description" content="水位、有效蓄水量、蓄水率回答的是三個不同的問題。本文用翡翠與曾文水庫示範怎麼讀官方資料、怎麼核對資料時間，以及哪些決定不能只靠一個百分比。"><meta name="twitter:image" content="https://twtools.cc/blog-images/reservoir-level-storage-percentage-taiwan-cover.jpg"><!-- Site-wide Organization JSON-LD(GEO/E-E-A-T signal, brand=schema source) --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TWTools","alternateName":["打工牛馬的線上工具箱","TWTools.cc"],"url":"https://twtools.cc/","logo":{"@type":"ImageObject","url":"https://twtools.cc/logo-full.png","width":363,"height":100},"sameAs":["https://github.com/dvdmaru","https://dvdmaru.substack.com","https://aire.twtools.cc"]}</script><!-- Google Analytics (async, non-blocking) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-0WTK2LJFTY"></script><script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    // 內部流量標記（2026-10-10）：開任何頁加 ?internal=1 會把本瀏覽器記成內部（?internal=0 取消），
+    // 之後所有事件帶 traffic_type=internal；GA4 後台「內部流量」資料篩選器啟用後就會排除。
+    // 用途＝Charlie 自己的裝置 + 我們用真瀏覽器驗頁面時的流量，不再灌進使用數據。
+    var twInternal = false;
+    try {
+      var twQ = new URLSearchParams(location.search).get('internal');
+      if (twQ === '1') localStorage.setItem('tw_internal', '1');
+      else if (twQ === '0') localStorage.removeItem('tw_internal');
+      twInternal = localStorage.getItem('tw_internal') === '1';
+    } catch (e) {}
+    gtag('config', 'G-0WTK2LJFTY', twInternal ? { traffic_type: 'internal' } : {});
+    // 全站工具內互動事件（2026-09-27）：一個事件名 tool_action，三個參數 tool／action／label，
+    // GA4 後台把三者註冊成事件範圍自訂維度即可分組看。React island 走 src/lib/track.js，inline script 直接呼叫 window.twTrack。
+    // 只在「離散動作」呼叫（按鈕、切 tab、選單改變），不要綁在每次打字上。
+    window.twTrack = function (tool, action, label, extra) {
+      try {
+        if (typeof gtag !== 'function') return;
+        var t = tool || (location.pathname.split('/').filter(Boolean)[0] || 'home');
+        var p = { tool: t, action: String(action || ''), label: label == null ? '' : String(label).slice(0, 100) };
+        if (extra && typeof extra === 'object') for (var k in extra) if (p[k] === undefined) p[k] = extra[k];
+        gtag('event', 'tool_action', p);
+      } catch (e) {}
+    };
+  </script><!-- Light mode only: remove dark class if present --><script>
+    document.documentElement.classList.remove('dark');
+  </script><!-- Tailwind：2026-10-10 起改 build-time（tailwind.config.cjs＋src/styles/tailwind.css），不再載 cdn.tailwindcss.com；
+       theme（brand／warm／accent 色票、darkMode class、typography plugin）原樣搬到 tailwind.config.cjs。 --><!-- Base styles + Theme CSS variables --><style>
+    body {
+      font-family: 'Noto Sans TC', -apple-system, 'PingFang TC', system-ui, sans-serif;
+      font-feature-settings: "palt" 1;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { loading: lazy; }
+    html { scroll-behavior: smooth; }
+
+    /* Lottery number grid */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+      gap: 5px;
+    }
+    @media (min-width: 640px) {
+      .num-grid {
+        grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+        gap: 6px;
+      }
+    }
+
+    /* Light-only — CSS variables for Morandi Warm 莫蘭迪柔粉底 */
+    :root {
+      --tw-page-bg: #faefee;
+      --tw-text-primary: #201914;
+      --tw-text-secondary: #5a4845;
+      --tw-text-muted: #786866;
+      --tw-surface: #fffbfa;
+      --tw-surface-hover: #f2e4e3;
+      --tw-border: #e5d3d1;
+      --tw-brand-text: #935e5c;
+      --tw-brand-accent: #7e5400;
+      --tw-hero-color: #7c4241;
+    }
+
+    body {
+      background-color: var(--tw-page-bg);
+      color: var(--tw-text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+  </style><link rel="stylesheet" href="/_assets/BaseLayout.lBJRRmsJ.css">
+<style>.db-callout[data-astro-cid-lqth5lif]{display:flex;align-items:center;gap:12px;border:1.5px solid var(--tw-hero-color);background:var(--tw-surface);padding:12px 16px;margin:0 0 20px;text-decoration:none;color:inherit;transition:transform .15s ease}.db-callout[data-astro-cid-lqth5lif]:hover{transform:translateY(-1px)}.db-callout-icon[data-astro-cid-lqth5lif]{font-size:22px;flex-shrink:0}.db-callout-text[data-astro-cid-lqth5lif]{display:flex;flex-direction:column;gap:1px;min-width:0}.db-callout-text[data-astro-cid-lqth5lif] strong[data-astro-cid-lqth5lif]{font-size:15px}.db-callout-text[data-astro-cid-lqth5lif] span[data-astro-cid-lqth5lif]{font-size:12.5px;color:var(--tw-text-secondary);line-height:1.5}.db-callout-go[data-astro-cid-lqth5lif]{margin-left:auto;flex-shrink:0;font-size:12px;color:var(--tw-hero-color);border:1px solid var(--tw-hero-color);padding:5px 10px;white-space:nowrap}
+.sb-group-toggle{cursor:pointer;background:transparent;border:0}.sb-group-chev{display:inline-block;font-size:.9rem;line-height:1;transition:transform .15s ease}.sb-group-toggle[aria-expanded=true] .sb-group-chev{transform:rotate(90deg)}.sb-group-toggle:focus-visible{outline:2px solid var(--tw-brand-accent);outline-offset:-2px}@media(min-width:768px){html.sidebar-collapsed [data-sidebar-panel] [data-group-items][hidden]{display:block}}@media(prefers-reduced-motion:reduce){.sb-group-chev{transition:none}}
+</style></head> <body class="min-h-screen paper-noise">   <button id="sidebar-hamburger" class="fixed top-3 left-3 z-50 md:hidden p-2 rounded-lg" style="background:var(--tw-surface);color:var(--tw-text-primary)">☰</button>  <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 z-30 md:hidden hidden"></div>  <aside id="sidebar-panel" data-sidebar-panel class="fixed top-0 left-0 h-full w-56 z-40 flex flex-col border-r transition-transform -translate-x-full md:translate-x-0" style="background:var(--tw-page-bg);border-color:var(--tw-border)"> <!-- Logo --> <div data-sidebar-logo class="p-4 border-b flex items-center justify-between" style="border-color:var(--tw-border)"> <a href="/" class="flex items-center no-underline"> <img src="/logo-icon-128.png" width="128" height="128" alt="TWTools" class="w-7 h-7 rounded-lg"> <span data-sidebar-brand class="text-sm font-bold ml-1.5" style="color:var(--tw-brand-accent)">TWTools</span> </a> <button id="sidebar-close" class="md:hidden text-lg leading-none" style="color:var(--tw-text-muted)">✕</button> </div> <!-- 桌機收合鈕（手機由漢堡鈕負責，此鈕於 <768px 隱藏） --> <button type="button" data-sidebar-toggle aria-controls="sidebar-panel" aria-expanded="true" class="w-full items-center justify-center py-2 border-b text-xs" style="border-color:var(--tw-border);color:var(--tw-text-muted)"> <span class="chev inline-block leading-none">«</span> <span data-sidebar-label class="ml-1.5">收合側欄</span> </button> <!-- Nav items grouped by category --> <nav data-sidebar-nav class="flex-1 py-2 overflow-y-auto"> <div> <button type="button" data-sidebar-group data-group-toggle="disaster" data-current="true" aria-expanded="true" aria-controls="sb-group-disaster" class="sb-group-toggle w-full px-4 pt-4 pb-1 text-xs font-semibold tracking-wide flex items-center justify-between text-left" style="color:var(--tw-text-muted);opacity:0.7"> <span>防災即時</span> <span class="sb-group-chev" aria-hidden="true">›</span> </button> <div id="sb-group-disaster" data-group-items> <a href="/typhoon/" data-sidebar-item title="颱風停班停課" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🌀</span> <span data-sidebar-label>颱風停班停課</span> </a><a href="/rain/" data-sidebar-item title="即時雨量" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">☔</span> <span data-sidebar-label>即時雨量</span> </a><a href="/dashboard/" data-sidebar-item title="防災儀表板" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🛡️</span> <span data-sidebar-label>防災儀表板</span> </a><a href="/reservoir/" data-sidebar-item title="水庫即時水情" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">💧</span> <span data-sidebar-label>水庫即時水情</span> </a><a href="/dingfengbo/" data-sidebar-item title="定風波 風雨時間軸" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🌧️</span> <span data-sidebar-label>定風波 風雨時間軸</span> </a><a href="/alerts/" data-sidebar-item title="災害即時告警" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🚨</span> <span data-sidebar-label>災害即時告警</span> </a><a href="/dashboard/wall/" data-sidebar-item title="颱風直播牆" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📡</span> <span data-sidebar-label>颱風直播牆</span> </a> </div> </div><div> <button type="button" data-sidebar-group data-group-toggle="life" data-current="false" aria-expanded="false" aria-controls="sb-group-life" class="sb-group-toggle w-full px-4 pt-4 pb-1 text-xs font-semibold tracking-wide flex items-center justify-between text-left" style="color:var(--tw-text-muted);opacity:0.7"> <span>生活查詢</span> <span class="sb-group-chev" aria-hidden="true">›</span> </button> <div id="sb-group-life" data-group-items hidden> <a href="/address/" data-sidebar-item title="地址中譯英" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🌐</span> <span data-sidebar-label>地址中譯英</span> </a><a href="/drone/" data-sidebar-item title="無人機管制區查詢" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🛸</span> <span data-sidebar-label>無人機管制區查詢</span> </a><a href="/lottery/" data-sidebar-item title="台灣彩券" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🎰</span> <span data-sidebar-label>台灣彩券</span> </a><a href="/lunar/" data-sidebar-item title="農曆國曆" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🌙</span> <span data-sidebar-label>農曆國曆</span> </a><a href="/postal/" data-sidebar-item title="郵遞區號" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📮</span> <span data-sidebar-label>郵遞區號</span> </a><a href="/clock/" data-sidebar-item title="翻頁時鐘" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🕐</span> <span data-sidebar-label>翻頁時鐘</span> </a><a href="/solar-terms/" data-sidebar-item title="二十四節氣" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">☀️</span> <span data-sidebar-label>二十四節氣</span> </a><a href="/currency/" data-sidebar-item title="匯率換算" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">💱</span> <span data-sidebar-label>匯率換算</span> </a><a href="/codex-reset/" data-sidebar-item title="Codex 額度重置監看" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🔄</span> <span data-sidebar-label>Codex 額度重置監看</span> </a> </div> </div><div> <button type="button" data-sidebar-group data-group-toggle="docs" data-current="false" aria-expanded="false" aria-controls="sb-group-docs" class="sb-group-toggle w-full px-4 pt-4 pb-1 text-xs font-semibold tracking-wide flex items-center justify-between text-left" style="color:var(--tw-text-muted);opacity:0.7"> <span>文件與計算</span> <span class="sb-group-chev" aria-hidden="true">›</span> </button> <div id="sb-group-docs" data-group-items hidden> <a href="/proofread/" data-sidebar-item title="錯別字檢查" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">✍️</span> <span data-sidebar-label>錯別字檢查</span> </a><a href="/image/" data-sidebar-item title="圖片工具" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🖼️</span> <span data-sidebar-label>圖片工具</span> </a><a href="/pdf/" data-sidebar-item title="PDF 工具" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📄</span> <span data-sidebar-label>PDF 工具</span> </a><a href="/datecalc/" data-sidebar-item title="日期計算器" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📅</span> <span data-sidebar-label>日期計算器</span> </a><a href="/countdown/" data-sidebar-item title="倒數計時器" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">⏳</span> <span data-sidebar-label>倒數計時器</span> </a><a href="/unit/" data-sidebar-item title="單位換算" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📏</span> <span data-sidebar-label>單位換算</span> </a> </div> </div><div> <button type="button" data-sidebar-group data-group-toggle="learn" data-current="false" aria-expanded="false" aria-controls="sb-group-learn" class="sb-group-toggle w-full px-4 pt-4 pb-1 text-xs font-semibold tracking-wide flex items-center justify-between text-left" style="color:var(--tw-text-muted);opacity:0.7"> <span>學習與檢測</span> <span class="sb-group-chev" aria-hidden="true">›</span> </button> <div id="sb-group-learn" data-group-items hidden> <a href="/seo/" data-sidebar-item title="SEO/GEO/AEO" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📊</span> <span data-sidebar-label>SEO/GEO/AEO</span> </a><a href="/vocabulary/" data-sidebar-item title="英文單字片語" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🎓</span> <span data-sidebar-label>英文單字片語</span> </a> </div> </div><div> <button type="button" data-sidebar-group data-group-toggle="relax" data-current="false" aria-expanded="false" aria-controls="sb-group-relax" class="sb-group-toggle w-full px-4 pt-4 pb-1 text-xs font-semibold tracking-wide flex items-center justify-between text-left" style="color:var(--tw-text-muted);opacity:0.7"> <span>放鬆小站</span> <span class="sb-group-chev" aria-hidden="true">›</span> </button> <div id="sb-group-relax" data-group-items hidden> <a href="/where-today/" data-sidebar-item title="今天在哪裡？" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📍</span> <span data-sidebar-label>今天在哪裡？</span> </a><a href="/bee/" data-sidebar-item title="小蜜蜂" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🐝</span> <span data-sidebar-label>小蜜蜂</span> </a><a href="/midnight/" data-sidebar-item title="深夜宵夜所" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🌙</span> <span data-sidebar-label>深夜宵夜所</span> </a><a href="/woodenfish/" data-sidebar-item title="電子木魚" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🪵</span> <span data-sidebar-label>電子木魚</span> </a><a href="/breathe/" data-sidebar-item title="一起喘口氣" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">😮‍💨</span> <span data-sidebar-label>一起喘口氣</span> </a><a href="/invaders/" data-sidebar-item title="太空侵略者" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">👾</span> <span data-sidebar-label>太空侵略者</span> </a><a href="/sand/" data-sidebar-item title="指尖流沙" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">⌛</span> <span data-sidebar-label>指尖流沙</span> </a><a href="/moyu/" data-sidebar-item title="摸魚螢幕" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🐟</span> <span data-sidebar-label>摸魚螢幕</span> </a><a href="/coin/" data-sidebar-item title="別糾結" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🪙</span> <span data-sidebar-label>別糾結</span> </a><a href="/crab/" data-sidebar-item title="打螃蟹" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🦀</span> <span data-sidebar-label>打螃蟹</span> </a> </div> </div><div> <button type="button" data-sidebar-group data-group-toggle="records" data-current="false" aria-expanded="false" aria-controls="sb-group-records" class="sb-group-toggle w-full px-4 pt-4 pb-1 text-xs font-semibold tracking-wide flex items-center justify-between text-left" style="color:var(--tw-text-muted);opacity:0.7"> <span>公共紀錄</span> <span class="sb-group-chev" aria-hidden="true">›</span> </button> <div id="sb-group-records" data-group-items hidden> <a href="/council/" data-sidebar-item title="議員任內紀錄" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🏛️</span> <span data-sidebar-label>議員任內紀錄</span> </a><a href="/elections/" data-sidebar-item title="選舉結果存檔" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🗳️</span> <span data-sidebar-label>選舉結果存檔</span> </a> </div> </div><div> <div data-sidebar-group class="px-4 pt-4 pb-1 text-xs font-semibold tracking-wide" style="color:var(--tw-text-muted);opacity:0.7">更多</div> <div id="sb-group-more" data-group-items> <a href="/blog/" data-sidebar-item title="知識文章" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline border-r-2" style="background:rgba(107,115,148,0.15);color:var(--tw-brand-accent);border-color:var(--tw-brand-accent)"> <span class="text-base">📝</span> <span data-sidebar-label>知識文章</span> </a> </div> </div>   </nav> <div data-sidebar-footer class="p-3 border-t text-xs text-center space-y-1" style="border-color:var(--tw-border);color:var(--tw-text-muted)"> <div class="flex justify-center gap-3"> <a href="/about/" class="transition-colors hover:opacity-80 no-underline" style="color:var(--tw-brand-accent)">關於</a> <a href="/privacy/" class="transition-colors hover:opacity-80 no-underline" style="color:var(--tw-brand-accent)">隱私權</a> <a href="/terms/" class="transition-colors hover:opacity-80 no-underline" style="color:var(--tw-brand-accent)">條款</a> </div>
+打工牛馬的線上工具箱 © 2026
+</div> </aside>  <main class="flex-1 md:ml-56 p-4 sm:p-6 lg:p-8 min-h-screen" style="background:var(--tw-page-bg)">   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"水庫水位、有效蓄水量和蓄水率怎麼看？用翡翠、曾文水庫讀懂水情","description":"水位、有效蓄水量、蓄水率回答的是三個不同的問題。本文用翡翠與曾文水庫示範怎麼讀官方資料、怎麼核對資料時間，以及哪些決定不能只靠一個百分比。","image":"https://twtools.cc/blog-images/reservoir-level-storage-percentage-taiwan-cover.jpg","datePublished":"2026-12-15T00:00:00+08:00","dateModified":"2026-12-15T00:00:00+08:00","author":{"@type":"Organization","name":"TWTools 編輯部","url":"https://twtools.cc"},"publisher":{"@type":"Organization","name":"TWTools","url":"https://twtools.cc","logo":{"@type":"ImageObject","url":"https://twtools.cc/favicon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://twtools.cc/blog/reservoir-level-storage-percentage-taiwan/"},"inLanguage":"zh-Hant-TW","keywords":"翡翠水庫水位, 曾文水庫水情, 有效蓄水量, 蓄水率怎麼算, 水庫即時水情, 有效容量, 庫容曲線, 水庫水位怎麼看"}</script>  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"水位上升就代表水庫蓄水變多嗎？","acceptedAnswer":{"@type":"Answer","text":"同一座水庫、庫容曲線沒有更新的情況下，水位上升通常對應蓄水量增加，因為庫容曲線是水位與容量的對應。但水位的公尺數不能跨水庫比較，也不能直接換成水量，換算要靠該座水庫自己的庫容曲線。看蓄水量有沒有增加，直接看有效蓄水量比較準確。"}},{"@type":"Question","name":"蓄水率 90% 的水庫，水一定比蓄水率 75% 的水庫多嗎？","acceptedAnswer":{"@type":"Answer","text":"不一定。蓄水率是比例，水量要看有效蓄水量。例如假想的乙庫 3,600 萬立方公尺、有效容量 4,000 萬，蓄水率 90%；甲庫 7,500 萬、有效容量 10,000 萬，蓄水率 75%，甲庫的水量反而比乙庫多。比較水量用有效蓄水量，比較離滿庫的距離才用蓄水率。"}},{"@type":"Question","name":"為什麼曾文水庫的百分比旁邊寫「推算」？","acceptedAnswer":{"@type":"Answer","text":"南區水資源分署的曾文即時水情資料集列的是水位、有效蓄水量與雨量，並沒有直接列蓄水率。TWTools 把逐時有效蓄水量，除以水利署每日營運公布的有效容量，再乘以一百，得到百分比，因此標示為推算。翡翠水庫的百分比則是資料提供單位直接給的值，所以不需要這個標示。"}},{"@type":"Question","name":"頁面顯示尚未取得資料，是不是水庫沒水了？","acceptedAnswer":{"@type":"Answer","text":"不是。尚未取得或無法取得，表示資料沒有成功拿到，不等於 0%，也不代表乾涸。每日營運資料裡沒登打的日期同樣是缺值，不是零。遇到缺值，可以稍後再查，或改看水利署防災資訊網等官方頁面交叉確認。"}},{"@type":"Question","name":"蓄水率低於某個數字，就一定會限水嗎？","acceptedAnswer":{"@type":"Answer","text":"不能這樣推論。水利署南區水資源分署說明，區域供水燈號是綜合河川逕流、蓄水量、用水需求、氣象與未來展望等因素考量，並不是單看一座水庫的某個百分比。要知道自己所在區域的供水狀況，請看供水單位對該區域的公告，以及水利署公布的供水燈號說明。"}},{"@type":"Question","name":"我可以用蓄水率預測水庫會不會放流嗎？","acceptedAnswer":{"@type":"Answer","text":"不建議。放流要查管理機關的通知，不能從蓄水率推測。蓄水率只是了解水庫現況的一項背景資料，不是放流的預告。"}}]}</script> <nav class="max-w-5xl mx-auto px-2 md:px-6 pt-2 pb-4 no-print" aria-label="breadcrumb"> <ol class="flex items-center gap-2 text-sm flex-wrap m-0 p-0 list-none" style="color: var(--tw-text-muted);"> <li><a href="/" class="grow-underline">首頁</a></li> <li><svg aria-hidden="true"
+  class="w-3.5 h-3.5 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</li> <li><a href="/blog/" class="grow-underline">編輯室</a></li> <li><svg aria-hidden="true"
+  class="w-3.5 h-3.5 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</li> <li><span style="color: var(--tw-text-primary);">生活查詢</span></li> </ol> </nav>  <section class="max-w-5xl mx-auto px-2 md:px-6 pb-6"> <div class="article-col"> <div class="flex items-center gap-3 mb-5 flex-wrap"> <span class="brand-dot"></span> <span class="eyebrow">生活查詢</span> <span class="printrule hidden md:inline">|</span> <span class="eyebrow">約 14 分鐘</span> <span class="printrule hidden md:inline">|</span> <span class="updated-pill"><span class="pulse-dot"></span>UPDATED · 2026 / 12 / 15</span> </div> <h1 class="font-serif-tc font-black tracking-cn" style="font-size: clamp(30px, 4.6vw, 52px); line-height: 1.15; color: var(--tw-hero-color); letter-spacing: -0.015em; margin: 0;"> 水庫水位、有效蓄水量和蓄水率怎麼看？用翡翠、曾文水庫讀懂水情 </h1> <p class="font-serif-tc" style="margin: 24px 0 0; font-size: clamp(16px, 1.8vw, 19px); line-height: 1.65; color: var(--tw-text-secondary); font-weight: 400;"> 水位、有效蓄水量、蓄水率回答的是三個不同的問題。本文用翡翠與曾文水庫示範怎麼讀官方資料、怎麼核對資料時間，以及哪些決定不能只靠一個百分比。 </p> <div class="mt-8 pt-6 border-t flex items-center gap-x-6 gap-y-2 flex-wrap text-sm no-print" style="border-color: var(--tw-border); color: var(--tw-text-muted);"> <span class="inline-flex items-center gap-2"> <span class="w-7 h-7 rounded-full grid place-items-center" style="background: var(--tw-hero-color); color: #fffbfa; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 12px;">編</span> <span style="color: var(--tw-text-secondary);">TWTools 編輯部</span> </span> <span class="printrule">|</span> <time datetime="2026-12-15">2026 / 12 / 15</time> <span class="ml-auto inline-flex items-center gap-3">  <button type="button" id="print-link" class="grow-underline inline-flex items-center gap-1.5" style="background: none; border: none; cursor: pointer; color: inherit; padding: 0; font: inherit;"> <svg aria-hidden="true"
+  class="w-3.5 h-3.5 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+  <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+  <rect x="6" y="14" width="12" height="8" rx="1" />
+</svg>
+列印
+</button> </span> </div> </div> </section>  <figure class="max-w-5xl mx-auto px-2 md:px-6 mb-8 figure"> <div class="article-col"> <img src="/blog-images/reservoir-level-storage-percentage-taiwan-cover.jpg" alt="水庫水位、有效蓄水量和蓄水率怎麼看？用翡翠、曾文水庫讀懂水情" class="hero-cover" style="width: 100%; object-fit: cover; background: var(--tw-surface);" loading="eager" fetchpriority="high"> <figcaption><em>水庫水位、有效蓄水量和蓄水率怎麼看？用翡翠、曾文水庫讀懂水情</em> <span class="src">— ILLUSTRATION · TWTOOLS EDITORIAL</span></figcaption> </div> </figure> <article class="max-w-5xl mx-auto px-2 md:px-6 mb-12"> <div class="article-frame"> <aside class="article-margin no-print"> <div class="margin-label">生活查詢 · 2026</div> </aside> <div class="prose-cn"> <!-- TOC --> <details class="toc-block no-print" open> <summary> <div class="toc-head"> <svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" />
+</svg>
+ <span class="eyebrow">CONTENTS · 目次</span> <h3>本文 10 個段落</h3> </div> <svg aria-hidden="true"
+  class="w-4 h-4 toc-chev lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+ </summary> <div class="toc-list"> <ol> <li> <a href="#看到水位-xxx-公尺到底代表水庫還剩多少水"> <span class="toc-num">§ 01</span> <span class="toc-title">看到「水位 XXX 公尺」，到底代表水庫還剩多少水？</span> </a> </li><li> <a href="#蓄水率是怎麼算出來的用兩座假想水庫看清楚"> <span class="toc-num">§ 02</span> <span class="toc-title">蓄水率是怎麼算出來的？用兩座假想水庫看清楚</span> </a> </li><li> <a href="#翡翠和曾文頁面上看到的百分比來源不一樣"> <span class="toc-num">§ 03</span> <span class="toc-title">翡翠和曾文，頁面上看到的百分比來源不一樣</span> </a> </li><li> <a href="#資料時間怎麼核對剛剛更新不等於剛剛測量"> <span class="toc-num">§ 04</span> <span class="toc-title">資料時間怎麼核對？「剛剛更新」不等於「剛剛測量」</span> </a> </li><li> <a href="#蓄水率今天比昨天高-5-個百分點是昨天的雨帶來的嗎"> <span class="toc-num">§ 05</span> <span class="toc-title">蓄水率今天比昨天高 5 個百分點，是昨天的雨帶來的嗎？</span> </a> </li><li> <a href="#不同的決定場景應該查哪裡"> <span class="toc-num">§ 06</span> <span class="toc-title">不同的決定場景，應該查哪裡？</span> </a> </li><li> <a href="#缺值推算與例外讀不到的時候該怎麼辦"> <span class="toc-num">§ 07</span> <span class="toc-title">缺值、推算與例外：讀不到的時候該怎麼辦？</span> </a> </li><li> <a href="#一套可以照著做的查詢步驟"> <span class="toc-num">§ 08</span> <span class="toc-title">一套可以照著做的查詢步驟</span> </a> </li><li> <a href="#常見問題"> <span class="toc-num">§ 09</span> <span class="toc-title">常見問題</span> </a> </li><li> <a href="#資料來源"> <span class="toc-num">§ 10</span> <span class="toc-title">資料來源</span> </a> </li> </ol> </div> </details>  <p>水位是水面的高程，有效蓄水量是依水位換算、當時對應的水量，蓄水率則是有效蓄水量占有效容量的比例，三個數字回答的是不同的問題，要一起看，還要確認資料時間。翡翠水庫的百分比由資料提供單位直接給出；南區水資源分署的曾文即時水情資料集列水位與蓄水量，若只用這份資料集，百分比需要另外用有效容量推算。文中所有數字例子都是可以自行重算的教學假設，不是任何一天的實際水情；引用的官方頁面於 2026-12-03 查證。要看即時數字可到 <a href="/reservoir/">TWTools 水庫即時水情</a>，本文說明怎麼讀。</p>
+<h2 id="看到水位-xxx-公尺到底代表水庫還剩多少水">看到「水位 XXX 公尺」，到底代表水庫還剩多少水？</h2>
+<p>很多人第一次點開水庫頁面，目光會先落在水位，因為它是最大的一個數字，單位是公尺，看起來也最直覺。但水位量的是水面的高程，也就是水面離基準面有多高，並不是從庫底量起的深度，更不是水量。同樣是「高一公尺」，在庫面寬闊的地方，一公尺的水層可能是很大一筆水；在峽谷狹窄的地方，一公尺的水層可能只是一小筆。</p>
+<p>水量要靠另一組資料才能換算，那就是庫容曲線。水利規劃分署的名詞解釋把庫容曲線說成水庫水位、面積與容量的對應關係，換句話說，每一座水庫都有自己專屬的一張對照表，水位對到哪裡，才知道底下有多少水。（<a href="https://www.wra.gov.tw/wrap/cp.aspx?n=39840">水利規劃分署水源常用名詞</a>）</p>
+<p>有效蓄水量就是經過這種換算之後，當時對應的水量。以曾文水庫來說，水利署南區水資源分署的即時水情說明，水位由水位計整點擷取，再依淤積測量成果得到有效蓄水量，單位是萬立方公尺。（<a href="https://data.gov.tw/dataset/32733">水利署南區水資源分署曾文水庫即時水情</a>）這句話裡有一個容易忽略的重點：換算要參考淤積測量成果，也就是說庫容不是蓋好那一年就固定不變，泥沙淤積之後，同一個水位對應的水量會跟著調整。</p>
+<p>所以讀水位時有一個簡單的習慣：把它當成「水面在哪裡」的線索，而不是「水夠不夠」的答案。想知道水夠不夠，要往下看有效蓄水量，再看它占有效容量的比例。</p>
+<h2 id="蓄水率是怎麼算出來的用兩座假想水庫看清楚">蓄水率是怎麼算出來的？用兩座假想水庫看清楚</h2>
+<p>蓄水率的邏輯很單純：當時的有效蓄水量，除以該水庫目前採用的有效容量，再乘以一百。官方有說明有效容量比的公式，可以對照著看。（<a href="https://iotmanage.wra.gov.tw/iot/Interpreting_information_Doc_1100909.pdf#page=10">官方有效容量比公式</a>）這裡的關鍵是分子與分母必須使用相同的體積單位，萬立方公尺除以萬立方公尺，才算得出正確的比例；一邊是萬立方公尺、一邊是立方公尺，結果會差一萬倍。</p>
+<p>為了避免拿真實水庫的數字誤導，我們用兩座假想的水庫來示範。下表的數字都是教學用的假設，讀者可以拿計算機自行驗算。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>假想水庫</th><th>有效蓄水量</th><th>有效容量</th><th>蓄水率</th></tr></thead><tbody><tr><td>甲庫</td><td>7,500 萬立方公尺</td><td>10,000 萬立方公尺</td><td>75%</td></tr><tr><td>乙庫</td><td>3,600 萬立方公尺</td><td>4,000 萬立方公尺</td><td>90%</td></tr></tbody></table>
+<p>這張表有一個很值得停下來想的地方：乙庫的蓄水率比較高，甲庫的水量卻是乙庫的兩倍多。「比例高」和「水量多」是兩件事。如果有人說「A 水庫 90%、B 水庫 75%，所以 A 的水比較多」，那是把比例當成了水量。反過來，如果只看水量，也看不出這座庫離裝滿還有多遠。兩個數字各有用途，一個回答「有多少」，一個回答「離滿還差多少」。</p>
+<p>再看水位。假設甲庫水位 160 公尺、乙庫水位 220 公尺，兩者差 60 公尺，這個差距能不能換成兩座庫的水量差？不行。沒有各自的庫容曲線，單看水位公尺數根本無從換算，因為兩座庫的形狀與面積不同。水位的 220 比 160 大，也只代表水面的高程數字較大，不代表乙庫的水比較多。事實上，在這個假設裡，乙庫的水量反而比較少。</p>
+<p>還有一點要記住：分母是「當期」的有效容量。有效容量可隨庫容測量更新，所以不要拿多年前的設計容量當今天的分母，也不要把別的年份看到的容量數字直接套到現在。</p>
+<h2 id="翡翠和曾文頁面上看到的百分比來源不一樣">翡翠和曾文，頁面上看到的百分比來源不一樣</h2>
+<p>翡翠水庫與曾文水庫都是大家常查的水庫，但兩邊的官方資料結構不同，這會直接影響你怎麼讀百分比。</p>
+<p>翡翠水庫由臺北翡翠水庫管理局提供每小時水情資料，欄位包含水庫水位、有效蓄水量、蓄水百分比，另外還有六個雨量站與集水區加權平均降雨量。這裡的百分比是資料提供單位給的值，在資料集裡的欄位名稱是 EVpercentage，也就是說，你看到的百分比是管理單位直接公布的，不是第三方算出來的。另外要記得，這份資料並不提供「還能供水幾天」這類剩餘天數，頁面上若出現類似說法，不是從這份官方資料來的。（<a href="https://data.gov.tw/dataset/147034">臺北翡翠水庫管理局每小時水情</a>）</p>
+<p>南區水資源分署的曾文即時水情資料集列的是水位、有效蓄水量與雨量，並沒有直接列出蓄水率。時雨量是集水區多個雨量計加權所得，資料逐時更新，而且說明裡寫明部分原始值未經檢核。（<a href="https://data.gov.tw/dataset/32733">水利署南區水資源分署曾文水庫即時水情</a>）所以若只用這份資料集，要另外用有效容量推算百分比；水利署防災資訊網等頁也列有蓄水率，對照前先看各自的資料時間。有效容量可以從水利署每日營運狀況裡查到，那份資料列有各水庫的有效容量、進水量、取用水量、放流量等欄位，每個欄位有各自的單位與日統計口徑。（<a href="https://data.gov.tw/dataset/41568">水利署水庫每日營運狀況</a>）</p>
+<p><a href="/reservoir/">TWTools 水庫即時水情</a> 正是照這個邏輯呈現：翡翠直接顯示官方給的百分比；曾文則用逐時有效蓄水量，除以水利署每日營運公布的有效容量再乘以一百，畫面上會標示「推算」。看到「推算」兩個字，就要知道這個百分比是用兩份不同官方資料組合出來的，分子是逐時的，分母是每日營運資料裡的容量，兩者的時間粒度本來就不同。頁面同時列出官方資料時間與提供機關，方便你回頭核對。</p>
+<p>對於需要推算百分比的水庫（如曾文），如果有效容量表取得失敗，頁面可能仍然有水位與蓄水量，但百分比無法計算；翡翠的百分比由官方直接提供，不受這一點影響。畫面上「尚未取得」或「無法取得」的意思，詳見下面的缺值段落。</p>
+<h2 id="資料時間怎麼核對剛剛更新不等於剛剛測量">資料時間怎麼核對？「剛剛更新」不等於「剛剛測量」</h2>
+<p>查水情最容易出錯的地方不是數字本身，而是時間。至少有三種「時間」會混在一起。</p>
+<p>第一種是你讀取頁面的時間，也就是你按下重新整理的那一刻。第二種是官方資料的觀測時間，例如曾文的水位由水位計整點擷取，所以它的資料時間是某個整點，而不是你讀取的時刻。第三種是不同欄位各自的資料時間，同一份資料裡的各個欄位，不一定來自完全相同的時點，所以讀取的時間不等於每個欄位的資料時間。</p>
+<p>這幾點的實際意義是：重新整理頁面，並不會強迫官方重新測量一次。如果重新整理後數字沒變，先看資料時間是否也沒變；資料時間沒有更新，代表這個頁面還沒有取得更新的一筆資料；需要時可到提供機關的頁面核對。</p>
+<p>另外要小心不同頁面的時間口徑不同。水利署防災資訊網有一個水庫水情比對分析的頁面，表註說明其中的水位、有效蓄水量、蓄水百分比是當日上午 7 時的資料。（<a href="https://fhy.wra.gov.tw/disaster/Reservoir/Comparison/">水庫水情比對分析</a>）如果你拿這個頁面的數字，去對照另一個逐時更新的頁面，兩個數字不一致其實很正常，因為它們根本不在同一個時間點。比較不同來源之前，先讀表註，不要把上午 7 時當成所有即時頁面的更新時間。</p>
+<p>水利署防災資訊網的水庫水情頁與<a href="https://www.wra.gov.tw/">水利署首頁</a>的水庫水情一覽表，這兩頁把有效蓄水量、水位、蓄水率與紀錄時間列在一起，並註明即時原始資料未經人工完整檢驗。（<a href="https://fhy.wra.gov.tw/fhyv2/Monitor/Reservoir">水利署防災資訊網水庫水情</a>）實用的做法是：看到某一筆數字特別跳動、和前後明顯不連貫時，先不要急著下結論，等下一筆資料出來再比較，或者換一個官方頁面交叉核對。</p>
+<h2 id="蓄水率今天比昨天高-5-個百分點是昨天的雨帶來的嗎">蓄水率今天比昨天高 5 個百分點，是昨天的雨帶來的嗎？</h2>
+<p>這是很多人看水情時會問的一個問題，而且直覺上的答案常常不準。我們用一個假設的例子來拆解。</p>
+<p>設有一座水庫，有效容量固定是 10,000 萬立方公尺，昨天的有效蓄水量是 7,000 萬、今天是 7,500 萬。蓄水率從 70% 變成 75%，上升了 5 個百分點。這裡要分清楚兩個說法：「5 個百分點」是比例的差，「淨增 500 萬立方公尺」是水量的差，兩個都是對的，但它們都不等於「降雨直接帶進來 500 萬」。</p>
+<p>原因在於水庫的水量收支不只有降雨。進流量增加水量，同時還有取水、放流等各種支出。今天比昨天多的 500 萬，是這一整段時間所有流入扣掉所有流出之後的淨結果。也許進來了 800 萬、出去了 300 萬；也許進來 600 萬、出去 100 萬。光從蓄水量的前後差，看不出進與出各是多少。想估計入流，應該查同一時段的進水資料，水利署每日營運狀況就有進水量、取用水量、放流量等欄位，可以對著看。（<a href="https://data.gov.tw/dataset/41568">水利署水庫每日營運狀況</a>）</p>
+<p>再補一個容易誤用的算法。設想 1 平方公里的面積上均勻落下 10 毫米的雨，毛降水體積是 1,000,000 平方公尺乘以 0.01 公尺，等於 10,000 立方公尺，也就是 1 萬立方公尺。這是純粹的幾何換算，只能說明「這塊面積上方掉下了這麼多水」，並不是水庫實際收到的水量。雨落在集水區後，會有一部分被土壤吸收、被植物截留或蒸發，剩下的才可能沿著河道流進水庫。所以雨量乘以面積得到的只是毛降水體積，不能直接當成水庫入流。</p>
+<p>還有一個提醒：這個 5 個百分點的例子，前提是兩天的有效容量相同。如果兩個日期之間容量基準更新過，或是你拿的是兩座不同水庫的數字，就不能這樣直接相減比較。同一座水庫、相同基期的容量，才適合比較百分點的變化。</p>
+<h2 id="不同的決定場景應該查哪裡">不同的決定場景，應該查哪裡？</h2>
+<p>同樣是「看水情」，目的不同，要查的東西也不同。下面把幾種常見情況整理成一張表，再補充表裡沒有說的部分。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>你想知道的事</th><th>先查哪裡</th><th>不要拿來推論的東西</th></tr></thead><tbody><tr><td>家裡或所在地會不會停水</td><td>供水單位對該區域或門牌的公告</td><td>單座水庫的百分比</td></tr><tr><td>區域供水吃不吃緊</td><td>水利署公布的供水燈號與說明</td><td>某個固定百分比門檻</td></tr><tr><td>兩座水庫哪一座水比較多</td><td>同一時間的有效蓄水量，單位要相同</td><td>水位公尺數的大小</td></tr><tr><td>水庫會不會放流</td><td>管理機關的通知與公告</td><td>蓄水率是否接近滿庫</td></tr><tr><td>這幾天水量是增是減</td><td>同一座水庫、不同時間的資料</td><td>不同水庫或不同基期的比較</td></tr></tbody></table>
+<p>擔心停水時，水庫頁面無法回答這個問題。停水與否要查供水單位針對你所在區域或門牌發布的公告。水庫的百分比是背景資訊，不是停水通知。</p>
+<p>想了解區域供水緊不緊，可以看水利署公布的區域供水燈號。水利署南區水資源分署在回應中說明，供水燈號是綜合河川逕流、蓄水量、用水需求、氣象與未來展望等考量後的判斷。（<a href="https://www.wra.gov.tw/wrasb/News_Content.aspx?n=44689&#x26;s=238659">水利署南區水資源分署回應區域供水燈號</a>）這代表官方說明並非以單座水庫的某個百分比作為判斷。看到網路上流傳「蓄水率跌破幾成就要限水」，可以對照官方說明，不要照單全收。</p>
+<p>寫報告或做比較時，要比水量就用有效蓄水量，而且兩邊單位要一致、時間要接近；要比「離滿庫多遠」才用蓄水率。水位只在同一座水庫、不同時間之間比較才有意義。</p>
+<p>想追蹤這幾天水量的趨勢，是最適合用查詢頁面的場合：同一座水庫，固定在差不多的時間點，記下水位、有效蓄水量與蓄水率，連續幾天比較。固定時間很重要，今天下午三點和昨天早上七點相隔不是一整天，比出來的變化不能當成「一天的增減」。</p>
+<h2 id="缺值推算與例外讀不到的時候該怎麼辦">缺值、推算與例外：讀不到的時候該怎麼辦？</h2>
+<p>有些時候，頁面上看不到你要的數字。這不一定是系統壞掉，先分辨是哪一種情況。</p>
+<p>第一種是尚未取得或無法取得。這表示資料沒有拿到，例如必要的有效容量表取得失敗。在 <a href="/reservoir/">TWTools 水庫即時水情</a> 這類頁面，這種情況不能解讀成 0%，也不能解讀成水庫乾涸。</p>
+<p>第二種是每日營運資料的缺值。水利署每日營運狀況裡，如果管理單位當天沒有登打，就不提供該水庫該日的紀錄，這個空白不是 0。查不到某日的進水量或取用水量，不代表當天沒有進水或取水。把缺值當成 0 去計算，會得出錯誤的結論。（<a href="https://data.gov.tw/dataset/41568">水利署水庫每日營運狀況</a>）</p>
+<p>第三種是推算值的限制。曾文的百分比是用逐時蓄水量除以每日營運公布的有效容量算出來的，分母若取得失敗，百分比就算不出來；分母若遇到更新，百分比的基準也會跟著改變。所以看到「推算」，要多一層意識：它是一個方便閱讀的換算結果，需要時回頭對照原始的蓄水量與容量。</p>
+<p>第四種是不同時期的基準差異。以曾文水庫來說，管理單位曾說明，考量蓄水與防洪，不同時期會採用不同的正常滿水位。（<a href="https://www.wra.gov.tw/wrasb/News_Content.aspx?n=44689&#x26;s=238667">曾文水庫不同時期的正常滿水位說明</a>）這代表「水位接近多少公尺就算滿」並不是一個全年不變的數字，把某個季節看到的滿水位數字，拿去套另一個季節，很容易誤判。這裡不列出各時期的實際數字，需要時請直接看官方說明。</p>
+<p>另外，同一座水庫的不同頁面也可能出現些微差異。原因可能是資料時間不同，或者其中一邊是未經檢核的即時原始值。碰到這種情況，先確認兩邊的資料時間與單位，再回頭對照提供機關的頁面。</p>
+<h2 id="一套可以照著做的查詢步驟">一套可以照著做的查詢步驟</h2>
+<p>把前面的重點整理成六個步驟，每次查水情都可以照順序走一遍。</p>
+<p>第一步，記下庫名。翡翠、曾文是不同機關管理、不同資料結構的水庫，名字不要混。</p>
+<p>第二步，找資料時間。看清楚頁面標示的是整點、每日上午 7 時，還是其他時間，並和你讀取的時間分開記錄。</p>
+<p>第三步，同時讀三個欄位與單位：水位（公尺）、有效蓄水量（例如萬立方公尺，以頁面標示為準）、蓄水率（百分比）。三個數字缺一個，就多一分誤讀的風險。</p>
+<p>第四步，確認蓄水率是官方直接給的，還是推算的。翡翠的百分比來自資料提供單位；曾文的百分比在 TWTools 上標示為推算。</p>
+<p>第五步，如果想知道變化，查同一座水庫在不同時間的資料，並確認有效容量基準沒有更換。想知道水是怎麼進出的，再去查同一時段的進水量、取用水量、放流量。</p>
+<p>第六步，回到你真正的決定。會不會停水、要不要節水、有沒有放流，分別去看供水單位的公告、水利署的供水燈號說明與管理機關的通知。水庫頁面提供的是背景，不是裁定。</p>
+<p>走完這六步，你手上會有一組帶時間標記的數字，加上你知道它從哪裡來、代表什麼。這比單獨記住一個「現在幾趴」有用得多，也比較不容易被轉貼的截圖誤導，因為截圖若沒有帶上資料時間，就少了判讀水情最關鍵的一塊。</p>
+<h2 id="常見問題">常見問題</h2>
+<h3 id="水位上升就代表水庫蓄水變多嗎">水位上升就代表水庫蓄水變多嗎？</h3>
+<p>同一座水庫、庫容曲線沒有更新的情況下，水位上升通常對應蓄水量增加，因為庫容曲線是水位與容量的對應。但水位的公尺數不能跨水庫比較，也不能直接換成水量，換算要靠該座水庫自己的庫容曲線。看蓄水量有沒有增加，直接看有效蓄水量比較準確。</p>
+<h3 id="蓄水率-90-的水庫水一定比蓄水率-75-的水庫多嗎">蓄水率 90% 的水庫，水一定比蓄水率 75% 的水庫多嗎？</h3>
+<p>不一定。蓄水率是比例，水量要看有效蓄水量。例如假想的乙庫 3,600 萬立方公尺、有效容量 4,000 萬，蓄水率 90%；甲庫 7,500 萬、有效容量 10,000 萬，蓄水率 75%，甲庫的水量反而比乙庫多。比較水量用有效蓄水量，比較離滿庫的距離才用蓄水率。</p>
+<h3 id="為什麼曾文水庫的百分比旁邊寫推算">為什麼曾文水庫的百分比旁邊寫「推算」？</h3>
+<p>南區水資源分署的曾文即時水情資料集列的是水位、有效蓄水量與雨量，並沒有直接列蓄水率。TWTools 把逐時有效蓄水量，除以水利署每日營運公布的有效容量，再乘以一百，得到百分比，因此標示為推算。翡翠水庫的百分比則是資料提供單位直接給的值，所以不需要這個標示。</p>
+<h3 id="頁面顯示尚未取得資料是不是水庫沒水了">頁面顯示尚未取得資料，是不是水庫沒水了？</h3>
+<p>不是。尚未取得或無法取得，表示資料沒有成功拿到，不等於 0%，也不代表乾涸。每日營運資料裡沒登打的日期同樣是缺值，不是零。遇到缺值，可以稍後再查，或改看水利署防災資訊網等官方頁面交叉確認。</p>
+<h3 id="蓄水率低於某個數字就一定會限水嗎">蓄水率低於某個數字，就一定會限水嗎？</h3>
+<p>不能這樣推論。水利署南區水資源分署說明，區域供水燈號是綜合河川逕流、蓄水量、用水需求、氣象與未來展望等因素考量，並不是單看一座水庫的某個百分比。要知道自己所在區域的供水狀況，請看供水單位對該區域的公告，以及水利署公布的供水燈號說明。</p>
+<h3 id="我可以用蓄水率預測水庫會不會放流嗎">我可以用蓄水率預測水庫會不會放流嗎？</h3>
+<p>不建議。放流要查管理機關的通知，不能從蓄水率推測。蓄水率只是了解水庫現況的一項背景資料，不是放流的預告。</p>
+<h2 id="資料來源">資料來源</h2>
+<p>查證日期：2026-12-03。以下為本文引用的主要來源，實際水情請以各機關頁面當下顯示為準。</p>
+<ul>
+<li><a href="https://data.gov.tw/dataset/147034">臺北翡翠水庫管理局每小時水情</a></li>
+<li><a href="https://data.gov.tw/dataset/32733">水利署南區水資源分署曾文水庫即時水情</a></li>
+<li><a href="https://data.gov.tw/dataset/41568">水利署水庫每日營運狀況</a></li>
+<li><a href="https://iotmanage.wra.gov.tw/iot/Interpreting_information_Doc_1100909.pdf#page=10">官方有效容量比公式</a></li>
+<li><a href="https://www.wra.gov.tw/wrap/cp.aspx?n=39840">水利規劃分署水源常用名詞</a></li>
+<li><a href="https://fhy.wra.gov.tw/fhyv2/Monitor/Reservoir">水利署防災資訊網水庫水情</a></li>
+<li><a href="https://www.wra.gov.tw/">水利署首頁水庫水情一覽表</a></li>
+<li><a href="https://fhy.wra.gov.tw/disaster/Reservoir/Comparison/">水庫水情比對分析</a></li>
+<li><a href="https://www.wra.gov.tw/wrasb/News_Content.aspx?n=44689&#x26;s=238659">水利署南區水資源分署回應區域供水燈號</a></li>
+<li><a href="https://www.wra.gov.tw/wrasb/News_Content.aspx?n=44689&#x26;s=238667">曾文水庫不同時期的正常滿水位說明</a></li>
+<li><a href="/reservoir/">TWTools 水庫即時水情</a></li>
+</ul>   <!-- Reactions --> <div class="reactions no-print"> <div class="ask">這篇對你有幫助嗎？</div> <div class="react-buttons"> <button type="button" class="react-btn" data-react="useful"> <svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
+  <path d="M7 10v12" />
+</svg>
+ <span>覺得有用</span> <span class="count" data-react-count="useful">—</span> </button> <button type="button" class="react-btn" data-react="bookmark"> <svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+</svg>
+ <span>收藏</span> <span class="count" data-react-count="bookmark">—</span> </button> </div> <span class="meta">PUBLISHED · 2026 / 12 / 15</span> </div> <!-- Full CTA --> <div class="cta-full no-print"> <div class="cta-head"> <h4>把這篇帶走</h4> <span class="eyebrow">SAVE · SHARE · FEED</span> </div> <div class="cta-grid"> <a href="#" class="cta-cell" data-action="copy-link"> <div class="icon-box"><svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+</div> <div> <div class="label">複製連結 <span class="kbd">⌘ C</span></div> <div class="desc">把這篇 URL 存到 Notion、Pocket，或直接傳給朋友。</div> </div> </a> <a href="/blog/reservoir-level-storage-percentage-taiwan/index.md" class="cta-cell" data-action="copy-md"> <div class="icon-box"><svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+</div> <div> <div class="label">複製 Markdown</div> <div class="desc">原始 .md 內容，餵 Gemini Notebook、ChatGPT 當研究素材。</div> </div> </a> <a href="https://notebook.google.com/?import=https%3A%2F%2Ftwtools.cc%2Fblog%2Freservoir-level-storage-percentage-taiwan%2F" target="_blank" rel="noopener" class="cta-cell"> <div class="icon-box"><svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
+  <path d="M9 13a4.5 4.5 0 0 0 3-4" />
+  <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" />
+  <path d="M3.477 10.896a4 4 0 0 1 .585-.396" />
+  <path d="M6 18a4 4 0 0 1-1.967-.516" />
+  <path d="M12 13h4" />
+  <path d="M12 18h6a2 2 0 0 1 2 2v1" />
+  <path d="M12 8h8" />
+  <path d="M16 8V5a2 2 0 0 1 2-2" />
+  <circle cx="16" cy="13" r=".5" />
+  <circle cx="18" cy="3" r=".5" />
+  <circle cx="20" cy="21" r=".5" />
+  <circle cx="20" cy="8" r=".5" />
+</svg>
+</div> <div> <div class="label">送進 Gemini Notebook</div> <div class="desc">一鍵把本文加入你的 Gemini Notebook（原 NotebookLM）來源。</div> </div> </a> <a href="/blog/rss.xml" class="cta-cell"> <div class="icon-box"><svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 11a9 9 0 0 1 9 9" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <circle cx="5" cy="19" r="1" />
+</svg>
+</div> <div> <div class="label">訂閱 RSS</div> <div class="desc">每週一篇，更新就推到你的 Reader。</div> </div> </a> </div> </div> </div> <aside class="article-margin no-print"> <div class="margin-label">TWTOOLS / EDITORIAL</div> </aside> </div> </article>  <script data-blog-tool-click>
+    document.addEventListener('click', function (e) {
+      try {
+        var a = e.target && e.target.closest ? e.target.closest('article a[href]') : null;
+        if (!a) return;
+        var u = new URL(a.getAttribute('href'), location.href);
+        if (u.origin !== location.origin) return;
+        var seg = u.pathname.split('/').filter(Boolean)[0] || '';
+        if (!seg || seg === 'blog') return;
+        if (typeof window.twTrack === 'function') window.twTrack('blog', 'click', seg);
+      } catch (err) {}
+    }, { passive: true });
+  </script>  <section class="no-print"> <div class="adjacent"> <a href="/blog/taiwan-election-lawsuits-deadlines/"> <div class="arrow-row"> <svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+ <span class="eyebrow">PREV · 上一篇</span> </div> <div class="post-title">選舉無效與當選無效差在哪？誰能告、告誰，15 日與 60 日怎麼算</div> </a> <div style="background: var(--tw-page-bg);"></div> </div> </section> <div class="max-w-6xl mx-auto pb-2"> <div class="pt-5 mt-6 border-t flex flex-col md:flex-row md:items-baseline gap-x-6 gap-y-2" style="border-color: var(--tw-border);"> <span class="eyebrow shrink-0">姊妹站 · FAMILY</span> <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm" style="color: var(--tw-text-muted);"> <a href="https://aire.twtools.cc/" title="aire — AI Tool Atlas·AI 工具圖鑑" class="grow-underline whitespace-nowrap">aire — AI Tool Atlas·AI 工具圖鑑</a><a href="https://tree.twtools.cc/" title="樹洞21號 — 匿名 AI 心事平台" class="grow-underline whitespace-nowrap">樹洞21號 — 匿名 AI 心事平台</a><a href="https://foootball.twtools.cc/" title="@foootball — 2026 世界盃賽程" class="grow-underline whitespace-nowrap">@foootball — 2026 世界盃賽程</a><a href="https://baseball.twtools.cc/" title="@baseball — 中職 CPBL＋MLB 深度戰報" class="grow-underline whitespace-nowrap">@baseball — 中職 CPBL＋MLB 深度戰報</a><a href="https://basketball.twtools.cc/" title="籃球數據誌 — NBA・台灣職籃・HBL 戰績與數據" class="grow-underline whitespace-nowrap">籃球數據誌 — NBA・台灣職籃・HBL 戰績與數據</a><a href="https://racing.twtools.cc/" title="賽車數據誌 — F1 積分榜・台北時間賽曆・各站賽果" class="grow-underline whitespace-nowrap">賽車數據誌 — F1 積分榜・台北時間賽曆・各站賽果</a><a href="https://health.twtools.cc/" title="健檢數據誌 — 健檢報告上的數字，各機構判準並列" class="grow-underline whitespace-nowrap">健檢數據誌 — 健檢報告上的數字，各機構判準並列</a><a href="https://tender.twtools.cc/" title="標案雷達 — 網通設備標案查詢、押標金試算與規格預檢" class="grow-underline whitespace-nowrap">標案雷達 — 網通設備標案查詢、押標金試算與規格預檢</a><a href="https://geo.twtools.cc/" title="AI 能見度健檢 — 免費檢查網站 SEO 與 AI 搜尋能見度" class="grow-underline whitespace-nowrap">AI 能見度健檢 — 免費檢查網站 SEO 與 AI 搜尋能見度</a><a href="https://shhhh.cc/" title="Shhhh — 專業短網址管理平台" class="grow-underline whitespace-nowrap">Shhhh — 專業短網址管理平台</a><a href="https://dvdmaru.com/" title="dvdmaru — 把事實和敘事分開來看" class="grow-underline whitespace-nowrap">dvdmaru — 把事實和敘事分開來看</a> </div> </div> </div> </main>  <script type="module" src="/_assets/SidebarLayout.astro_astro_type_script_index_0_lang.qtscrtdu.js"></script> <script>
+    (function() {
+      var hamburger = document.getElementById('sidebar-hamburger');
+      var overlay = document.getElementById('sidebar-overlay');
+      var panel = document.getElementById('sidebar-panel');
+      var closeBtn = document.getElementById('sidebar-close');
+
+      // 手機開合。與 Sidebar.jsx（React 版）行為必須一致——2026-07-31 前兩者已漂移：
+      // React 版有 Escape 關閉與背景捲動鎖，本檔沒有，同一顆漢堡鈕兩種手感。
+      // 改任一邊時請同步另一邊（或更好：把行為再往下沉到共用層）。
+      function isOpen() {
+        return overlay && !overlay.classList.contains('hidden');
+      }
+      function openSidebar() {
+        panel.classList.remove('-translate-x-full');
+        panel.classList.add('translate-x-0');
+        overlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';   // 選單開著時鎖住背景捲動
+      }
+      function closeSidebar() {
+        panel.classList.remove('translate-x-0');
+        panel.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      if (hamburger) hamburger.addEventListener('click', openSidebar);
+      if (overlay) overlay.addEventListener('click', closeSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+
+      // Escape 關閉。只在開啟時作用,避免無謂地重設 body.overflow 干擾其他元件。
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) closeSidebar();
+      });
+
+      // ── 桌機收合 ──────────────────────────────────────────────
+      // 狀態的唯一真相是 <html> 的 class(BaseLayout boot script 已於繪製前套好),
+      // 這裡只負責切換與寫回偏好。手機不走這條(鈕在 <768px 由 CSS 隱藏)。
+      var toggle = document.querySelector('[data-sidebar-toggle]');
+      if (toggle) {
+        var root = document.documentElement;
+        var syncLabel = function () {
+          var collapsed = root.classList.contains('sidebar-collapsed');
+          toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+          toggle.setAttribute('aria-label', collapsed ? '展開側欄' : '收合側欄');
+        };
+        toggle.addEventListener('click', function () {
+          var collapsed = root.classList.toggle('sidebar-collapsed');
+          try { localStorage.setItem('tw-sidebar-collapsed', collapsed ? '1' : '0'); } catch (e) {}
+          syncLabel();
+        });
+        syncLabel();
+      }
+    })();
+  </script>  <!-- Affiliates.One / Adotone Ad Link 網站驗證碼（須 is:inline 才會原樣輸出，勿移除 is:inline） --> <script>var ConverlyCustomData = {channelId: null};</script> <script async defer src="https://cdn.adotone.com/production/adlinks/676dd203e573377526b0bfa14fb812f5265fb0db262acf5759eaf3acb67f8e66.js"></script> </body> </html> <script>
+  (function () {
+    // Print
+    var printBtn = document.getElementById('print-link');
+    if (printBtn) {
+      printBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.print();
+      });
+    }
+
+    // TOC smooth scroll
+    document.querySelectorAll('details.toc-block .toc-list a').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var target = document.querySelector(a.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        var y = target.getBoundingClientRect().top + window.scrollY - 24;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+        if (history.replaceState) history.replaceState(null, '', a.getAttribute('href'));
+      });
+    });
+
+    // Mobile TOC collapse by default
+    if (window.matchMedia('(max-width: 768px)').matches) {
+      var toc = document.querySelector('details.toc-block');
+      if (toc) toc.removeAttribute('open');
+    }
+
+    // Reactions — localStorage-backed toggle (per-slug)
+    var slug = location.pathname.replace(/\/+$/, '').split('/').pop() || 'post';
+    var STORAGE_KEY = 'twtools.reactions.' + slug;
+    var BASE = { useful: 0, bookmark: 0 };
+    function readState() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return { useful: false, bookmark: false };
+    }
+    function writeState(state) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+    function renderCount(key, state) {
+      var el = document.querySelector('[data-react-count="' + key + '"]');
+      if (!el) return;
+      el.textContent = String(BASE[key] + (state[key] ? 1 : 0));
+    }
+    function renderActive(key, state) {
+      var btn = document.querySelector('[data-react="' + key + '"]');
+      if (!btn) return;
+      btn.classList.toggle('is-active', !!state[key]);
+    }
+    var state = readState();
+    Object.keys(BASE).forEach(function (k) { renderCount(k, state); renderActive(k, state); });
+    document.querySelectorAll('[data-react]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-react');
+        state[key] = !state[key];
+        writeState(state);
+        renderCount(key, state);
+        renderActive(key, state);
+      });
+    });
+
+    // CTA: copy link
+    var copyLink = document.querySelector('[data-action="copy-link"]');
+    if (copyLink) {
+      copyLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(location.href).then(function () {
+            var label = copyLink.querySelector('.label');
+            if (!label) return;
+            var orig = label.innerHTML;
+            label.textContent = '已複製 ✓';
+            setTimeout(function () { label.innerHTML = orig; }, 1400);
+          });
+        }
+      });
+    }
+  })();
+</script>
