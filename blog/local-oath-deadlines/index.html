@@ -1,0 +1,523 @@
+<!DOCTYPE html><html lang="zh-TW"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><script>(function(){try{var s=localStorage.getItem('tw-sidebar-collapsed');var c=s===null?false:s==='1';if(c){document.documentElement.classList.add('sidebar-collapsed');}}catch(e){}})();</script><title>當選人被羈押，12 月 25 日能宣誓就職嗎？議員、鄉鎮市長另行宣誓與缺額規定 | TWTools</title><meta name="description" content="議員看成立大會後第二個定期會，鄉鎮市長看三個月。用會期表和席次範例，分清未就職、缺額、停職及補選，讀懂羈押對宣誓期限的影響。"><link rel="canonical" href="https://twtools.cc/blog/local-oath-deadlines/"><link rel="icon" href="/favicon.png" type="image/png"><!-- RSS auto-discovery (Phase 1 Round 1 Task E) --><link rel="alternate" type="application/rss+xml" title="TWTools · Blog" href="/blog/rss.xml"><!-- Preconnect to critical third-party origins --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://www.googletagmanager.com"><!-- 2026-10-10 字重減重 10→8：去 Serif 500（0 用）、Mono 500（1 用→400）；Sans 300 保留（首頁 hero .accent 與放鬆頁副標是刻意的細體，拿掉會變常規字重）。每個 Noto 字重的 CSS 約 127KB raw。 --><!-- 2026-10-11 評估過字型自架（@fontsource 可變字重放 public/fonts，commit 7ced834）後回退：這頁本來就要抓 44 片／2.7MB 切片，
+       自架沒少 bytes，卻把它搬到 twtools.cc 同一條連線，把 island 的 JS chunk 餓到 55 秒才載完（DCL 3.3s→51.9s）。
+       GitHub Pages 自架不划算；要再減只能減字重或改設計。紀錄見 CoWork/Charlie/2026-10-10/twtools-review/README.md。 --><!-- Google Fonts: Noto Sans TC (UI/body) + Noto Serif TC (Hero/h2/編輯感) + JetBrains Mono (eyebrow/編號/mono 標籤) --><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400&display=swap"></noscript><!-- Open Graph --><meta property="og:type" content="article"><meta property="og:url" content="https://twtools.cc/blog/local-oath-deadlines/"><meta property="og:title" content="當選人被羈押，12 月 25 日能宣誓就職嗎？議員、鄉鎮市長另行宣誓與缺額規定 | TWTools"><meta property="og:description" content="議員看成立大會後第二個定期會，鄉鎮市長看三個月。用會期表和席次範例，分清未就職、缺額、停職及補選，讀懂羈押對宣誓期限的影響。"><meta property="og:image" content="https://twtools.cc/blog-images/local-oath-deadlines-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="當選人被羈押，12 月 25 日能宣誓就職嗎？議員、鄉鎮市長另行宣誓與缺額規定"><meta property="og:locale" content="zh_TW"><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="當選人被羈押，12 月 25 日能宣誓就職嗎？議員、鄉鎮市長另行宣誓與缺額規定 | TWTools"><meta name="twitter:description" content="議員看成立大會後第二個定期會，鄉鎮市長看三個月。用會期表和席次範例，分清未就職、缺額、停職及補選，讀懂羈押對宣誓期限的影響。"><meta name="twitter:image" content="https://twtools.cc/blog-images/local-oath-deadlines-cover.jpg"><!-- Site-wide Organization JSON-LD(GEO/E-E-A-T signal, brand=schema source) --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TWTools","alternateName":["打工牛馬的線上工具箱","TWTools.cc"],"url":"https://twtools.cc/","logo":{"@type":"ImageObject","url":"https://twtools.cc/logo-full.png","width":363,"height":100},"sameAs":["https://github.com/dvdmaru","https://dvdmaru.substack.com","https://aire.twtools.cc"]}</script><!-- Google Analytics (async, non-blocking) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-0WTK2LJFTY"></script><script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    // 內部流量標記（2026-10-10）：開任何頁加 ?internal=1 會把本瀏覽器記成內部（?internal=0 取消），
+    // 之後所有事件帶 traffic_type=internal；GA4 後台「內部流量」資料篩選器啟用後就會排除。
+    // 用途＝Charlie 自己的裝置 + 我們用真瀏覽器驗頁面時的流量，不再灌進使用數據。
+    var twInternal = false;
+    try {
+      var twQ = new URLSearchParams(location.search).get('internal');
+      if (twQ === '1') localStorage.setItem('tw_internal', '1');
+      else if (twQ === '0') localStorage.removeItem('tw_internal');
+      twInternal = localStorage.getItem('tw_internal') === '1';
+    } catch (e) {}
+    gtag('config', 'G-0WTK2LJFTY', twInternal ? { traffic_type: 'internal' } : {});
+    // 全站工具內互動事件（2026-09-27）：一個事件名 tool_action，三個參數 tool／action／label，
+    // GA4 後台把三者註冊成事件範圍自訂維度即可分組看。React island 走 src/lib/track.js，inline script 直接呼叫 window.twTrack。
+    // 只在「離散動作」呼叫（按鈕、切 tab、選單改變），不要綁在每次打字上。
+    window.twTrack = function (tool, action, label, extra) {
+      try {
+        if (typeof gtag !== 'function') return;
+        var t = tool || (location.pathname.split('/').filter(Boolean)[0] || 'home');
+        var p = { tool: t, action: String(action || ''), label: label == null ? '' : String(label).slice(0, 100) };
+        if (extra && typeof extra === 'object') for (var k in extra) if (p[k] === undefined) p[k] = extra[k];
+        gtag('event', 'tool_action', p);
+      } catch (e) {}
+    };
+  </script><!-- Light mode only: remove dark class if present --><script>
+    document.documentElement.classList.remove('dark');
+  </script><!-- Tailwind：2026-10-10 起改 build-time（tailwind.config.cjs＋src/styles/tailwind.css），不再載 cdn.tailwindcss.com；
+       theme（brand／warm／accent 色票、darkMode class、typography plugin）原樣搬到 tailwind.config.cjs。 --><!-- Base styles + Theme CSS variables --><style>
+    body {
+      font-family: 'Noto Sans TC', -apple-system, 'PingFang TC', system-ui, sans-serif;
+      font-feature-settings: "palt" 1;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { loading: lazy; }
+    html { scroll-behavior: smooth; }
+
+    /* Lottery number grid */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+      gap: 5px;
+    }
+    @media (min-width: 640px) {
+      .num-grid {
+        grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+        gap: 6px;
+      }
+    }
+
+    /* Light-only — CSS variables for Morandi Warm 莫蘭迪柔粉底 */
+    :root {
+      --tw-page-bg: #faefee;
+      --tw-text-primary: #201914;
+      --tw-text-secondary: #5a4845;
+      --tw-text-muted: #786866;
+      --tw-surface: #fffbfa;
+      --tw-surface-hover: #f2e4e3;
+      --tw-border: #e5d3d1;
+      --tw-brand-text: #935e5c;
+      --tw-brand-accent: #7e5400;
+      --tw-hero-color: #7c4241;
+    }
+
+    body {
+      background-color: var(--tw-page-bg);
+      color: var(--tw-text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+  </style><link rel="stylesheet" href="/_assets/BaseLayout.lBJRRmsJ.css">
+<style>.db-callout[data-astro-cid-lqth5lif]{display:flex;align-items:center;gap:12px;border:1.5px solid var(--tw-hero-color);background:var(--tw-surface);padding:12px 16px;margin:0 0 20px;text-decoration:none;color:inherit;transition:transform .15s ease}.db-callout[data-astro-cid-lqth5lif]:hover{transform:translateY(-1px)}.db-callout-icon[data-astro-cid-lqth5lif]{font-size:22px;flex-shrink:0}.db-callout-text[data-astro-cid-lqth5lif]{display:flex;flex-direction:column;gap:1px;min-width:0}.db-callout-text[data-astro-cid-lqth5lif] strong[data-astro-cid-lqth5lif]{font-size:15px}.db-callout-text[data-astro-cid-lqth5lif] span[data-astro-cid-lqth5lif]{font-size:12.5px;color:var(--tw-text-secondary);line-height:1.5}.db-callout-go[data-astro-cid-lqth5lif]{margin-left:auto;flex-shrink:0;font-size:12px;color:var(--tw-hero-color);border:1px solid var(--tw-hero-color);padding:5px 10px;white-space:nowrap}
+.sb-group-toggle{cursor:pointer;background:transparent;border:0}.sb-group-chev{display:inline-block;font-size:.9rem;line-height:1;transition:transform .15s ease}.sb-group-toggle[aria-expanded=true] .sb-group-chev{transform:rotate(90deg)}.sb-group-toggle:focus-visible{outline:2px solid var(--tw-brand-accent);outline-offset:-2px}@media(min-width:768px){html.sidebar-collapsed [data-sidebar-panel] [data-group-items][hidden]{display:block}}@media(prefers-reduced-motion:reduce){.sb-group-chev{transition:none}}
+</style></head> <body class="min-h-screen paper-noise">   <button id="sidebar-hamburger" class="fixed top-3 left-3 z-50 md:hidden p-2 rounded-lg" style="background:var(--tw-surface);color:var(--tw-text-primary)">☰</button>  <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 z-30 md:hidden hidden"></div>  <aside id="sidebar-panel" data-sidebar-panel class="fixed top-0 left-0 h-full w-56 z-40 flex flex-col border-r transition-transform -translate-x-full md:translate-x-0" style="background:var(--tw-page-bg);border-color:var(--tw-border)"> <!-- Logo --> <div data-sidebar-logo class="p-4 border-b flex items-center justify-between" style="border-color:var(--tw-border)"> <a href="/" class="flex items-center no-underline"> <img src="/logo-icon-128.png" width="128" height="128" alt="TWTools" class="w-7 h-7 rounded-lg"> <span data-sidebar-brand class="text-sm font-bold ml-1.5" style="color:var(--tw-brand-accent)">TWTools</span> </a> <button id="sidebar-close" class="md:hidden text-lg leading-none" style="color:var(--tw-text-muted)">✕</button> </div> <!-- 桌機收合鈕（手機由漢堡鈕負責，此鈕於 <768px 隱藏） --> <button type="button" data-sidebar-toggle aria-controls="sidebar-panel" aria-expanded="true" class="w-full items-center justify-center py-2 border-b text-xs" style="border-color:var(--tw-border);color:var(--tw-text-muted)"> <span class="chev inline-block leading-none">«</span> <span data-sidebar-label class="ml-1.5">收合側欄</span> </button> <!-- Nav items grouped by category --> <nav data-sidebar-nav class="flex-1 py-2 overflow-y-auto"> <div> <button type="button" data-sidebar-group data-group-toggle="disaster" data-current="true" aria-expanded="true" aria-controls="sb-group-disaster" class="sb-group-toggle w-full px-4 pt-4 pb-1 text-xs font-semibold tracking-wide flex items-center justify-between text-left" style="color:var(--tw-text-muted);opacity:0.7"> <span>防災即時</span> <span class="sb-group-chev" aria-hidden="true">›</span> </button> <div id="sb-group-disaster" data-group-items> <a href="/typhoon/" data-sidebar-item title="颱風停班停課" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🌀</span> <span data-sidebar-label>颱風停班停課</span> </a><a href="/rain/" data-sidebar-item title="即時雨量" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">☔</span> <span data-sidebar-label>即時雨量</span> </a><a href="/dashboard/" data-sidebar-item title="防災儀表板" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🛡️</span> <span data-sidebar-label>防災儀表板</span> </a><a href="/reservoir/" data-sidebar-item title="水庫即時水情" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">💧</span> <span data-sidebar-label>水庫即時水情</span> </a><a href="/dingfengbo/" data-sidebar-item title="定風波 風雨時間軸" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🌧️</span> <span data-sidebar-label>定風波 風雨時間軸</span> </a><a href="/alerts/" data-sidebar-item title="災害即時告警" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🚨</span> <span data-sidebar-label>災害即時告警</span> </a><a href="/dashboard/wall/" data-sidebar-item title="颱風直播牆" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📡</span> <span data-sidebar-label>颱風直播牆</span> </a> </div> </div><div> <button type="button" data-sidebar-group data-group-toggle="life" data-current="false" aria-expanded="false" aria-controls="sb-group-life" class="sb-group-toggle w-full px-4 pt-4 pb-1 text-xs font-semibold tracking-wide flex items-center justify-between text-left" style="color:var(--tw-text-muted);opacity:0.7"> <span>生活查詢</span> <span class="sb-group-chev" aria-hidden="true">›</span> </button> <div id="sb-group-life" data-group-items hidden> <a href="/address/" data-sidebar-item title="地址中譯英" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🌐</span> <span data-sidebar-label>地址中譯英</span> </a><a href="/drone/" data-sidebar-item title="無人機管制區查詢" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🛸</span> <span data-sidebar-label>無人機管制區查詢</span> </a><a href="/lottery/" data-sidebar-item title="台灣彩券" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🎰</span> <span data-sidebar-label>台灣彩券</span> </a><a href="/lunar/" data-sidebar-item title="農曆國曆" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🌙</span> <span data-sidebar-label>農曆國曆</span> </a><a href="/postal/" data-sidebar-item title="郵遞區號" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📮</span> <span data-sidebar-label>郵遞區號</span> </a><a href="/clock/" data-sidebar-item title="翻頁時鐘" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🕐</span> <span data-sidebar-label>翻頁時鐘</span> </a><a href="/solar-terms/" data-sidebar-item title="二十四節氣" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">☀️</span> <span data-sidebar-label>二十四節氣</span> </a><a href="/currency/" data-sidebar-item title="匯率換算" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">💱</span> <span data-sidebar-label>匯率換算</span> </a><a href="/codex-reset/" data-sidebar-item title="Codex 額度重置監看" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🔄</span> <span data-sidebar-label>Codex 額度重置監看</span> </a> </div> </div><div> <button type="button" data-sidebar-group data-group-toggle="docs" data-current="false" aria-expanded="false" aria-controls="sb-group-docs" class="sb-group-toggle w-full px-4 pt-4 pb-1 text-xs font-semibold tracking-wide flex items-center justify-between text-left" style="color:var(--tw-text-muted);opacity:0.7"> <span>文件與計算</span> <span class="sb-group-chev" aria-hidden="true">›</span> </button> <div id="sb-group-docs" data-group-items hidden> <a href="/proofread/" data-sidebar-item title="錯別字檢查" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">✍️</span> <span data-sidebar-label>錯別字檢查</span> </a><a href="/image/" data-sidebar-item title="圖片工具" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🖼️</span> <span data-sidebar-label>圖片工具</span> </a><a href="/pdf/" data-sidebar-item title="PDF 工具" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📄</span> <span data-sidebar-label>PDF 工具</span> </a><a href="/datecalc/" data-sidebar-item title="日期計算器" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📅</span> <span data-sidebar-label>日期計算器</span> </a><a href="/countdown/" data-sidebar-item title="倒數計時器" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">⏳</span> <span data-sidebar-label>倒數計時器</span> </a><a href="/unit/" data-sidebar-item title="單位換算" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📏</span> <span data-sidebar-label>單位換算</span> </a> </div> </div><div> <button type="button" data-sidebar-group data-group-toggle="learn" data-current="false" aria-expanded="false" aria-controls="sb-group-learn" class="sb-group-toggle w-full px-4 pt-4 pb-1 text-xs font-semibold tracking-wide flex items-center justify-between text-left" style="color:var(--tw-text-muted);opacity:0.7"> <span>學習與檢測</span> <span class="sb-group-chev" aria-hidden="true">›</span> </button> <div id="sb-group-learn" data-group-items hidden> <a href="/seo/" data-sidebar-item title="SEO/GEO/AEO" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📊</span> <span data-sidebar-label>SEO/GEO/AEO</span> </a><a href="/vocabulary/" data-sidebar-item title="英文單字片語" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🎓</span> <span data-sidebar-label>英文單字片語</span> </a> </div> </div><div> <button type="button" data-sidebar-group data-group-toggle="relax" data-current="false" aria-expanded="false" aria-controls="sb-group-relax" class="sb-group-toggle w-full px-4 pt-4 pb-1 text-xs font-semibold tracking-wide flex items-center justify-between text-left" style="color:var(--tw-text-muted);opacity:0.7"> <span>放鬆小站</span> <span class="sb-group-chev" aria-hidden="true">›</span> </button> <div id="sb-group-relax" data-group-items hidden> <a href="/where-today/" data-sidebar-item title="今天在哪裡？" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📍</span> <span data-sidebar-label>今天在哪裡？</span> </a><a href="/bee/" data-sidebar-item title="小蜜蜂" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🐝</span> <span data-sidebar-label>小蜜蜂</span> </a><a href="/midnight/" data-sidebar-item title="深夜宵夜所" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🌙</span> <span data-sidebar-label>深夜宵夜所</span> </a><a href="/woodenfish/" data-sidebar-item title="電子木魚" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🪵</span> <span data-sidebar-label>電子木魚</span> </a><a href="/breathe/" data-sidebar-item title="一起喘口氣" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">😮‍💨</span> <span data-sidebar-label>一起喘口氣</span> </a><a href="/invaders/" data-sidebar-item title="太空侵略者" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">👾</span> <span data-sidebar-label>太空侵略者</span> </a><a href="/sand/" data-sidebar-item title="指尖流沙" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">⌛</span> <span data-sidebar-label>指尖流沙</span> </a><a href="/moyu/" data-sidebar-item title="摸魚螢幕" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🐟</span> <span data-sidebar-label>摸魚螢幕</span> </a><a href="/coin/" data-sidebar-item title="別糾結" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🪙</span> <span data-sidebar-label>別糾結</span> </a><a href="/crab/" data-sidebar-item title="打螃蟹" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🦀</span> <span data-sidebar-label>打螃蟹</span> </a> </div> </div><div> <button type="button" data-sidebar-group data-group-toggle="records" data-current="false" aria-expanded="false" aria-controls="sb-group-records" class="sb-group-toggle w-full px-4 pt-4 pb-1 text-xs font-semibold tracking-wide flex items-center justify-between text-left" style="color:var(--tw-text-muted);opacity:0.7"> <span>公共紀錄</span> <span class="sb-group-chev" aria-hidden="true">›</span> </button> <div id="sb-group-records" data-group-items hidden> <a href="/council/" data-sidebar-item title="議員任內紀錄" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🏛️</span> <span data-sidebar-label>議員任內紀錄</span> </a><a href="/elections/" data-sidebar-item title="選舉結果存檔" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🗳️</span> <span data-sidebar-label>選舉結果存檔</span> </a> </div> </div><div> <div data-sidebar-group class="px-4 pt-4 pb-1 text-xs font-semibold tracking-wide" style="color:var(--tw-text-muted);opacity:0.7">更多</div> <div id="sb-group-more" data-group-items> <a href="/blog/" data-sidebar-item title="知識文章" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline border-r-2" style="background:rgba(107,115,148,0.15);color:var(--tw-brand-accent);border-color:var(--tw-brand-accent)"> <span class="text-base">📝</span> <span data-sidebar-label>知識文章</span> </a> </div> </div>   </nav> <div data-sidebar-footer class="p-3 border-t text-xs text-center space-y-1" style="border-color:var(--tw-border);color:var(--tw-text-muted)"> <div class="flex justify-center gap-3"> <a href="/about/" class="transition-colors hover:opacity-80 no-underline" style="color:var(--tw-brand-accent)">關於</a> <a href="/privacy/" class="transition-colors hover:opacity-80 no-underline" style="color:var(--tw-brand-accent)">隱私權</a> <a href="/terms/" class="transition-colors hover:opacity-80 no-underline" style="color:var(--tw-brand-accent)">條款</a> </div>
+打工牛馬的線上工具箱 © 2026
+</div> </aside>  <main class="flex-1 md:ml-56 p-4 sm:p-6 lg:p-8 min-h-screen" style="background:var(--tw-page-bg)">   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"當選人被羈押，12 月 25 日能宣誓就職嗎？議員、鄉鎮市長另行宣誓與缺額規定","description":"議員看成立大會後第二個定期會，鄉鎮市長看三個月。用會期表和席次範例，分清未就職、缺額、停職及補選，讀懂羈押對宣誓期限的影響。","image":"https://twtools.cc/blog-images/local-oath-deadlines-cover.jpg","datePublished":"2026-12-20T00:00:00+08:00","dateModified":"2026-12-20T00:00:00+08:00","author":{"@type":"Organization","name":"TWTools 編輯部","url":"https://twtools.cc"},"publisher":{"@type":"Organization","name":"TWTools","url":"https://twtools.cc","logo":{"@type":"ImageObject","url":"https://twtools.cc/favicon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://twtools.cc/blog/local-oath-deadlines/"},"inLanguage":"zh-Hant-TW","keywords":"宣誓條例, 議員羈押, 鄉鎮市長, 另行宣誓, 地方制度法, 補選"}</script>   <nav class="max-w-5xl mx-auto px-2 md:px-6 pt-2 pb-4 no-print" aria-label="breadcrumb"> <ol class="flex items-center gap-2 text-sm flex-wrap m-0 p-0 list-none" style="color: var(--tw-text-muted);"> <li><a href="/" class="grow-underline">首頁</a></li> <li><svg aria-hidden="true"
+  class="w-3.5 h-3.5 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</li> <li><a href="/blog/" class="grow-underline">編輯室</a></li> <li><svg aria-hidden="true"
+  class="w-3.5 h-3.5 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</li> <li><span style="color: var(--tw-text-primary);">公民生活</span></li> </ol> </nav>  <section class="max-w-5xl mx-auto px-2 md:px-6 pb-6"> <div class="article-col"> <div class="flex items-center gap-3 mb-5 flex-wrap"> <span class="brand-dot"></span> <span class="eyebrow">公民生活</span> <span class="printrule hidden md:inline">|</span> <span class="eyebrow">9 分鐘</span> <span class="printrule hidden md:inline">|</span> <span class="updated-pill"><span class="pulse-dot"></span>UPDATED · 2026 / 12 / 20</span> </div> <h1 class="font-serif-tc font-black tracking-cn" style="font-size: clamp(30px, 4.6vw, 52px); line-height: 1.15; color: var(--tw-hero-color); letter-spacing: -0.015em; margin: 0;"> 當選人被羈押，12 月 25 日能宣誓就職嗎？議員、鄉鎮市長另行宣誓與缺額規定 </h1> <p class="font-serif-tc" style="margin: 24px 0 0; font-size: clamp(16px, 1.8vw, 19px); line-height: 1.65; color: var(--tw-text-secondary); font-weight: 400;"> 議員看成立大會後第二個定期會，鄉鎮市長看三個月。用會期表和席次範例，分清未就職、缺額、停職及補選，讀懂羈押對宣誓期限的影響。 </p> <div class="mt-8 pt-6 border-t flex items-center gap-x-6 gap-y-2 flex-wrap text-sm no-print" style="border-color: var(--tw-border); color: var(--tw-text-muted);"> <span class="inline-flex items-center gap-2"> <span class="w-7 h-7 rounded-full grid place-items-center" style="background: var(--tw-hero-color); color: #fffbfa; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 12px;">編</span> <span style="color: var(--tw-text-secondary);">TWTools 編輯部</span> </span> <span class="printrule">|</span> <time datetime="2026-12-20">2026 / 12 / 20</time> <span class="ml-auto inline-flex items-center gap-3">  <button type="button" id="print-link" class="grow-underline inline-flex items-center gap-1.5" style="background: none; border: none; cursor: pointer; color: inherit; padding: 0; font: inherit;"> <svg aria-hidden="true"
+  class="w-3.5 h-3.5 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+  <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+  <rect x="6" y="14" width="12" height="8" rx="1" />
+</svg>
+列印
+</button> </span> </div> </div> </section>  <figure class="max-w-5xl mx-auto px-2 md:px-6 mb-8 figure"> <div class="article-col"> <img src="/blog-images/local-oath-deadlines-cover.jpg" alt="當選人被羈押，12 月 25 日能宣誓就職嗎？議員、鄉鎮市長另行宣誓與缺額規定" class="hero-cover" style="width: 100%; object-fit: cover; background: var(--tw-surface);" loading="eager" fetchpriority="high"> <figcaption><em>當選人被羈押，12 月 25 日能宣誓就職嗎？議員、鄉鎮市長另行宣誓與缺額規定</em> <span class="src">— ILLUSTRATION · TWTOOLS EDITORIAL</span></figcaption> </div> </figure> <article class="max-w-5xl mx-auto px-2 md:px-6 mb-12"> <div class="article-frame"> <aside class="article-margin no-print"> <div class="margin-label">公民生活 · 2026</div> </aside> <div class="prose-cn"> <!-- TOC --> <details class="toc-block no-print" open> <summary> <div class="toc-head"> <svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" />
+</svg>
+ <span class="eyebrow">CONTENTS · 目次</span> <h3>本文 7 個段落</h3> </div> <svg aria-hidden="true"
+  class="w-4 h-4 toc-chev lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+ </summary> <div class="toc-list"> <ol> <li> <a href="#先看當選證書上的職稱"> <span class="toc-num">§ 01</span> <span class="toc-title">先看當選證書上的職稱</span> </a> </li><li> <a href="#羈押中能不能先簽一張誓詞"> <span class="toc-num">§ 02</span> <span class="toc-title">羈押中能不能先簽一張誓詞？</span> </a> </li><li> <a href="#議員的期限為什麼不能從十二月二十五日加一年"> <span class="toc-num">§ 03</span> <span class="toc-title">議員的期限，為什麼不能從十二月二十五日加一年？</span> </a> </li><li> <a href="#鄉鎮市長有兩個三個月起算的事情不同"> <span class="toc-num">§ 04</span> <span class="toc-title">鄉鎮市長有兩個「三個月」，起算的事情不同</span> </a> </li><li> <a href="#羈押能不能主張自己沒辦法來期限就往後延"> <span class="toc-num">§ 05</span> <span class="toc-title">羈押能不能主張自己沒辦法來，期限就往後延？</span> </a> </li><li> <a href="#未就職停職和出缺差在哪裡"> <span class="toc-num">§ 06</span> <span class="toc-title">未就職、停職和出缺，差在哪裡？</span> </a> </li><li> <a href="#少一名議員就要全區重投嗎"> <span class="toc-num">§ 07</span> <span class="toc-title">少一名議員就要全區重投嗎？</span> </a> </li> </ol> </div> </details>  <p>十二月二十五日打開地方議會的就職典禮直播，發現自己投的那一區少了一位當選人。假使這個人因為羈押沒能到場宣誓，那一席當天就空出來了嗎？落選第一名會不會立刻接到通知？</p>
+<p><strong>因故沒能如期宣誓，先看作還沒就職。議員由議會另排日期，最遲得在這一屆成立大會後的第二個定期會畢會前完成宣誓。鄉鎮市長另定的宣誓日期則要排在三個月內。</strong> 到了適用的期限仍未依規定完成，才要進一步判斷是否視同缺額。所以答案是，不會因為當天缺席就讓落選第一名遞補。僅憑缺席還不能認定出缺，即使後來單純因未依法宣誓而視同缺額，也不會因此啟動落選人遞補。</p>
+<p><a href="https://www.cna.com.tw/news/aloc/202612190149.aspx">中央社十二月十九日的報導</a>提到，這次地方公職當選人預定在二〇二六年十二月二十五日宣誓就職。個案能否在那天到場，要看當時的羈押狀態、相關決定與實際宣誓安排。本文以十二月二十日能查到的法規和函釋說明後續程序，不推斷個人的刑事責任，也不把某一天的在押名單當成就職日的缺席名單。</p>
+<h2 id="先看當選證書上的職稱">先看當選證書上的職稱</h2>
+<p>住在同一個鎮、同一天投下的兩張票，選出來的人可能適用不同期限。最容易看錯的地方就在「代表」兩個字。鎮民代表和鎮長都在鎮上服務，前者的期限跟縣議員一樣看會期，後者才看三個月。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>當選職務</th><th>原定日未能宣誓</th><th>接下來要查什麼</th></tr></thead><tbody><tr><td>直轄市議員、縣市議員</td><td>由各該議會另定日期</td><td>成立大會後第二個定期會何時畢會</td></tr><tr><td>鄉鎮市民代表</td><td>由各該代表會另定日期</td><td>代表會自己的第二個定期會何時畢會</td></tr><tr><td>鄉鎮市長</td><td>另定日期舉行宣誓</td><td>新日期是否在三個月內，以及縣府公布的安排</td></tr><tr><td>直轄市長、縣市長</td><td>另定日期舉行宣誓</td><td>同樣看三個月內的安排</td></tr></tbody></table>
+<p>表裡的「市」有兩個層次。縣轄市的市長放在鄉鎮市長那一列，縣轄市民代表看代表會的議程。像新竹市這樣的市，市議員要看市議會。要查一位縣轄市民代表的期限，即使找到了同一個縣的縣議會日程，也不能拿來替代表會算日子。</p>
+<p>兩套期限的出處是<a href="https://web.law.ntpc.gov.tw/Scripts/FLAWDOC03.aspx?ecase=%E5%8F%B0%E5%85%A7%E6%B0%91&#x26;ecode=D00200&#x26;eno=0950033758&#x26;rtype=E">內政部台內民字第 0950033758 號函</a>。這份民國九十五年二月二十三日的函釋，處理的是地方民選公職人員無法在規定日期宣誓的問題。查原文時，說明二的第一款列民意代表，第二款列地方首長，第三款則處理羈押等原因能不能適用例外。</p>
+<h2 id="羈押中能不能先簽一張誓詞">羈押中能不能先簽一張誓詞？</h2>
+<p>先分開看兩個問題。一個是當選人能不能到指定地點，另一個是到了那裡，怎樣才算完成法定程序。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030013">《宣誓條例》</a>第五條要求公開宣誓，地點是就職任所或上級機關指定的地方，並規定宣讀誓詞的方式。第四條還列出不同職務由誰監誓。</p>
+<p>以直轄市議員和縣市議員為例，監誓人是同級法院法官一人。鄉鎮市民代表則由各該自治監督機關派員監誓。拿到一張已經簽名的誓詞照片，還不能藉此確認當事人在哪裡、何時、由誰監誓，以及是否已公開宣讀。也不能因為法條容許上級機關指定地點，就推定當選人可以自行決定改在哪裡舉行。</p>
+<p>如果新聞只說家屬已經提出申請，要接著看有沒有決定，以及後來有沒有真的舉行。申請、獲准、完成宣誓是三件可以分開查的事。比方說，週一的報導寫已提出申請，週三的消息寫議會正協調時間，兩則消息加起來仍然少了最後一道資訊，當天有沒有完成宣誓。</p>
+<h2 id="議員的期限為什麼不能從十二月二十五日加一年">議員的期限，為什麼不能從十二月二十五日加一年？</h2>
+<p><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0040003">《地方制度法》</a>第三十三條規定地方民意代表在上屆任期屆滿之日宣誓就職。第三十四條另外規定，除每屆成立大會外，定期會每六個月開會一次。這裡的六個月說的是開會頻率。內政部函釋拿來判斷期限的，卻是第二個定期會的結束時間。</p>
+<p>假設某個議會在十二月二十五日成立，隔年一月先開一次臨時會，四月中旬到五月初開第一次定期會，七月加開臨時會，十月底到十一月再開第二次定期會。把這張虛構的年度行事曆攤開，會看到五次不同性質的安排。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>行事曆上的名稱</th><th>算入定期會次數嗎</th><th>對宣誓期限的意義</th></tr></thead><tbody><tr><td>十二月成立大會</td><td>不算</td><td>確認是哪一屆</td></tr><tr><td>一月第一次臨時會</td><td>不算</td><td>名稱裡的「第一次」屬於臨時會</td></tr><tr><td>四月第一次定期會</td><td>算第一次</td><td>尚未到第二次定期會</td></tr><tr><td>七月第二次臨時會</td><td>不算</td><td>即使名稱有「第二次」，也還沒到期限</td></tr><tr><td>十月第二次定期會</td><td>算第二次</td><td>要在這次十一月畢會之前完成</td></tr></tbody></table>
+<p>假設這次會議預定在十一月二十日畢會，有人看到十月開議就說期限已過，算得太早。另一個人認為還可以等到十二月二十五日滿一年，又會算得太晚。若原定日程後來調整，還得追查最後的畢會紀錄。實際個案應直接向議會確認可安排的宣誓時間，不宜把最後一天當成一定能到場辦理的預約日。</p>
+<p>查資料時先找議會網站上的「議事日程」或「議事錄」。先核對屆次，再看會議全名，最後找畢會日期。舊屆議會也有第二次定期會，搜尋結果若只顯示標題，看漏屆次可能差了整整一屆。</p>
+<h2 id="鄉鎮市長有兩個三個月起算的事情不同">鄉鎮市長有兩個「三個月」，起算的事情不同</h2>
+<p>第一個三個月用來安排宣誓。鄉長如果在就職日無法宣誓，依內政部函釋，另排的日期要在三個月內。即使隔壁代表會的第二次定期會還有很久才開，也不會把鄉長的期限跟著往後延。</p>
+<p>第二個三個月可能出現在補選消息裡。函釋說明首長屆時仍未宣誓，視同缺額並依法辦理補選。《地方制度法》第八十二條對首長辭職、去職或死亡的通常規則，是從事實發生之日起三個月內完成補選。所遺任期不足兩年時則不再補選，由代理人代理到該屆任期結束。第八十三條另有因特殊事故延期辦理的規定。</p>
+<p>套回未宣誓的新聞，要先查主管機關如何認定缺額成立的日期，再看選務機關公告。十二月二十五日當天傳出「未到場」，不能直接拿這一天當作已經出缺的第一天。把兩個三個月接起來，在月曆上逕自畫出一個投票日也不可靠。法定期限說的是必須在什麼範圍內完成程序，實際投票還要看公告。</p>
+<p>另有一件容易被混在一起的事。公所隔天仍然要辦業務，地方政府若公布代理安排，那份公告先回答的是這段時間由誰處理公務。要確認原當選人是否仍能另行宣誓，還得看公告載明的代理原因和另行宣誓的處理情形。</p>
+<h2 id="羈押能不能主張自己沒辦法來期限就往後延">羈押能不能主張自己沒辦法來，期限就往後延？</h2>
+<p>《宣誓條例》第八條有一段例外。沒有依規定另行宣誓，若原因不能歸責於宣誓人，法律效果可能不同。有人讀到這裡，會覺得人在看守所無法自行出門，理當可以等到離開後再辦。</p>
+<p>內政部那份函釋的第三款，正好處理這個問題。它列舉因地方制度法第七十八條停職或第七十九條解職事由，導致無法依規定另行宣誓的情形，當中包括羈押。依這項解釋，這類情況不能援用第八條的「非可歸責」例外。只知道當事人仍被羈押，沒有依據把截止時間自動延到獲釋那天。</p>
+<p>要特別留意，羈押列在第七十八條的停職事由裡，該條針對地方首長及村里長，沒有列議員。這份函釋第三款沒有單獨回答議員若僅因羈押錯過另定日期，是否一定排除例外。議員個案須看主管機關認定，不能直接套用首長的結論。這段解釋談的是沒有完成另行宣誓的法律效果。羈押的原因、案件證據能不能支持有罪判決，屬於另一個問題。看見地方機關依函釋處理期限，不應據此推論當事人已經被判有罪。</p>
+<h2 id="未就職停職和出缺差在哪裡">未就職、停職和出缺，差在哪裡？</h2>
+<p>若報導寫「鄉長遭羈押」，先看是哪一屆、當時是否已經就職。第七十八條列出地方首長等人停止職務的事由，包含依刑事訴訟程序被羈押或通緝。對一位尚未完成新任期宣誓的當選人，眼前要確認的卻是新職務有沒有開始。即使是同一個人連任，也可能要分開讀舊任期和新任期的文件。</p>
+<p>議員還有另一條容易看混的規定。第八十條談到地方民意代表連續兩個會期未出席定期會的解職問題。函釋講的第二個定期會，是用來界定當選人最晚何時完成宣誓。前者要調出席紀錄，後者要找宣誓紀錄。兩邊都出現數字二，卻不能拿同一份點名單直接決定結果。</p>
+<h2 id="少一名議員就要全區重投嗎">少一名議員就要全區重投嗎？</h2>
+<p>要先確認發生什麼法律事由。以第八十一條列出的辭職、去職或死亡為例，補選要看全體缺額有沒有達總名額十分之三，或同一選區缺額有沒有達二分之一。若剩餘任期不足兩年，而且缺額未達總名額二分之一，還有不再補選的例外。</p>
+<p>假設一個議會總名額四十席，其中一區選四席，剩餘任期還有三年。按上面的通常規則，全議會要缺十二席才達第一個門檻，但這個四席選區只要缺兩席就達第二個門檻。若全議會只缺一席，而且就在這個四席選區，算起來是全體四十分之一、該區四分之一，兩個門檻都沒有達到。</p>
+<p>這個例子只示範第八十一條的算法。碰到未宣誓視同缺額的個案，應先看主管機關適用的規定。至於新聞常提到的落選人遞補，另有法源。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0020010">《公職人員選舉罷免法》</a>第七十四條第二項列有特定事由，例如地方民意代表因第一百二十條第一項第三款情形經判決當選無效確定。這時還要看落選人是否符合第三項的得票和資格限制。光是錯過宣誓期限，不是這項遞補事由。相關程序可對照<a href="/blog/taiwan-election-lawsuits-deadlines/">選舉無效與當選無效的差別</a>。</p>
+<p>讀下一則追蹤新聞時，先在紙上留三個空格，寫下職稱、另定宣誓日和完成紀錄。議員再加一格，記下本屆第二個定期會的畢會時間。哪一格還空著，就知道下一份資料該向哪個單位查，也知道眼前這則新聞究竟能回答到哪一步。</p>   <!-- Reactions --> <div class="reactions no-print"> <div class="ask">這篇對你有幫助嗎？</div> <div class="react-buttons"> <button type="button" class="react-btn" data-react="useful"> <svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
+  <path d="M7 10v12" />
+</svg>
+ <span>覺得有用</span> <span class="count" data-react-count="useful">—</span> </button> <button type="button" class="react-btn" data-react="bookmark"> <svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+</svg>
+ <span>收藏</span> <span class="count" data-react-count="bookmark">—</span> </button> </div> <span class="meta">PUBLISHED · 2026 / 12 / 20</span> </div> <!-- Full CTA --> <div class="cta-full no-print"> <div class="cta-head"> <h4>把這篇帶走</h4> <span class="eyebrow">SAVE · SHARE · FEED</span> </div> <div class="cta-grid"> <a href="#" class="cta-cell" data-action="copy-link"> <div class="icon-box"><svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+</div> <div> <div class="label">複製連結 <span class="kbd">⌘ C</span></div> <div class="desc">把這篇 URL 存到 Notion、Pocket，或直接傳給朋友。</div> </div> </a> <a href="/blog/local-oath-deadlines/index.md" class="cta-cell" data-action="copy-md"> <div class="icon-box"><svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+</div> <div> <div class="label">複製 Markdown</div> <div class="desc">原始 .md 內容，餵 Gemini Notebook、ChatGPT 當研究素材。</div> </div> </a> <a href="https://notebook.google.com/?import=https%3A%2F%2Ftwtools.cc%2Fblog%2Flocal-oath-deadlines%2F" target="_blank" rel="noopener" class="cta-cell"> <div class="icon-box"><svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
+  <path d="M9 13a4.5 4.5 0 0 0 3-4" />
+  <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" />
+  <path d="M3.477 10.896a4 4 0 0 1 .585-.396" />
+  <path d="M6 18a4 4 0 0 1-1.967-.516" />
+  <path d="M12 13h4" />
+  <path d="M12 18h6a2 2 0 0 1 2 2v1" />
+  <path d="M12 8h8" />
+  <path d="M16 8V5a2 2 0 0 1 2-2" />
+  <circle cx="16" cy="13" r=".5" />
+  <circle cx="18" cy="3" r=".5" />
+  <circle cx="20" cy="21" r=".5" />
+  <circle cx="20" cy="8" r=".5" />
+</svg>
+</div> <div> <div class="label">送進 Gemini Notebook</div> <div class="desc">一鍵把本文加入你的 Gemini Notebook（原 NotebookLM）來源。</div> </div> </a> <a href="/blog/rss.xml" class="cta-cell"> <div class="icon-box"><svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 11a9 9 0 0 1 9 9" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <circle cx="5" cy="19" r="1" />
+</svg>
+</div> <div> <div class="label">訂閱 RSS</div> <div class="desc">每週一篇，更新就推到你的 Reader。</div> </div> </a> </div> </div> </div> <aside class="article-margin no-print"> <div class="margin-label">TWTOOLS / EDITORIAL</div> </aside> </div> </article>  <script data-blog-tool-click>
+    document.addEventListener('click', function (e) {
+      try {
+        var a = e.target && e.target.closest ? e.target.closest('article a[href]') : null;
+        if (!a) return;
+        var u = new URL(a.getAttribute('href'), location.href);
+        if (u.origin !== location.origin) return;
+        var seg = u.pathname.split('/').filter(Boolean)[0] || '';
+        if (!seg || seg === 'blog') return;
+        if (typeof window.twTrack === 'function') window.twTrack('blog', 'click', seg);
+      } catch (err) {}
+    }, { passive: true });
+  </script>  <section class="no-print"> <div class="adjacent"> <a href="/blog/taiwan-mortgage-rules-2026-december/"> <div class="arrow-row"> <svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+ <span class="eyebrow">PREV · 上一篇</span> </div> <div class="post-title">央行 12/18 房貸新制，第二戶能貸幾成？高價住宅門檻、頭期款與月付金試算</div> </a> <div style="background: var(--tw-page-bg);"></div> </div> </section> <div class="max-w-6xl mx-auto pb-2"> <div class="pt-5 mt-6 border-t flex flex-col md:flex-row md:items-baseline gap-x-6 gap-y-2" style="border-color: var(--tw-border);"> <span class="eyebrow shrink-0">姊妹站 · FAMILY</span> <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm" style="color: var(--tw-text-muted);"> <a href="https://aire.twtools.cc/" title="aire — AI Tool Atlas·AI 工具圖鑑" class="grow-underline whitespace-nowrap">aire — AI Tool Atlas·AI 工具圖鑑</a><a href="https://tree.twtools.cc/" title="樹洞21號 — 匿名 AI 心事平台" class="grow-underline whitespace-nowrap">樹洞21號 — 匿名 AI 心事平台</a><a href="https://foootball.twtools.cc/" title="@foootball — 2026 世界盃賽程" class="grow-underline whitespace-nowrap">@foootball — 2026 世界盃賽程</a><a href="https://baseball.twtools.cc/" title="@baseball — 中職 CPBL＋MLB 深度戰報" class="grow-underline whitespace-nowrap">@baseball — 中職 CPBL＋MLB 深度戰報</a><a href="https://basketball.twtools.cc/" title="籃球數據誌 — NBA・台灣職籃・HBL 戰績與數據" class="grow-underline whitespace-nowrap">籃球數據誌 — NBA・台灣職籃・HBL 戰績與數據</a><a href="https://racing.twtools.cc/" title="賽車數據誌 — F1 積分榜・台北時間賽曆・各站賽果" class="grow-underline whitespace-nowrap">賽車數據誌 — F1 積分榜・台北時間賽曆・各站賽果</a><a href="https://health.twtools.cc/" title="健檢數據誌 — 健檢報告上的數字，各機構判準並列" class="grow-underline whitespace-nowrap">健檢數據誌 — 健檢報告上的數字，各機構判準並列</a><a href="https://tender.twtools.cc/" title="標案雷達 — 網通設備標案查詢、押標金試算與規格預檢" class="grow-underline whitespace-nowrap">標案雷達 — 網通設備標案查詢、押標金試算與規格預檢</a><a href="https://geo.twtools.cc/" title="AI 能見度健檢 — 免費檢查網站 SEO 與 AI 搜尋能見度" class="grow-underline whitespace-nowrap">AI 能見度健檢 — 免費檢查網站 SEO 與 AI 搜尋能見度</a><a href="https://shhhh.cc/" title="Shhhh — 專業短網址管理平台" class="grow-underline whitespace-nowrap">Shhhh — 專業短網址管理平台</a><a href="https://dvdmaru.com/" title="dvdmaru — 把事實和敘事分開來看" class="grow-underline whitespace-nowrap">dvdmaru — 把事實和敘事分開來看</a> </div> </div> </div> </main>  <script type="module" src="/_assets/SidebarLayout.astro_astro_type_script_index_0_lang.qtscrtdu.js"></script> <script>
+    (function() {
+      var hamburger = document.getElementById('sidebar-hamburger');
+      var overlay = document.getElementById('sidebar-overlay');
+      var panel = document.getElementById('sidebar-panel');
+      var closeBtn = document.getElementById('sidebar-close');
+
+      // 手機開合。與 Sidebar.jsx（React 版）行為必須一致——2026-07-31 前兩者已漂移：
+      // React 版有 Escape 關閉與背景捲動鎖，本檔沒有，同一顆漢堡鈕兩種手感。
+      // 改任一邊時請同步另一邊（或更好：把行為再往下沉到共用層）。
+      function isOpen() {
+        return overlay && !overlay.classList.contains('hidden');
+      }
+      function openSidebar() {
+        panel.classList.remove('-translate-x-full');
+        panel.classList.add('translate-x-0');
+        overlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';   // 選單開著時鎖住背景捲動
+      }
+      function closeSidebar() {
+        panel.classList.remove('translate-x-0');
+        panel.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      if (hamburger) hamburger.addEventListener('click', openSidebar);
+      if (overlay) overlay.addEventListener('click', closeSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+
+      // Escape 關閉。只在開啟時作用,避免無謂地重設 body.overflow 干擾其他元件。
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) closeSidebar();
+      });
+
+      // ── 桌機收合 ──────────────────────────────────────────────
+      // 狀態的唯一真相是 <html> 的 class(BaseLayout boot script 已於繪製前套好),
+      // 這裡只負責切換與寫回偏好。手機不走這條(鈕在 <768px 由 CSS 隱藏)。
+      var toggle = document.querySelector('[data-sidebar-toggle]');
+      if (toggle) {
+        var root = document.documentElement;
+        var syncLabel = function () {
+          var collapsed = root.classList.contains('sidebar-collapsed');
+          toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+          toggle.setAttribute('aria-label', collapsed ? '展開側欄' : '收合側欄');
+        };
+        toggle.addEventListener('click', function () {
+          var collapsed = root.classList.toggle('sidebar-collapsed');
+          try { localStorage.setItem('tw-sidebar-collapsed', collapsed ? '1' : '0'); } catch (e) {}
+          syncLabel();
+        });
+        syncLabel();
+      }
+    })();
+  </script>  <!-- Affiliates.One / Adotone Ad Link 網站驗證碼（須 is:inline 才會原樣輸出，勿移除 is:inline） --> <script>var ConverlyCustomData = {channelId: null};</script> <script async defer src="https://cdn.adotone.com/production/adlinks/676dd203e573377526b0bfa14fb812f5265fb0db262acf5759eaf3acb67f8e66.js"></script> </body> </html> <script>
+  (function () {
+    // Print
+    var printBtn = document.getElementById('print-link');
+    if (printBtn) {
+      printBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.print();
+      });
+    }
+
+    // TOC smooth scroll
+    document.querySelectorAll('details.toc-block .toc-list a').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var target = document.querySelector(a.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        var y = target.getBoundingClientRect().top + window.scrollY - 24;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+        if (history.replaceState) history.replaceState(null, '', a.getAttribute('href'));
+      });
+    });
+
+    // Mobile TOC collapse by default
+    if (window.matchMedia('(max-width: 768px)').matches) {
+      var toc = document.querySelector('details.toc-block');
+      if (toc) toc.removeAttribute('open');
+    }
+
+    // Reactions — localStorage-backed toggle (per-slug)
+    var slug = location.pathname.replace(/\/+$/, '').split('/').pop() || 'post';
+    var STORAGE_KEY = 'twtools.reactions.' + slug;
+    var BASE = { useful: 0, bookmark: 0 };
+    function readState() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return { useful: false, bookmark: false };
+    }
+    function writeState(state) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+    function renderCount(key, state) {
+      var el = document.querySelector('[data-react-count="' + key + '"]');
+      if (!el) return;
+      el.textContent = String(BASE[key] + (state[key] ? 1 : 0));
+    }
+    function renderActive(key, state) {
+      var btn = document.querySelector('[data-react="' + key + '"]');
+      if (!btn) return;
+      btn.classList.toggle('is-active', !!state[key]);
+    }
+    var state = readState();
+    Object.keys(BASE).forEach(function (k) { renderCount(k, state); renderActive(k, state); });
+    document.querySelectorAll('[data-react]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-react');
+        state[key] = !state[key];
+        writeState(state);
+        renderCount(key, state);
+        renderActive(key, state);
+      });
+    });
+
+    // CTA: copy link
+    var copyLink = document.querySelector('[data-action="copy-link"]');
+    if (copyLink) {
+      copyLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(location.href).then(function () {
+            var label = copyLink.querySelector('.label');
+            if (!label) return;
+            var orig = label.innerHTML;
+            label.textContent = '已複製 ✓';
+            setTimeout(function () { label.innerHTML = orig; }, 1400);
+          });
+        }
+      });
+    }
+  })();
+</script>
