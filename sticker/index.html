@@ -244,6 +244,13 @@
       { id: 'doodle',     label: '塗鴉醜萌',   emoji: '✏️', desc: '粗黑線白底，故意畫爛' },
       { id: 'geo-min',    label: '極簡幾何',   emoji: '⚪', desc: '幾何色塊，臉只剩幾筆' },
       { id: 'glossy-emoji', label: '亮面 emoji', emoji: '🟡', desc: '光滑圓球質感，像手機表情' },
+      // 2026-12-28 搞怪畫風第二批：畫法本身就好笑
+      { id: 'sock-puppet', label: '襪子手偶',   emoji: '🧦', desc: '舊襪子縫的，眼睛一大一小' },
+      { id: 'ugly-clay',   label: '歪掉黏土',   emoji: '🏺', desc: '滿是指紋，捏歪的停格動畫' },
+      { id: 'gekiga',      label: '熱血劇畫',   emoji: '🔥', desc: '小事也畫得像生死決鬥' },
+      { id: 'rubber-hose', label: '黑白老卡通', emoji: '🎞️', desc: '1930 年代，手腳像水管' },
+      { id: 'collage',     label: '雜誌剪貼',   emoji: '✂️', desc: '五官東拼西湊，剪得很醜' },
+      { id: 'oil-portrait', label: '名畫正經臉', emoji: '🖼️', desc: '古典油畫，越認真越好笑' },
     ];
 
     const CAPTION_THEMES = [
@@ -385,9 +392,18 @@
       'doodle':    'IGNORE the rendering style of the reference image entirely (no anime linework, no cel-shading). Redraw it in a deliberately crude, childlike doodle style: thick uneven black marker outlines, mostly white/unfilled body with at most one or two flat accent colors, wobbly hand-drawn lines, no shading, no gradients, intentionally "badly drawn" ugly-cute look like a quick MS Paint scribble. Keep ONLY the most recognizable features (species, signature colors, signature accessory) and reduce everything else to a few strokes',
       'geo-min':   'IGNORE the rendering style of the reference image entirely. Redraw it in an extremely minimalist geometric style: the character is reduced to a few flat geometric shapes (circles, half-circles, rounded rectangles) in solid flat colors, the face is just 2-4 tiny strokes (dot eyes, one short line for the mouth), no outlines or hairline-thin outlines, no shading, no texture, no details. Keep only the signature colors and ONE identifying feature so the character is still recognizable',
       'glossy-emoji': 'IGNORE the rendering style of the reference image entirely. Redraw it in a glossy smartphone-emoji style: a smooth rounded, slightly 3D body like a shiny plastic ball or blob, soft gradients, one bright specular highlight on top, tiny stubby limbs, bold simple facial features, vivid saturated colors, rendered like Apple/Google emoji. Keep the species cue and signature colors',
+      // 2026-12-28 搞怪畫風第二批
+      'sock-puppet': 'IGNORE the rendering style of the reference image entirely. Remake the character as a badly homemade SOCK PUPPET, photographed as a real object: worn knitted sock fabric with visible knit texture and lint, clumsy uneven hand stitching, mismatched glued-on googly eyes (one clearly bigger than the other, pupils pointing in different directions), a floppy felt mouth, yarn or felt scraps for hair/ears, stubby felt arms. It must look like a failed craft project that is accidentally hilarious. Keep the head silhouette and snout/ear shape of the reference so the species stays unmistakable. Evenly lit flat green background with NO cast shadow, floor or vignette',
+      'ugly-clay':   'IGNORE the rendering style of the reference image entirely. Remake the character as a clumsy handmade PLASTICINE CLAY stop-motion figure, photographed as a real object: lumpy lopsided body, deep visible fingerprints and dents, unevenly mixed colors, bulging white ball eyes with tiny off-center pupils, an oversized wonky mouth with crooked teeth, features slightly sliding off the face. NOT smooth, NOT polished, NOT cute 3D render — it must look squashed by hand by a beginner. Keep the head silhouette and snout/ear shape of the reference so the species stays unmistakable. Evenly lit flat green background with NO cast shadow, floor or vignette',
+      'gekiga':      'IGNORE the rendering style of the reference image entirely. Redraw it in an absurdly over-dramatic 1980s hard-boiled action manga (gekiga) style: heavy black ink shadows, dense cross-hatching, chiselled square jaw, thick furious eyebrows, bulging veins, streaming manly tears or sweat, burning intense stare, as if this trivial moment were a fight to the death. The humor comes from treating something tiny with ridiculous seriousness. Muted colors allowed; no speed-line background, no sound-effect lettering. Keep the head silhouette and snout/ear shape of the reference so the species stays unmistakable',
+      'rubber-hose': 'IGNORE the rendering style of the reference image entirely. Redraw it in a 1930s RUBBER-HOSE cartoon style: strictly black, white and grey, long noodle-like arms and legs with no elbows or knees, white gloves, big shoes, pie-cut eyes, a huge manic grin, bouncy inked outlines, slight old-film grain on the character only. Unhinged vintage cheerfulness. The character itself is monochrome while the background stays flat solid green with no ground shadow. Keep the head silhouette and snout/ear shape of the reference so the species stays unmistakable',
+      'collage':     'IGNORE the rendering style of the reference image entirely. Remake it as an absurd CUT-OUT PAPER COLLAGE: body made of roughly scissored colored paper and old magazine scraps with visible white torn edges, one realistic printed-photo eye much bigger than the other eye, an oversized realistic printed-photo mouth with teeth, all pieces mismatched in scale and pasted on crooked. Surreal, silly, zine-like. No printed letters or words on any scrap. Keep the head silhouette and snout/ear shape of the reference so the species stays unmistakable. Evenly lit flat green background with NO cast shadow, floor or vignette',
+      'oil-portrait': 'IGNORE the rendering style of the reference image entirely. Redraw it as a pompous CLASSICAL OIL PAINTING of a 17th-century aristocrat: rich brush strokes, dramatic candle-lit shading, cracked varnish, ruffled lace collar or velvet robe, extremely dignified and self-important face even though the character and the situation are ridiculous. Humor comes from the deadly-serious grandeur. Paint ONLY the figure: no frame, no dark painted background. Keep the head silhouette and snout/ear shape of the reference so the species stays unmistakable',
     };
+    // 這幾款是「材質／畫種」本身的笑點：浮誇模式不能叫它改用馬克筆塗鴉
+    const STYLE_OWN_MEDIUM = new Set(['sock-puppet', 'ugly-clay', 'gekiga', 'rubber-hose', 'collage', 'oil-portrait']);
     // 這幾款的「保留角色辨識度」只保留物種＋主色＋一個特徵，其餘刻意簡化／畫歪（否則 PRESERVE 規則會把畫風拉回參考圖）
-    const STYLE_IDENTITY_RELAX = new Set(['doodle', 'geo-min', 'glossy-emoji']);
+    const STYLE_IDENTITY_RELAX = new Set(['doodle', 'geo-min', 'glossy-emoji', ...STYLE_OWN_MEDIUM]);
     // ============================================================
     // 2026-11-06 P9 第二刀：搞怪程度（E 構圖解禁 ＋ F 變形池開放到有字模式）
     // ============================================================
@@ -466,16 +482,21 @@
       'face drawn as a lumpy potato with dot eyes',
       'face blurred from shaking violently, several ghost outlines',
     ];
-    const goofyRules = (level) => {
+    const goofyRules = (level, style) => {
+      const ownMedium = STYLE_OWN_MEDIUM.has(style);
       if (level === 'normal') return [];
       const rules = [
-        '- DRAW IT DELIBERATELY OFF-MODEL AND UGLY-CUTE: wobbly outlines, asymmetrical features, awkward proportions. Clean, pretty, well-proportioned character art is a FAILURE here.',
+        ownMedium
+          ? '- MAKE IT DELIBERATELY OFF-MODEL AND ABSURD while staying 100% in the chosen art style and material: asymmetrical features, awkward proportions. A pretty, well-proportioned character is a FAILURE here.'
+          : '- DRAW IT DELIBERATELY OFF-MODEL AND UGLY-CUTE: wobbly outlines, asymmetrical features, awkward proportions. Clean, pretty, well-proportioned character art is a FAILURE here.',
         '- The pose or expression must look physically impossible or absurd. A normal standing pose or a polite smile is FORBIDDEN.',
         '- Keep only the character species, signature colors and ONE identifying feature; everything else may be wrecked for the joke.',
       ];
       if (level === 'extreme') rules.push(
-        '- 300% EXAGGERATION: distort the body and face far beyond anything anatomically possible. It should look like a crappy reaction-meme doodle that makes people laugh out loud, not an illustration.',
-        '- Ignore the reference image rendering style completely; redraw it as a crude marker scribble.',
+        '- 300% EXAGGERATION: distort the body and face far beyond anything anatomically possible. ' + (ownMedium ? 'It should make people laugh out loud like a reaction meme.' : 'It should look like a crappy reaction-meme doodle that makes people laugh out loud, not an illustration.'),
+        ownMedium
+          ? '- Keep the chosen art style and material unmistakable; do NOT turn it into a marker or pencil doodle.'
+          : '- Ignore the reference image rendering style completely; redraw it as a crude marker scribble.',
       );
       return rules;
     };
@@ -560,6 +581,75 @@
     // ============================================================
 
     /**
+     * 綠幕去背：綠度＝(G − max(R,B)) / G，陰影裡的綠幕綠度不變，棕／灰／白／黑的綠度約 0 所以不會被挖。
+     * 1. 從四邊往內擴，把相連的背景標出來（相鄰像素要漸變，遇到綠色角色的邊界會停）
+     * 2. 沒連到邊的洞（手臂和身體之間）只有顏色幾乎等於背景才挖，角色身上的綠葉、綠衣會留下
+     * 3. 緊鄰背景的 2px 做半透明並去掉綠邊
+     */
+    function keyOutGreen(d, w, h, bg, tolerance) {
+      const n = w * h;
+      const green = (i) => { const g = d[i + 1]; return g > 0 ? (g - Math.max(d[i], d[i + 2])) / g : 0; };
+      const bgGreen = (bg[1] - Math.max(bg[0], bg[2])) / bg[1];
+      const cut = bgGreen * Math.min(0.75, Math.max(0.3, 0.7 - tolerance * 0.004)); // 容差 25 → 0.6
+      // 綠色調要接近背景（藍綠、黃綠的角色不算背景）；用 R、B 相對 G 的比例比，不受明暗影響
+      const rr = bg[0] / bg[1], br = bg[2] / bg[1];
+      const hueOk = (i) => Math.abs(d[i] / d[i + 1] - rr) < 0.2 && Math.abs(d[i + 2] / d[i + 1] - br) < 0.2;
+      const isBg = (i) => d[i + 1] > 40 && green(i) >= cut && hueOk(i);
+      const step = (a, b) => Math.abs(d[a] - d[b]) + Math.abs(d[a + 1] - d[b + 1]) + Math.abs(d[a + 2] - d[b + 2]);
+
+      const mask = new Uint8Array(n);
+      const stack = new Int32Array(n);
+      let top = 0;
+      const seed = (p) => { if (!mask[p] && isBg(p * 4)) { mask[p] = 1; stack[top++] = p; } };
+      for (let x = 0; x < w; x++) { seed(x); seed((h - 1) * w + x); }
+      for (let y = 0; y < h; y++) { seed(y * w); seed(y * w + w - 1); }
+      while (top > 0) {
+        const p = stack[--top], x = p % w;
+        const go = (q) => { if (!mask[q] && isBg(q * 4) && step(p * 4, q * 4) < 36) { mask[q] = 1; stack[top++] = q; } };
+        if (x > 0) go(p - 1);
+        if (x < w - 1) go(p + 1);
+        if (p >= w) go(p - w);
+        if (p < n - w) go(p + w);
+      }
+      const holeT = tolerance * 1.6; // 容差 25 → 40
+      const isHole = (p) => { const i = p * 4; return !mask[p] && isBg(i) && Math.hypot(d[i] - bg[0], d[i + 1] - bg[1], d[i + 2] - bg[2]) < holeT; };
+      for (let s = 0; s < n; s++) {
+        if (!isHole(s)) continue;
+        // 一塊一塊量大小：超過畫面 5% 的多半是綠色角色的身體，不是洞
+        let end = 0; stack[end++] = s; mask[s] = 2;
+        for (let k = 0; k < end; k++) {
+          const p = stack[k], x = p % w;
+          for (const q of [x > 0 ? p - 1 : -1, x < w - 1 ? p + 1 : -1, p - w, p + w]) {
+            if (q >= 0 && q < n && isHole(q)) { mask[q] = 2; stack[end++] = q; }
+          }
+        }
+        const v = end <= n * 0.05 ? 1 : 3; // 3＝看過、保留
+        for (let k = 0; k < end; k++) mask[stack[k]] = v;
+      }
+      for (let p = 0; p < n; p++) if (mask[p] === 3) mask[p] = 0;
+      // 離背景 1px、2px 的邊緣
+      const near = new Uint8Array(n);
+      for (let r = 1; r <= 2; r++) {
+        for (let p = 0; p < n; p++) {
+          if (mask[p] || near[p]) continue;
+          const x = p % w;
+          const hit = (q) => (r === 1 ? mask[q] === 1 : near[q] === 1);
+          if ((x > 0 && hit(p - 1)) || (x < w - 1 && hit(p + 1)) || (p >= w && hit(p - w)) || (p < n - w && hit(p + w))) near[p] = r;
+        }
+      }
+      for (let p = 0; p < n; p++) {
+        const i = p * 4;
+        if (mask[p]) { d[i + 3] = 0; continue; }
+        if (!near[p]) continue;
+        const k = Math.min(1, Math.max(0, green(i) / bgGreen)); // 這個像素混了多少背景
+        if (k > 0.05) {
+          d[i + 3] = Math.min(d[i + 3], Math.round((1 - k) * 255));
+          d[i + 1] = Math.max(d[i], d[i + 2]);
+        }
+      }
+    }
+
+    /**
      * 智慧去背：取樣四角偵測背景色，精準移除該顏色。
      * 比 ML 模型更準確（不會誤切角色），比「去白」更通用（支援灰色/任何背景）。
      * @param {string} dataUrl - image data URL
@@ -602,6 +692,15 @@
           samples.sort((a, b) => (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2]));
           const mid = Math.floor(samples.length / 2);
           const bgR = samples[mid][0], bgG = samples[mid][1], bgB = samples[mid][2];
+
+          // 2026-12-28：Gemini 給的「綠幕」多半是偏黃的淺綠（例 156,183,92），離棕色／灰色很近，
+          // 只看色差會把棕毛、灰衣一起挖掉。背景確實是綠的就改看「有多綠」，其他背景色照舊走 Step 2。
+          if (bgG - Math.max(bgR, bgB) >= 20) {
+            keyOutGreen(d, w, h, [bgR, bgG, bgB], tolerance);
+            ctx.putImageData(imageData, 0, 0);
+            resolve(c.toDataURL('image/png'));
+            return;
+          }
 
           // Step 2: 計算每個像素與背景色的色差，透明化
           // Chroma key green (#00B140) 與自然色差距 >200，tolerance * 2.5 足夠
@@ -1548,16 +1647,24 @@
             <h2 className="text-xl font-bold text-gray-900 mb-1">選擇畫風</h2>
             <p className="text-gray-500 text-sm">AI 會將你的角色轉換為選定的畫風</p>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-            {ART_STYLES.map(s => (
-              <div key={s.id} onClick={() => setSelectedStyle(s.id)}
-                className={`style-card ${selectedStyle === s.id ? 'selected' : ''}`}>
-                <div className="text-3xl mb-2">{s.emoji}</div>
-                <div className="font-medium text-sm text-gray-900">{s.label}</div>
-                <div className="text-xs text-gray-400 mt-1">{s.desc}</div>
+          {[
+            { title: '🎨 一般畫風', list: ART_STYLES.filter(s => !STYLE_IDENTITY_RELAX.has(s.id)) },
+            { title: '🤪 搞怪畫風', list: ART_STYLES.filter(s => STYLE_IDENTITY_RELAX.has(s.id)) },
+          ].map(group => (
+            <div key={group.title}>
+              <div className="text-sm font-medium text-gray-900 mb-2">{group.title}</div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                {group.list.map(s => (
+                  <div key={s.id} onClick={() => setSelectedStyle(s.id)}
+                    className={`style-card ${selectedStyle === s.id ? 'selected' : ''}`}>
+                    <div className="text-3xl mb-2">{s.emoji}</div>
+                    <div className="font-medium text-sm text-gray-900">{s.label}</div>
+                    <div className="text-xs text-gray-400 mt-1">{s.desc}</div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
           {/* P9 第二刀：搞怪程度 */}
           <div className="bg-white rounded-xl border border-gray-200 p-4">
             <div className="text-sm font-medium text-gray-900 mb-1">🤪 搞怪程度</div>
@@ -1941,7 +2048,7 @@
         const isGoofy = goofyLevel !== 'normal';
         const bodyGag = isGoofy ? GOOFY_BODY_GAGS[index % GOOFY_BODY_GAGS.length] : '';
         const faceGag = isGoofy ? GOOFY_FACE_GAGS[index % GOOFY_FACE_GAGS.length] : '';
-        const goofyRuleLines = goofyRules(goofyLevel);
+        const goofyRuleLines = goofyRules(goofyLevel, selectedStyle);
         // P9 第四刀：套用 LINE 官方募集時，每張都要看得出主題元素
         const liveCampaignRule = liveCampaign
           ? `LINE OFFICIAL CAMPAIGN "${liveCampaign.title}": a reviewer must be able to tell at a glance that this sticker belongs to the campaign theme.`
