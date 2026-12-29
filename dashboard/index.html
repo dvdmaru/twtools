@@ -75,7 +75,7 @@
 <style>.sb-group-toggle{cursor:pointer;background:transparent;border:0}.sb-group-chev{display:inline-block;font-size:.9rem;line-height:1;transition:transform .15s ease}.sb-group-toggle[aria-expanded=true] .sb-group-chev{transform:rotate(90deg)}.sb-group-toggle:focus-visible{outline:2px solid var(--tw-brand-accent);outline-offset:-2px}@media(min-width:768px){html.sidebar-collapsed [data-sidebar-panel] [data-group-items][hidden]{display:block}}@media(prefers-reduced-motion:reduce){.sb-group-chev{transition:none}}
 </style>
 <link rel="stylesheet" href="/_assets/CycloneTrack.DNLmtbP2.css">
-<link rel="stylesheet" href="/_assets/dashboard@_@astro.GxxsPioV.css"></head> <body class="min-h-screen paper-noise">  <div class="dashv2 flex min-h-screen" style="background: var(--tw-page-bg);"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="20T1JC" prefix="r1" component-url="/_assets/SidebarIsland.2y-WEEdq.js" component-export="default" renderer-url="/_assets/client.DKYTfpNv.js" props="{&quot;currentPage&quot;:[0,&quot;dashboard&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;SidebarIsland&quot;,&quot;value&quot;:true}" await-children><link rel="preload" as="image" href="/logo-icon-128.png"/><button class="fixed top-3 left-3 z-50 md:hidden bg-warm-100 p-3 rounded-lg text-warm-900 text-lg">☰</button><div class="fixed inset-0 bg-black/60 z-30 md:hidden transition-opacity duration-300 opacity-0 pointer-events-none"></div><aside data-sidebar-panel="true" class="fixed top-0 left-0 h-full w-56 bg-warm-50 border-r border-warm-200 z-40 flex flex-col transition-transform duration-300 ease-in-out
+<link rel="stylesheet" href="/_assets/dashboard@_@astro.GxxsPioV.css"></head> <body class="min-h-screen paper-noise">  <div class="dashv2 flex min-h-screen" style="background: var(--tw-page-bg);"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="Z1Fq5lc" prefix="r1" component-url="/_assets/SidebarIsland.2y-WEEdq.js" component-export="default" renderer-url="/_assets/client.DKYTfpNv.js" props="{&quot;currentPage&quot;:[0,&quot;dashboard&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;SidebarIsland&quot;,&quot;value&quot;:true}" await-children><link rel="preload" as="image" href="/logo-icon-128.png"/><button class="fixed top-3 left-3 z-50 md:hidden bg-warm-100 p-3 rounded-lg text-warm-900 text-lg">☰</button><div class="fixed inset-0 bg-black/60 z-30 md:hidden transition-opacity duration-300 opacity-0 pointer-events-none"></div><aside data-sidebar-panel="true" class="fixed top-0 left-0 h-full w-56 bg-warm-50 border-r border-warm-200 z-40 flex flex-col transition-transform duration-300 ease-in-out
           -translate-x-full md:translate-x-0"><div data-sidebar-logo="true" class="p-4 border-b border-warm-200 flex items-center justify-between"><a href="/" class="flex items-center no-underline"><img src="/logo-icon-128.png" width="128" height="128" alt="TWTools" class="w-7 h-7 rounded-lg"/><span data-sidebar-brand="true" class="text-sm font-bold text-brand-600 ml-1.5">TWTools</span></a><div data-sidebar-collapse-hide="true" class="flex items-center gap-1"><button class="text-xs px-1.5 py-0.5 rounded border border-warm-300 text-warm-600 hover:text-warm-900 hover:border-warm-400 transition-colors" title="Switch to English">EN</button><button class="text-warm-600 hover:text-warm-900 md:hidden text-lg leading-none">✕</button></div></div><button type="button" data-sidebar-toggle="true" aria-expanded="true" aria-label="收合側欄" class="w-full items-center justify-center py-2 border-b border-warm-200 text-xs text-warm-600 hover:text-warm-900 transition-colors"><span class="chev inline-block leading-none">«</span><span data-sidebar-label="true" class="ml-1.5">收合側欄</span></button><nav data-sidebar-nav="true" class="flex-1 py-2 overflow-y-auto"><div><button type="button" data-sidebar-group="true" data-group-toggle="disaster" data-current="true" aria-expanded="true" aria-controls="sb-group-disaster" class="sb-group-toggle w-full px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-warm-400 hover:text-warm-600 flex items-center justify-between text-left"><span>防災即時</span><span class="sb-group-chev" aria-hidden="true">›</span></button><div id="sb-group-disaster" data-group-items="true"><a href="/typhoon/" data-sidebar-item="true" title="颱風停班停課" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🌀</span><span data-sidebar-label="true">颱風停班停課</span></a><a href="/rain/" data-sidebar-item="true" title="即時雨量" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">☔</span><span data-sidebar-label="true">即時雨量</span></a><a href="/dashboard/" data-sidebar-item="true" title="防災儀表板" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline bg-brand-100 text-brand-700 border-r-2 border-brand-500"><span class="text-base">🛡️</span><span data-sidebar-label="true">防災儀表板</span></a><a href="/reservoir/" data-sidebar-item="true" title="水庫即時水情" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">💧</span><span data-sidebar-label="true">水庫即時水情</span></a><a href="/dingfengbo/" data-sidebar-item="true" title="定風波 風雨時間軸" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🌧️</span><span data-sidebar-label="true">定風波 風雨時間軸</span></a><a href="/alerts/" data-sidebar-item="true" title="災害即時告警" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🚨</span><span data-sidebar-label="true">災害即時告警</span></a><a href="/dashboard/wall/" data-sidebar-item="true" title="颱風直播牆" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">📡</span><span data-sidebar-label="true">颱風直播牆</span></a></div></div><div><button type="button" data-sidebar-group="true" data-group-toggle="life" data-current="false" aria-expanded="false" aria-controls="sb-group-life" class="sb-group-toggle w-full px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-warm-400 hover:text-warm-600 flex items-center justify-between text-left"><span>生活查詢</span><span class="sb-group-chev" aria-hidden="true">›</span></button><div id="sb-group-life" data-group-items="true" hidden=""><a href="/address/" data-sidebar-item="true" title="地址中譯英" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🌐</span><span data-sidebar-label="true">地址中譯英</span></a><a href="/drone/" data-sidebar-item="true" title="無人機管制區查詢" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🛸</span><span data-sidebar-label="true">無人機管制區查詢</span></a><a href="/lottery/" data-sidebar-item="true" title="台灣彩券" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🎰</span><span data-sidebar-label="true">台灣彩券</span></a><a href="/lunar/" data-sidebar-item="true" title="農曆國曆" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🌙</span><span data-sidebar-label="true">農曆國曆</span></a><a href="/postal/" data-sidebar-item="true" title="郵遞區號" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">📮</span><span data-sidebar-label="true">郵遞區號</span></a><a href="/clock/" data-sidebar-item="true" title="翻頁時鐘" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🕐</span><span data-sidebar-label="true">翻頁時鐘</span></a><a href="/solar-terms/" data-sidebar-item="true" title="二十四節氣" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">☀️</span><span data-sidebar-label="true">二十四節氣</span></a><a href="/currency/" data-sidebar-item="true" title="匯率換算" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">💱</span><span data-sidebar-label="true">匯率換算</span></a><a href="/codex-reset/" data-sidebar-item="true" title="Codex 額度重置監看" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🔄</span><span data-sidebar-label="true">Codex 額度重置監看</span></a></div></div><div><button type="button" data-sidebar-group="true" data-group-toggle="docs" data-current="false" aria-expanded="false" aria-controls="sb-group-docs" class="sb-group-toggle w-full px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-warm-400 hover:text-warm-600 flex items-center justify-between text-left"><span>文件與計算</span><span class="sb-group-chev" aria-hidden="true">›</span></button><div id="sb-group-docs" data-group-items="true" hidden=""><a href="/proofread/" data-sidebar-item="true" title="錯別字檢查" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">✍️</span><span data-sidebar-label="true">錯別字檢查</span></a><a href="/image/" data-sidebar-item="true" title="圖片工具" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🖼️</span><span data-sidebar-label="true">圖片工具</span></a><a href="/pdf/" data-sidebar-item="true" title="PDF 工具" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">📄</span><span data-sidebar-label="true">PDF 工具</span></a><a href="/datecalc/" data-sidebar-item="true" title="日期計算器" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">📅</span><span data-sidebar-label="true">日期計算器</span></a><a href="/countdown/" data-sidebar-item="true" title="倒數計時器" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">⏳</span><span data-sidebar-label="true">倒數計時器</span></a><a href="/unit/" data-sidebar-item="true" title="單位換算" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">📏</span><span data-sidebar-label="true">單位換算</span></a></div></div><div><button type="button" data-sidebar-group="true" data-group-toggle="learn" data-current="false" aria-expanded="false" aria-controls="sb-group-learn" class="sb-group-toggle w-full px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-warm-400 hover:text-warm-600 flex items-center justify-between text-left"><span>學習與檢測</span><span class="sb-group-chev" aria-hidden="true">›</span></button><div id="sb-group-learn" data-group-items="true" hidden=""><a href="/seo/" data-sidebar-item="true" title="SEO/GEO/AEO" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">📊</span><span data-sidebar-label="true">SEO/GEO/AEO</span></a><a href="/vocabulary/" data-sidebar-item="true" title="英文單字片語" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🎓</span><span data-sidebar-label="true">英文單字片語</span></a></div></div><div><button type="button" data-sidebar-group="true" data-group-toggle="relax" data-current="false" aria-expanded="false" aria-controls="sb-group-relax" class="sb-group-toggle w-full px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-warm-400 hover:text-warm-600 flex items-center justify-between text-left"><span>放鬆小站</span><span class="sb-group-chev" aria-hidden="true">›</span></button><div id="sb-group-relax" data-group-items="true" hidden=""><a href="/where-today/" data-sidebar-item="true" title="今天在哪裡？" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">📍</span><span data-sidebar-label="true">今天在哪裡？</span></a><a href="/bee/" data-sidebar-item="true" title="小蜜蜂" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🐝</span><span data-sidebar-label="true">小蜜蜂</span></a><a href="/midnight/" data-sidebar-item="true" title="深夜宵夜所" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🌙</span><span data-sidebar-label="true">深夜宵夜所</span></a><a href="/woodenfish/" data-sidebar-item="true" title="電子木魚" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🪵</span><span data-sidebar-label="true">電子木魚</span></a><a href="/breathe/" data-sidebar-item="true" title="一起喘口氣" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">😮‍💨</span><span data-sidebar-label="true">一起喘口氣</span></a><a href="/invaders/" data-sidebar-item="true" title="太空侵略者" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">👾</span><span data-sidebar-label="true">太空侵略者</span></a><a href="/sand/" data-sidebar-item="true" title="指尖流沙" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">⌛</span><span data-sidebar-label="true">指尖流沙</span></a><a href="/moyu/" data-sidebar-item="true" title="摸魚螢幕" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🐟</span><span data-sidebar-label="true">摸魚螢幕</span></a><a href="/coin/" data-sidebar-item="true" title="別糾結" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🪙</span><span data-sidebar-label="true">別糾結</span></a><a href="/crab/" data-sidebar-item="true" title="打螃蟹" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🦀</span><span data-sidebar-label="true">打螃蟹</span></a></div></div><div><button type="button" data-sidebar-group="true" data-group-toggle="records" data-current="false" aria-expanded="false" aria-controls="sb-group-records" class="sb-group-toggle w-full px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-warm-400 hover:text-warm-600 flex items-center justify-between text-left"><span>公共紀錄</span><span class="sb-group-chev" aria-hidden="true">›</span></button><div id="sb-group-records" data-group-items="true" hidden=""><a href="/council/" data-sidebar-item="true" title="議員任內紀錄" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🏛️</span><span data-sidebar-label="true">議員任內紀錄</span></a><a href="/elections/" data-sidebar-item="true" title="選舉結果存檔" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🗳️</span><span data-sidebar-label="true">選舉結果存檔</span></a></div></div><div><div data-sidebar-group="true" class="px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-warm-400">更多</div><div id="sb-group-more" data-group-items="true"><a href="/blog/" data-sidebar-item="true" title="知識文章" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">📝</span><span data-sidebar-label="true">知識文章</span></a></div></div></nav><div data-sidebar-footer="true" class="p-3 border-t border-warm-200 text-xs text-warm-600 text-center space-y-1"><div class="flex justify-center gap-3"><a href="/about/" class="hover:text-warm-900 transition-colors no-underline" style="color:var(--tw-brand-accent)">關於</a><a href="/privacy/" class="hover:text-warm-900 transition-colors no-underline" style="color:var(--tw-brand-accent)">隱私權</a></div>打工牛馬的線上工具箱 © 2026</div></aside><!--astro:end--></astro-island> <main class="flex-1 min-w-0 md:ml-56 p-4 sm:p-6 lg:p-8"> <nav class="max-w-6xl mx-auto mb-6" aria-label="breadcrumb"> <div class="flex items-center gap-2 text-sm flex-wrap" style="color: var(--tw-text-muted);"> <a href="/" class="grow-underline">首頁</a><svg aria-hidden="true"
   class="w-3.5 h-3.5 lucide"
   xmlns="http://www.w3.org/2000/svg"
@@ -538,6 +538,9 @@
       var topPill = document.getElementById('top-pill');
       var refreshBtn = document.getElementById('db-refresh');
       var curState = 'calm';
+      // 天氣查詢的序號與狀態(2026-12-29 修):wxSeq 擋掉較早送出、較晚回來的回應;
+      // wxPending=這個地區的官方狀態還沒查回來,這段時間不產生分享文字;bannerKey=目前 Hero 狀態屬於哪個地區。
+      var wxSeq = 0, wxPending = true, bannerKey = '';
       var SIG_OF = { calm: 'ok', departing: 'ok', advisory: 'warn', approaching: 'warn', seawarn: 'warn', active: 'alert', unknown: 'warn' };
       var PILL_OF = { calm: '平時', departing: '颱風遠離', advisory: '特報生效', approaching: '颱風接近', seawarn: '海上警報', active: '警報生效', unknown: '狀態未確認' };
       var MARK_OF = { calm: '常', departing: '離', advisory: '特', approaching: '備', seawarn: '海', active: '警', unknown: '?' };
@@ -606,6 +609,29 @@
         '豪雨': '已達官方「豪雨」等級,低窪處與地下室注意積淹水——請關注官方警特報',
         '大雨': '已達官方「大雨」等級,外出注意瞬間強降雨與積水',
       };
+      // 挑代表站:先比官方分級(時雨量、3 小時、24 小時任一達標都算),同級再比 24 小時累積。
+      // 只拿 24 小時最大站判級會漏掉午後雷陣雨(時雨量達標、24 小時累積還低)——2026-12-29 修。
+      var RAIN_RANK = { '大雨': 1, '豪雨': 2, '大豪雨': 3, '超大豪雨': 4 };
+      function pickRainTop(pool) {
+        var best = null, bestRank = -1, bestV = -2;
+        pool.forEach(function (s) {
+          var r = RAIN_RANK[rainLevel(s)] || 0, v = s.past24h == null ? -1 : s.past24h;
+          if (r > bestRank || (r === bestRank && v > bestV)) { best = s; bestRank = r; bestV = v; }
+        });
+        return best;
+      }
+      // 三個欄位都缺值=這一站目前沒有讀數(量不到≠沒下雨)
+      function rainHasReading(s) { return s.past1h != null || s.past3h != null || s.past24h != null; }
+      // 告警影響範圍比對:官方範圍字串是「縣市+鄉鎮市區」。字串裡寫的是別的縣市就不算——
+      // 中正區、信義區、東區各縣市都有,只比區名會收到別縣市的告警(2026-12-29 修)。
+      function areaHit(area, cN, tN) {
+        var n = normTai(area);
+        var hasCounty = COUNTIES.some(function (co) { return n.indexOf(co) !== -1; });
+        if (hasCounty && n.indexOf(cN) === -1) return false;
+        if (!tN) return n.indexOf(cN) !== -1;
+        if (n === cN) return true; // 整個縣市級的告警,涵蓋所有區
+        return n.indexOf(tN) !== -1; // 範圍沒寫縣市時照舊只比區名(寧可多看不漏報)
+      }
 
       // ── 狀態橫幅(依 /weather 的 CWA 警報訊號)──
       // 你那縣市生效中的官方天氣特報(W-C0033)。
@@ -761,13 +787,7 @@
           d.alerts.forEach(function (a) {
             // 防漏報保險絲:影響範圍未解析的告警照樣顯示並標註(寧可多看不漏報)
             if (!a.areas || !a.areas.length) { unresolved++; hits.push(a); return; }
-            var match = a.areas.some(function (area) {
-              var n = normTai(area);
-              if (tN && n.indexOf(tN) !== -1) return true;
-              if (!tN && n.indexOf(cN) !== -1) return true;
-              if (tN && n === cN) return true; // 整個縣市級的告警,涵蓋所有區
-              return false;
-            });
+            var match = a.areas.some(function (area) { return areaHit(area, cN, tN); });
             if (match) hits.push(a);
           });
         }
@@ -840,10 +860,12 @@
           if (town && !inTown.length) scopeNote = '(' + esc(town) + '無測站,顯示' + esc(county) + ')';
         }
         if (!pool.length) { c.body.textContent = '查無雨量站資料。'; c.meta.textContent = ''; return; }
-        pool.sort(function (a, b) { return (b.past24h === null ? -1 : b.past24h) - (a.past24h === null ? -1 : a.past24h); });
-        var top = pool[0];
+        var top = pickRainTop(pool);
+        var max24 = pool.reduce(function (m, s) { return s.past24h != null && s.past24h > m ? s.past24h : m; }, -1);
+        // 代表站不是 24 小時累積最大的那一站時(因時雨量或 3 小時雨量達標被挑出),標題照實寫
+        var topLabel = (top.past24h == null ? -1 : top.past24h) >= max24 ? '最大站 ' : '官方分級最高站 ';
         c.body.innerHTML =
-          '<span class="block" style="color: var(--tw-text-secondary);">' + scopeNote + (curArea === 'all' ? '全台最大站 ' : '最大站 ') +
+          '<span class="block" style="color: var(--tw-text-secondary);">' + scopeNote + (curArea === 'all' ? '全台' : '') + topLabel +
           '<strong>' + esc(top.name) + '</strong>(' + esc(curArea === 'all' ? (top.county + ' ' + top.town) : top.town) + ')</span>' +
           gauge3(top);
         c.meta.textContent = '觀測 ' + (fmtIso(top.obsTime) || '—') + '・資料來源:中央氣象署(每 10 分鐘)' + (d.stale ? '(端點壅塞,顯示最近成功資料)' : '');
@@ -873,8 +895,14 @@
             if (!entry) return '<span class="block">' + label + ':<span class="rt-source">' + (label === '明日' ? tomorrowPendingMsg() : '尚未公布(通常傍晚起陸續發布)') + '</span></span>';
             var st = entry.statuses || {};
             var off = COUNTIES.filter(function (co) { var s = st[normTai(co)]; return s && s !== 'normal' && s !== 'tbd'; });
-            if (!off.length) return '<span class="block">' + label + ':<strong>22 縣市全數照常</strong></span>';
-            return '<span class="block">' + label + ':<strong style="color: #b45309;">' + esc(off.slice(0, 5).join('、')) + (off.length > 5 ? ' 等 ' + off.length + ' 縣市' : '') + ' 停班停課</strong><span class="rt-source block">(全日/時段/範圍明細看停班停課頁)</span></span>';
+            // 「尚未宣布」不是「照常」:有縣市還沒宣布就照實寫,不可併進全數照常(2026-12-29 修)
+            var tbdN = COUNTIES.filter(function (co) { return st[normTai(co)] === 'tbd'; }).length;
+            var tbdNote = tbdN ? '<span class="rt-source block">(' + tbdN + ' 縣市尚未宣布)</span>' : '';
+            if (!off.length) {
+              if (tbdN === COUNTIES.length) return '<span class="block">' + label + ':<span class="rt-source">各縣市尚未宣布</span></span>';
+              return '<span class="block">' + label + ':<strong>' + (tbdN ? '目前沒有縣市宣布停班停課' : '22 縣市全數照常') + '</strong>' + tbdNote + '</span>';
+            }
+            return '<span class="block">' + label + ':<strong style="color: #b45309;">' + esc(off.slice(0, 5).join('、')) + (off.length > 5 ? ' 等 ' + off.length + ' 縣市' : '') + ' 停班停課</strong><span class="rt-source block">(全日/時段/範圍明細看停班停課頁)</span>' + tbdNote + '</span>';
           }
           c.body.innerHTML = '<strong>全台</strong>' + aggLine('今日', dates[typhoonDateKey(0)]) + aggLine('明日', dates[typhoonDateKey(1)]);
           c.meta.textContent = '來源:行政院人事行政總處(DGPA)・22 縣市彙整';
@@ -1443,9 +1471,24 @@
       }
 
       function loadWeatherAndRender(county, town) {
+        var seq = ++wxSeq;
+        var key = curArea + '|' + county;
+        if (key !== bannerKey) {
+          // 換了地區(或全台/本地切換):上一個地區的狀態不能沿用,查回來之前先顯示確認中
+          wxPending = true;
+          curState = 'unknown';
+          heroCard.dataset.sig = 'warn';
+          heroDot.className = 'sig-dot warn';
+          heroStatus.textContent = '確認中…';
+          heroMark.textContent = '?';
+          heroBasis.innerHTML = '';
+          heroTime.textContent = '';
+          setPill('warn', '確認中');
+        }
         heroPlain.textContent = '正在確認官方警報狀態…';
         var url = DL + '/weather?county=' + encodeURIComponent(county) + (town ? '&town=' + encodeURIComponent(town) : '');
         return getJson(url, 20000).then(function (w) {
+          if (seq !== wxSeq) return; // 已經有更新的查詢送出,這一筆是舊地區的回應,丟掉
           cache.weather = w;
           renderTyInfo();
           // 區選單(氣象署官方行政區清單)
@@ -1475,9 +1518,12 @@
             setSig('db-card-forecast', sig, plain);
           })();
           renderActions(state);
+          wxPending = false; bannerKey = key;
           updateShare();
           return state;
         }).catch(function () {
+          if (seq !== wxSeq) return;
+          wxPending = false; bannerKey = key;
           cache.weather = null;
           renderTyInfo();
           renderBanner(null, county);
@@ -1505,7 +1551,7 @@
           var real = 0, unresolved = 0, severe = false;
           d.alerts.forEach(function (a) {
             if (!a.areas || !a.areas.length) { unresolved++; return; }
-            var match = a.areas.some(function (area) { var n = normTai(area); if (tN && n.indexOf(tN) !== -1) return true; if (!tN && n.indexOf(cN) !== -1) return true; if (tN && n === cN) return true; return false; });
+            var match = a.areas.some(function (area) { return areaHit(area, cN, tN); });
             if (match) { real++; if (/颱風|紅色/.test(String(a.category || ''))) severe = true; }
           });
           // 嚴重度照官方告警「類別」翻譯,不自創:一般官方告警=注意(NCDR 也含水庫放水、濃霧等輕度項目),
@@ -1525,14 +1571,15 @@
             pool = town ? d.stations.filter(function (s) { return normTai(s.county) === cN && normTai(s.town) === normTai(town); }) : [];
             if (!pool.length) pool = d.stations.filter(function (s) { return normTai(s.county) === cN; });
           }
-          if (!pool.length) { setSig('db-card-rain', 'ok', '查無雨量站。'); return; }
-          pool.sort(function (a, b) { return (b.past24h === null ? -1 : b.past24h) - (a.past24h === null ? -1 : a.past24h); });
-          var top = pool[0], lv = rainLevel(top);
+          if (!pool.length) { setSig('db-card-rain', 'warn', '查無雨量站,無法確認雨量。'); return; }
+          var top = pickRainTop(pool), lv = rainLevel(top);
           var anyRain = pool.some(function (s) { return (s.past1h || 0) > 0 || (s.past24h || 0) > 0; });
-          var where = curArea === 'all' ? '全台最大站' : '';
+          var anyReading = pool.some(rainHasReading);
+          var where = curArea === 'all' ? '全台有測站' : '';
           if (lv === '大雨') setSig('db-card-rain', 'warn', (where ? where + '已達官方「大雨」等級。' : '雨下得不小,已達官方「大雨」等級。'));
           else if (lv) setSig('db-card-rain', 'alert', (where ? where + '已達官方「' + lv + '」等級。' : '雨很大,已達官方「' + lv + '」等級。'));
-          else if (anyRain) setSig('db-card-rain', 'ok', (where ? '全台有雨,最大站未達官方警戒等級。' : '有下雨,未達官方警戒等級。'));
+          else if (anyRain) setSig('db-card-rain', 'ok', (where ? '全台有雨,沒有測站達官方警戒等級。' : '有下雨,未達官方警戒等級。'));
+          else if (!anyReading) setSig('db-card-rain', 'warn', '測站目前沒有讀數,無法確認雨量。');
           else setSig('db-card-rain', 'ok', (where ? '全台的雨都不大。' : '雨還好,不用擔心。'));
         })();
         // 停班停課
@@ -1542,27 +1589,38 @@
           var dates = d.dates || {};
           function off(s) { return s === 'off_all' || s === 'off_school' || s === 'off_partial'; }
           if (curArea === 'all') {
-            function cnt(offd) {
+            function cnt(offd, pred) {
               var e = dates[typhoonDateKey(offd)];
               if (!e) return null;
               var st = e.statuses || {};
-              return COUNTIES.filter(function (co) { return off(st[normTai(co)]); }).length;
+              return COUNTIES.filter(function (co) { return pred(st[normTai(co)]); }).length;
             }
-            var c0 = cnt(0), c1 = cnt(1);
+            function isTbd(s) { return s === 'tbd'; }
+            var c0 = cnt(0, off), c1 = cnt(1, off), b0 = cnt(0, isTbd), b1 = cnt(1, isTbd);
             if ((c1 || 0) > 0 || (c0 || 0) > 0) {
-              var n = Math.max(c1 || 0, c0 || 0), which = (c1 || 0) > 0 ? '明天' : '今天';
-              setSig('db-card-typhoon', 'alert', n + ' 縣市' + which + '停班停課。');
+              // 今天、明天各算各的,數字和日期不混用(2026-12-29 修)
+              var ps = [];
+              if ((c0 || 0) > 0) ps.push('今天 ' + c0 + ' 縣市');
+              if ((c1 || 0) > 0) ps.push('明天 ' + c1 + ' 縣市');
+              setSig('db-card-typhoon', 'alert', ps.join('、') + '停班停課。');
             } else if (c1 === null) { setSig('db-card-typhoon', 'warn', '明天尚未宣布,公告通常傍晚起陸續發布。'); }
+            else if ((b1 || 0) > 0) { setSig('db-card-typhoon', 'warn', '明天 ' + b1 + ' 縣市尚未宣布,以官方公告為準。'); }
+            else if ((b0 || 0) > 0) { setSig('db-card-typhoon', 'warn', '今天 ' + b0 + ' 縣市尚未宣布,以官方公告為準。'); }
             else setSig('db-card-typhoon', 'ok', '全台照常上班、上課。');
             return;
           }
           function stOf(offd) { var e = dates[typhoonDateKey(offd)]; if (e) return (e.statuses || {})[cN] || 'normal'; return offd === 0 ? ((d.statuses || {})[cN] || 'normal') : null; }
           var t0 = stOf(0), t1 = stOf(1);
           if (off(t1) || off(t0)) {
-            var which = off(t1) ? '明天' : '今天';
+            // 三種狀態照官方用詞分開寫(停班停課／只停課／部分地區),今天、明天各寫各的(2026-12-29 修)
+            var dayParts = [];
+            if (off(t0)) dayParts.push('今天' + TYPHOON_LABEL[t0]);
+            if (off(t1)) dayParts.push('明天' + TYPHOON_LABEL[t1]);
             var sev = (t1 === 'off_all' || t0 === 'off_all') ? 'alert' : 'warn';
-            setSig('db-card-typhoon', sev, esc(county) + which + '停止上班上課。');
-          } else if (t1 === 'tbd') { setSig('db-card-typhoon', 'warn', '明天尚未宣布,公告通常傍晚起陸續發布。'); }
+            var hasNote = [0, 1].some(function (k) { var e = dates[typhoonDateKey(k)]; return !!(e && e.notes && e.notes[cN]) && off(k === 0 ? t0 : t1); });
+            setSig('db-card-typhoon', sev, esc(county) + dayParts.join(',') + (hasNote ? '(有時段限定,看下方)' : '') + '。');
+          } else if (t0 === 'tbd') { setSig('db-card-typhoon', 'warn', '今天尚未宣布,以官方公告為準。'); }
+          else if (t1 === 'tbd') { setSig('db-card-typhoon', 'warn', '明天尚未宣布,公告通常傍晚起陸續發布。'); }
           else setSig('db-card-typhoon', 'ok', '照常上班、照常上課。');
         })();
       }
@@ -1607,7 +1665,12 @@
         return '【' + area + ' 防災狀況】\n' + line1 + '。\n' + line2 + '\n即時狀況看這頁:' + link;
       }
       function updateShare() {
-        var el = document.getElementById('share-preview'); if (el) el.textContent = buildShareText();
+        var el = document.getElementById('share-preview');
+        if (el) el.textContent = wxPending ? '正在確認官方警報狀態,確認後這裡會產生要傳的文字。' : buildShareText();
+        ['btn-line', 'btn-copy'].forEach(function (id) {
+          var b = document.getElementById(id);
+          if (b) { b.disabled = wxPending; b.style.opacity = wxPending ? '.5' : ''; }
+        });
         var desc = document.getElementById('share-desc');
         if (desc) desc.textContent = (curArea === 'all' ? '目前是全台總覽。' : (townSel.value ? '已選好「' + countySel.value + ' ' + townSel.value + '」。' : '目前是「' + countySel.value + '」全縣市。')) + '一句話讓家人知道狀況,附上這一頁的連結。';
       }
@@ -1638,7 +1701,10 @@
         renderTyVisual();
         decorateCards(county, town);
         updateShare();
-        stampUpdate();
+      }
+      // 「更新時間」與倒數只在真的重抓官方資料後才更新;切換地區只是重畫,不可蓋上新時間(2026-12-29 修)
+      function refreshAll() {
+        return fetchShared().then(function () { renderAll(); stampUpdate(); });
       }
 
       function fetchShared() {
@@ -1748,15 +1814,17 @@
       refreshBtn.addEventListener('click', function () {
         refreshBtn.disabled = true;
         report('dashboard_refresh', {});
-        fetchShared().then(renderAll);
+        refreshAll();
         setTimeout(function () { refreshBtn.disabled = false; }, 3000);
       });
       // 傳給家人:LINE 分享 + 複製文字(文字由 buildShareText 依目前狀態產生)
       document.getElementById('btn-line').addEventListener('click', function () {
+        if (wxPending) return;
         report('dashboard_share', { method: 'line', state: curState });
         window.open('https://line.me/R/share?text=' + encodeURIComponent(buildShareText()), '_blank', 'noopener');
       });
       document.getElementById('btn-copy').addEventListener('click', function () {
+        if (wxPending) return;
         var btn = this, txt = buildShareText();
         report('dashboard_share', { method: 'copy', state: curState });
         if (navigator.clipboard) {
@@ -1796,12 +1864,13 @@
       }
       setInterval(function () {
         remain--;
-        if (remain <= 0) { remain = AUTO_SECS; if (!document.hidden) fetchShared().then(renderAll); return; }
+        if (remain <= 0) { remain = AUTO_SECS; if (!document.hidden) refreshAll(); return; }
         var el = document.getElementById('countdown');
         if (el) el.textContent = String(Math.floor(remain / 60)).padStart(2, '0') + ':' + String(remain % 60).padStart(2, '0');
       }, 1000);
 
       fetchShared().then(function () {
+        stampUpdate();
         if (savedTown) {
           // 先渲染縣市,weather 回來後 town 選單就緒再帶入
           loadWeatherAndRender(countySel.value, savedTown).then(function () {
