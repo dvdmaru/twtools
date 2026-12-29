@@ -6,8 +6,8 @@ category_zh: '公民生活'
 category_en: 'Civic Life'
 readTime_zh: '8 分鐘'
 readTime_en: '8 min'
-summary_zh: '雲林縣長選舉差 173 票，張嘉郡已聲請全面重新計票。用中選會完整票數算千分之三門檻，分清保證金的分母、法院查封與開驗的差別，以及選委會何時重行審定。'
-summary_en: 'Yunlin’s top two candidates finished 173 votes apart. Learn how Taiwan’s recount threshold works, what sets the deposit, and how a court’s count reaches the election commission.'
+summary_zh: '雲林縣長選舉差 173 票，張嘉郡已聲請全面重新計票。用中選會完整票數算千分之三門檻，分清保證金的分母、法院查封與開驗的差別，以及選委會何時重行審定。12 月 18 日中選會重行審定後差距為 150 票，當選人不變。'
+summary_en: 'Yunlin’s top two candidates finished 173 votes apart. Learn how Taiwan’s recount threshold works, what sets the deposit, and how a court’s count reaches the election commission. After the recount, the commission confirmed a 150-vote margin on December 18 with the same winner.'
 cover: '/blog-images/taiwan-election-recount-threshold-yunlin-2026-cover.jpg'
 image_credits:
   - { src: 'taiwan-election-recount-threshold-yunlin-2026-cover.jpg', source: '票匭與紙張示意（AI 生成）', license: 'self-owned' }
@@ -15,6 +15,8 @@ keywords: ['選舉驗票', '重新計票', '選罷法第69條', '雲林縣長驗
 tags: ['公民生活', '選舉', '法律']
 author: 'TWTools 編輯部'
 ---
+
+> **2026 年 12 月 29 日更新：重新計票已完成，當選人不變。** 中選會 12 月 18 日委員會議依法院重新計票結果重行審定。雲林縣長劉建國 178,338 票、張嘉郡 178,188 票，差距由 173 票變成 150 票；花蓮縣長游淑貞 62,786 票、張峻 62,548 票，差距由 357 票變成 238 票。下文的門檻與保證金試算沿用 11 月 30 日當時的原開票數（雲林 173 票、花蓮 357 票），是聲請當下的算例。出處：[中選會 12 月 18 日新聞稿](https://web.cec.gov.tw/central/article/66717)。
 
 **雲林縣長差 173 票，符合聲請重新計票的票差門檻。** 中選會 638 個投開票所全數回報，劉建國 178,357 票、張嘉郡 178,184 票。兩人相差全縣有效票的 **0.0477%**，低於《公職人員選舉罷免法》第 69 條的 0.3%。張嘉郡已向雲林地院聲請全面重新計票。依中央社採訪，法院於 11 月 29 日晚間完成查封；本文截至 **2026 年 11 月 30 日上午（台北時間）**，沿用中選會原開票數，待法院重新計票及選委會審定。[中選會雲林得票表][yunlin]、[選罷法第 69 條][law]、[中央社查封現場報導][seal]
 
