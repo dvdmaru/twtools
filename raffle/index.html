@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="zh-TW"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><script>(function(){try{var s=localStorage.getItem('tw-sidebar-collapsed');var c=s===null?false:s==='1';if(c){document.documentElement.classList.add('sidebar-collapsed');}}catch(e){}})();</script><title>留言抽獎工具｜FB、IG 留言貼上就能抽，過程自動錄影 | TWTools</title><meta name="description" content="免費留言抽獎工具：貼上 Facebook、Instagram 留言，自動整理名單、排除重複與不符資格的人，抽獎過程直接錄成影片下載。沒有廣告、不用登入、不用粉專權限，名單不上傳。"><link rel="canonical" href="https://twtools.cc/raffle/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"留言抽獎工具｜FB、IG 留言貼上就能抽，過程自動錄影","url":"https://twtools.cc/raffle/","description":"免費留言抽獎工具：貼上 Facebook、Instagram 留言，自動整理名單、排除重複與不符資格的人，抽獎過程直接錄成影片下載。沒有廣告、不用登入、不用粉專權限，名單不上傳。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"zh-TW","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"TWTools","url":"https://twtools.cc"}}</script><link rel="icon" href="/favicon.png" type="image/png"><!-- RSS auto-discovery (Phase 1 Round 1 Task E) --><link rel="alternate" type="application/rss+xml" title="TWTools · Blog" href="/blog/rss.xml"><!-- Preconnect to critical third-party origins --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://www.googletagmanager.com"><!-- 2026-10-10 字重減重 10→8：去 Serif 500（0 用）、Mono 500（1 用→400）；Sans 300 保留（首頁 hero .accent 與放鬆頁副標是刻意的細體，拿掉會變常規字重）。每個 Noto 字重的 CSS 約 127KB raw。 --><!-- 2026-10-11 評估過字型自架（@fontsource 可變字重放 public/fonts，commit 7ced834）後回退：這頁本來就要抓 44 片／2.7MB 切片，
+       自架沒少 bytes，卻把它搬到 twtools.cc 同一條連線，把 island 的 JS chunk 餓到 55 秒才載完（DCL 3.3s→51.9s）。
+       GitHub Pages 自架不划算；要再減只能減字重或改設計。紀錄見 CoWork/Charlie/2026-10-10/twtools-review/README.md。 --><!-- Google Fonts: Noto Sans TC (UI/body) + Noto Serif TC (Hero/h2/編輯感) + JetBrains Mono (eyebrow/編號/mono 標籤) --><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400&display=swap"></noscript><!-- Open Graph --><meta property="og:type" content="website"><meta property="og:url" content="https://twtools.cc/raffle/"><meta property="og:title" content="留言抽獎工具｜FB、IG 留言貼上就能抽，過程自動錄影 | TWTools"><meta property="og:description" content="免費留言抽獎工具：貼上 Facebook、Instagram 留言，自動整理名單、排除重複與不符資格的人，抽獎過程直接錄成影片下載。沒有廣告、不用登入、不用粉專權限，名單不上傳。"><meta property="og:image" content="https://twtools.cc/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TWTools — 打工牛馬的線上工具箱"><meta property="og:locale" content="zh_TW"><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="留言抽獎工具｜FB、IG 留言貼上就能抽，過程自動錄影 | TWTools"><meta name="twitter:description" content="免費留言抽獎工具：貼上 Facebook、Instagram 留言，自動整理名單、排除重複與不符資格的人，抽獎過程直接錄成影片下載。沒有廣告、不用登入、不用粉專權限，名單不上傳。"><meta name="twitter:image" content="https://twtools.cc/og-image.png"><!-- Site-wide Organization JSON-LD(GEO/E-E-A-T signal, brand=schema source) --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TWTools","alternateName":["打工牛馬的線上工具箱","TWTools.cc"],"url":"https://twtools.cc/","logo":{"@type":"ImageObject","url":"https://twtools.cc/logo-full.png","width":363,"height":100},"sameAs":["https://github.com/dvdmaru","https://dvdmaru.substack.com","https://aire.twtools.cc"]}</script><!-- Google Analytics (async, non-blocking) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-0WTK2LJFTY"></script><script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    // 內部流量標記（2026-10-10）：開任何頁加 ?internal=1 會把本瀏覽器記成內部（?internal=0 取消），
+    // 之後所有事件帶 traffic_type=internal；GA4 後台「內部流量」資料篩選器啟用後就會排除。
+    // 用途＝Charlie 自己的裝置 + 我們用真瀏覽器驗頁面時的流量，不再灌進使用數據。
+    var twInternal = false;
+    try {
+      var twQ = new URLSearchParams(location.search).get('internal');
+      if (twQ === '1') localStorage.setItem('tw_internal', '1');
+      else if (twQ === '0') localStorage.removeItem('tw_internal');
+      twInternal = localStorage.getItem('tw_internal') === '1';
+    } catch (e) {}
+    gtag('config', 'G-0WTK2LJFTY', twInternal ? { traffic_type: 'internal' } : {});
+    // 全站工具內互動事件（2026-09-27）：一個事件名 tool_action，三個參數 tool／action／label，
+    // GA4 後台把三者註冊成事件範圍自訂維度即可分組看。React island 走 src/lib/track.js，inline script 直接呼叫 window.twTrack。
+    // 只在「離散動作」呼叫（按鈕、切 tab、選單改變），不要綁在每次打字上。
+    window.twTrack = function (tool, action, label, extra) {
+      try {
+        if (typeof gtag !== 'function') return;
+        var t = tool || (location.pathname.split('/').filter(Boolean)[0] || 'home');
+        var p = { tool: t, action: String(action || ''), label: label == null ? '' : String(label).slice(0, 100) };
+        if (extra && typeof extra === 'object') for (var k in extra) if (p[k] === undefined) p[k] = extra[k];
+        gtag('event', 'tool_action', p);
+      } catch (e) {}
+    };
+  </script><!-- Light mode only: remove dark class if present --><script>
+    document.documentElement.classList.remove('dark');
+  </script><!-- Tailwind：2026-10-10 起改 build-time（tailwind.config.cjs＋src/styles/tailwind.css），不再載 cdn.tailwindcss.com；
+       theme（brand／warm／accent 色票、darkMode class、typography plugin）原樣搬到 tailwind.config.cjs。 --><!-- Base styles + Theme CSS variables --><style>
+    body {
+      font-family: 'Noto Sans TC', -apple-system, 'PingFang TC', system-ui, sans-serif;
+      font-feature-settings: "palt" 1;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { loading: lazy; }
+    html { scroll-behavior: smooth; }
+
+    /* Lottery number grid */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+      gap: 5px;
+    }
+    @media (min-width: 640px) {
+      .num-grid {
+        grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+        gap: 6px;
+      }
+    }
+
+    /* Light-only — CSS variables for Morandi Warm 莫蘭迪柔粉底 */
+    :root {
+      --tw-page-bg: #faefee;
+      --tw-text-primary: #201914;
+      --tw-text-secondary: #5a4845;
+      --tw-text-muted: #786866;
+      --tw-surface: #fffbfa;
+      --tw-surface-hover: #f2e4e3;
+      --tw-border: #e5d3d1;
+      --tw-brand-text: #935e5c;
+      --tw-brand-accent: #7e5400;
+      --tw-hero-color: #7c4241;
+    }
+
+    body {
+      background-color: var(--tw-page-bg);
+      color: var(--tw-text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+  </style><link rel="stylesheet" href="/_assets/BaseLayout.lBJRRmsJ.css">
+<link rel="stylesheet" href="/_assets/raffle@_@astro.8IUPy20z.css">
+<style>.sb-group-toggle{cursor:pointer;background:transparent;border:0}.sb-group-chev{display:inline-block;font-size:.9rem;line-height:1;transition:transform .15s ease}.sb-group-toggle[aria-expanded=true] .sb-group-chev{transform:rotate(90deg)}.sb-group-toggle:focus-visible{outline:2px solid var(--tw-brand-accent);outline-offset:-2px}@media(min-width:768px){html.sidebar-collapsed [data-sidebar-panel] [data-group-items][hidden]{display:block}}@media(prefers-reduced-motion:reduce){.sb-group-chev{transition:none}}
+</style></head> <body class="min-h-screen paper-noise">  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"留言名單會不會被上傳？","acceptedAnswer":{"@type":"Answer","text":"不會。解析、抽獎、錄影都在你的瀏覽器裡完成，名單不會傳到任何伺服器，也不會存下來。重新整理或關掉頁面，名單就沒了，所以抽完記得先下載影片和名單。"}},{"@type":"Question","name":"為什麼不能貼網址就自動抓留言？","acceptedAnswer":{"@type":"Answer","text":"自動抓留言要取得你的粉專管理權限。這個工具不碰你的帳號，改成你自己展開留言、複製、貼上。"}},{"@type":"Question","name":"抽獎公平嗎？","acceptedAnswer":{"@type":"Answer","text":"得獎者由瀏覽器內建的密碼學亂數決定，每一筆符合資格的名單機率相同，抽中的人不會再被抽到。影片裡滾動閃過的名字只是動畫，不影響結果。"}},{"@type":"Question","name":"影片上的「指紋」是什麼？","acceptedAnswer":{"@type":"Answer","text":"把符合資格的名單換算成一組 12 碼代號。名單多一個人、少一個字，代號就會不同。抽獎前先把代號貼在留言區，之後就能對照影片，證明名單沒有換過。"}},{"@type":"Question","name":"對結果不滿意，可以重抽嗎？","acceptedAnswer":{"@type":"Answer","text":"可以，但影片會標示這是同一份名單的第幾次抽獎。只是想先看效果，請用「預演」，影片會蓋上「預演」字樣，也不計次數。次數記在這台電腦的瀏覽器裡，換一台電腦會重新算。"}},{"@type":"Question","name":"為什麼影片下載下來是 WebM？","acceptedAnswer":{"@type":"Answer","text":"少數瀏覽器不能直接錄成 MP4。改用新版的 Chrome、Edge 或 Safari，就會存成 MP4。"}}]}</script> <div class="flex min-h-screen" style="background: var(--tw-page-bg);"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="Z1hwzkr" prefix="r1" component-url="/_assets/SidebarIsland._TQuHNfu.js" component-export="default" renderer-url="/_assets/client.DKYTfpNv.js" props="{&quot;currentPage&quot;:[0,&quot;raffle&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;SidebarIsland&quot;,&quot;value&quot;:true}" await-children><link rel="preload" as="image" href="/logo-icon-128.png"/><button class="fixed top-3 left-3 z-50 md:hidden bg-warm-100 p-3 rounded-lg text-warm-900 text-lg">☰</button><div class="fixed inset-0 bg-black/60 z-30 md:hidden transition-opacity duration-300 opacity-0 pointer-events-none"></div><aside data-sidebar-panel="true" class="fixed top-0 left-0 h-full w-56 bg-warm-50 border-r border-warm-200 z-40 flex flex-col transition-transform duration-300 ease-in-out
+          -translate-x-full md:translate-x-0"><div data-sidebar-logo="true" class="p-4 border-b border-warm-200 flex items-center justify-between"><a href="/" class="flex items-center no-underline"><img src="/logo-icon-128.png" width="128" height="128" alt="TWTools" class="w-7 h-7 rounded-lg"/><span data-sidebar-brand="true" class="text-sm font-bold text-brand-600 ml-1.5">TWTools</span></a><div data-sidebar-collapse-hide="true" class="flex items-center gap-1"><button class="text-xs px-1.5 py-0.5 rounded border border-warm-300 text-warm-600 hover:text-warm-900 hover:border-warm-400 transition-colors" title="Switch to English">EN</button><button class="text-warm-600 hover:text-warm-900 md:hidden text-lg leading-none">✕</button></div></div><button type="button" data-sidebar-toggle="true" aria-expanded="true" aria-label="收合側欄" class="w-full items-center justify-center py-2 border-b border-warm-200 text-xs text-warm-600 hover:text-warm-900 transition-colors"><span class="chev inline-block leading-none">«</span><span data-sidebar-label="true" class="ml-1.5">收合側欄</span></button><nav data-sidebar-nav="true" class="flex-1 py-2 overflow-y-auto"><div><button type="button" data-sidebar-group="true" data-group-toggle="disaster" data-current="true" aria-expanded="true" aria-controls="sb-group-disaster" class="sb-group-toggle w-full px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-warm-400 hover:text-warm-600 flex items-center justify-between text-left"><span>防災即時</span><span class="sb-group-chev" aria-hidden="true">›</span></button><div id="sb-group-disaster" data-group-items="true"><a href="/typhoon/" data-sidebar-item="true" title="颱風停班停課" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🌀</span><span data-sidebar-label="true">颱風停班停課</span></a><a href="/rain/" data-sidebar-item="true" title="即時雨量" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">☔</span><span data-sidebar-label="true">即時雨量</span></a><a href="/dashboard/" data-sidebar-item="true" title="防災儀表板" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🛡️</span><span data-sidebar-label="true">防災儀表板</span></a><a href="/reservoir/" data-sidebar-item="true" title="水庫即時水情" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">💧</span><span data-sidebar-label="true">水庫即時水情</span></a><a href="/dingfengbo/" data-sidebar-item="true" title="定風波 風雨時間軸" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🌧️</span><span data-sidebar-label="true">定風波 風雨時間軸</span></a><a href="/alerts/" data-sidebar-item="true" title="災害即時告警" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🚨</span><span data-sidebar-label="true">災害即時告警</span></a><a href="/dashboard/wall/" data-sidebar-item="true" title="颱風直播牆" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">📡</span><span data-sidebar-label="true">颱風直播牆</span></a></div></div><div><button type="button" data-sidebar-group="true" data-group-toggle="life" data-current="false" aria-expanded="false" aria-controls="sb-group-life" class="sb-group-toggle w-full px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-warm-400 hover:text-warm-600 flex items-center justify-between text-left"><span>生活查詢</span><span class="sb-group-chev" aria-hidden="true">›</span></button><div id="sb-group-life" data-group-items="true" hidden=""><a href="/address/" data-sidebar-item="true" title="地址中譯英" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🌐</span><span data-sidebar-label="true">地址中譯英</span></a><a href="/drone/" data-sidebar-item="true" title="無人機管制區查詢" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🛸</span><span data-sidebar-label="true">無人機管制區查詢</span></a><a href="/lottery/" data-sidebar-item="true" title="台灣彩券" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🎰</span><span data-sidebar-label="true">台灣彩券</span></a><a href="/lunar/" data-sidebar-item="true" title="農曆國曆" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🌙</span><span data-sidebar-label="true">農曆國曆</span></a><a href="/postal/" data-sidebar-item="true" title="郵遞區號" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">📮</span><span data-sidebar-label="true">郵遞區號</span></a><a href="/clock/" data-sidebar-item="true" title="翻頁時鐘" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🕐</span><span data-sidebar-label="true">翻頁時鐘</span></a><a href="/solar-terms/" data-sidebar-item="true" title="二十四節氣" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">☀️</span><span data-sidebar-label="true">二十四節氣</span></a><a href="/currency/" data-sidebar-item="true" title="匯率換算" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">💱</span><span data-sidebar-label="true">匯率換算</span></a><a href="/codex-reset/" data-sidebar-item="true" title="Codex 額度重置監看" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🔄</span><span data-sidebar-label="true">Codex 額度重置監看</span></a></div></div><div><button type="button" data-sidebar-group="true" data-group-toggle="docs" data-current="false" aria-expanded="false" aria-controls="sb-group-docs" class="sb-group-toggle w-full px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-warm-400 hover:text-warm-600 flex items-center justify-between text-left"><span>文件與計算</span><span class="sb-group-chev" aria-hidden="true">›</span></button><div id="sb-group-docs" data-group-items="true" hidden=""><a href="/proofread/" data-sidebar-item="true" title="錯別字檢查" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">✍️</span><span data-sidebar-label="true">錯別字檢查</span></a><a href="/image/" data-sidebar-item="true" title="圖片工具" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🖼️</span><span data-sidebar-label="true">圖片工具</span></a><a href="/pdf/" data-sidebar-item="true" title="PDF 工具" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">📄</span><span data-sidebar-label="true">PDF 工具</span></a><a href="/datecalc/" data-sidebar-item="true" title="日期計算器" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">📅</span><span data-sidebar-label="true">日期計算器</span></a><a href="/countdown/" data-sidebar-item="true" title="倒數計時器" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">⏳</span><span data-sidebar-label="true">倒數計時器</span></a><a href="/unit/" data-sidebar-item="true" title="單位換算" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">📏</span><span data-sidebar-label="true">單位換算</span></a></div></div><div><button type="button" data-sidebar-group="true" data-group-toggle="learn" data-current="false" aria-expanded="false" aria-controls="sb-group-learn" class="sb-group-toggle w-full px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-warm-400 hover:text-warm-600 flex items-center justify-between text-left"><span>學習與檢測</span><span class="sb-group-chev" aria-hidden="true">›</span></button><div id="sb-group-learn" data-group-items="true" hidden=""><a href="/seo/" data-sidebar-item="true" title="SEO/GEO/AEO" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">📊</span><span data-sidebar-label="true">SEO/GEO/AEO</span></a><a href="/vocabulary/" data-sidebar-item="true" title="英文單字片語" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🎓</span><span data-sidebar-label="true">英文單字片語</span></a></div></div><div><button type="button" data-sidebar-group="true" data-group-toggle="relax" data-current="false" aria-expanded="false" aria-controls="sb-group-relax" class="sb-group-toggle w-full px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-warm-400 hover:text-warm-600 flex items-center justify-between text-left"><span>放鬆小站</span><span class="sb-group-chev" aria-hidden="true">›</span></button><div id="sb-group-relax" data-group-items="true" hidden=""><a href="/where-today/" data-sidebar-item="true" title="今天在哪裡？" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">📍</span><span data-sidebar-label="true">今天在哪裡？</span></a><a href="/bee/" data-sidebar-item="true" title="小蜜蜂" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🐝</span><span data-sidebar-label="true">小蜜蜂</span></a><a href="/midnight/" data-sidebar-item="true" title="深夜宵夜所" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🌙</span><span data-sidebar-label="true">深夜宵夜所</span></a><a href="/woodenfish/" data-sidebar-item="true" title="電子木魚" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🪵</span><span data-sidebar-label="true">電子木魚</span></a><a href="/breathe/" data-sidebar-item="true" title="一起喘口氣" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">😮‍💨</span><span data-sidebar-label="true">一起喘口氣</span></a><a href="/invaders/" data-sidebar-item="true" title="太空侵略者" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">👾</span><span data-sidebar-label="true">太空侵略者</span></a><a href="/sand/" data-sidebar-item="true" title="指尖流沙" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">⌛</span><span data-sidebar-label="true">指尖流沙</span></a><a href="/moyu/" data-sidebar-item="true" title="摸魚螢幕" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🐟</span><span data-sidebar-label="true">摸魚螢幕</span></a><a href="/coin/" data-sidebar-item="true" title="別糾結" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🪙</span><span data-sidebar-label="true">別糾結</span></a><a href="/crab/" data-sidebar-item="true" title="打螃蟹" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🦀</span><span data-sidebar-label="true">打螃蟹</span></a></div></div><div><button type="button" data-sidebar-group="true" data-group-toggle="records" data-current="false" aria-expanded="false" aria-controls="sb-group-records" class="sb-group-toggle w-full px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-warm-400 hover:text-warm-600 flex items-center justify-between text-left"><span>公共紀錄</span><span class="sb-group-chev" aria-hidden="true">›</span></button><div id="sb-group-records" data-group-items="true" hidden=""><a href="/council/" data-sidebar-item="true" title="議員任內紀錄" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🏛️</span><span data-sidebar-label="true">議員任內紀錄</span></a><a href="/elections/" data-sidebar-item="true" title="選舉結果存檔" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">🗳️</span><span data-sidebar-label="true">選舉結果存檔</span></a></div></div><div><div data-sidebar-group="true" class="px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-warm-400">更多</div><div id="sb-group-more" data-group-items="true"><a href="/blog/" data-sidebar-item="true" title="知識文章" class="w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors no-underline text-warm-600 hover:bg-warm-100 hover:text-warm-900"><span class="text-base">📝</span><span data-sidebar-label="true">知識文章</span></a></div></div></nav><div data-sidebar-footer="true" class="p-3 border-t border-warm-200 text-xs text-warm-600 text-center space-y-1"><div class="flex justify-center gap-3"><a href="/about/" class="hover:text-warm-900 transition-colors no-underline" style="color:var(--tw-brand-accent)">關於</a><a href="/privacy/" class="hover:text-warm-900 transition-colors no-underline" style="color:var(--tw-brand-accent)">隱私權</a></div>打工牛馬的線上工具箱 © 2026</div></aside><!--astro:end--></astro-island> <main class="flex-1 min-w-0 md:ml-56 p-4 sm:p-6 lg:p-8"> <nav class="max-w-6xl mx-auto mb-6" aria-label="breadcrumb"> <div class="flex items-center gap-2 text-sm flex-wrap" style="color: var(--tw-text-muted);"> <a href="/" class="grow-underline">首頁</a><svg aria-hidden="true"
+  class="w-3.5 h-3.5 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+<span style="color: var(--tw-text-primary);">社群小編</span><svg aria-hidden="true"
+  class="w-3.5 h-3.5 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+<span style="color: var(--tw-text-primary);">留言抽獎</span> </div> </nav> <section class="max-w-6xl mx-auto mb-8"> <div class="flex items-center gap-3 mb-4"><span class="brand-dot"></span><span class="eyebrow">SOCIAL · 社群小編</span></div> <h1 class="font-serif-tc font-black tracking-cn mb-5" style="font-size: clamp(36px, 5.4vw, 60px); line-height: 1.06; color: var(--tw-hero-color); letter-spacing: -0.015em;">留言抽獎</h1> <p class="text-base md:text-lg leading-relaxed mb-6 max-w-2xl" style="color: var(--tw-text-secondary);">貼上 Facebook 或 Instagram 的留言，自動整理成名單、挑掉不符資格的人。按下抽獎，整個過程直接錄成影片給你下載。</p> <div class="flex items-center gap-2 flex-wrap"> <span class="stamp">沒有廣告</span> <span class="stamp muted"><svg aria-hidden="true"
+  class="w-3 h-3 inline-block mr-1 -mt-0.5 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="16" r="1" />
+  <rect x="3" y="10" width="18" height="12" rx="2" />
+  <path d="M7 10V7a5 5 0 0 1 10 0v3" />
+</svg>
+名單不上傳</span> <span class="stamp muted"><svg aria-hidden="true"
+  class="w-3 h-3 inline-block mr-1 -mt-0.5 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <circle cx="9" cy="7" r="4" />
+  <line x1="17" x2="22" y1="8" y2="13" />
+  <line x1="22" x2="17" y1="8" y2="13" />
+</svg>
+不用登入</span> </div> </section> <div id="raffleApp" class="max-w-6xl mx-auto mb-16"> <section class="tool-shell rf-card"> <h2><span class="rf-no">1</span>貼上留言</h2> <div class="rf-tabs" role="group" aria-label="留言來源"> <button type="button" data-src="FB" aria-pressed="true">Facebook</button> <button type="button" data-src="IG" aria-pressed="false">Instagram</button> <button type="button" data-src="LIST" aria-pressed="false">名單或 CSV</button> </div> <ol class="rf-how" data-how="FB"> <li>用電腦打開貼文，留言排序改成「所有留言」。</li> <li>一直按「查看更多留言」，直到全部展開。有「查看隱藏的留言」也要點開。</li> <li>從第一則留言的名字，拖曳選到最後一則的「回覆」，複製後貼到下面。</li> </ol> <ol class="rf-how" data-how="IG" hidden> <li>用電腦打開貼文，按「＋」載入更多留言，直到全部展開。</li> <li>從第一則留言的帳號，拖曳選到最後一則的「回覆」，複製後貼到下面。</li> </ol> <p class="rf-how" data-how="LIST" hidden>一行一個名字，或從試算表直接複製貼上。有標題列時，會認「姓名」「留言」「時間」這幾欄。</p> <textarea id="rfPaste" rows="7" aria-label="貼上留言或名單" placeholder="在這裡貼上"></textarea> <div class="rf-row"> <button type="button" class="rf-btn primary" id="rfAdd">加入名單</button> <label class="rf-btn" for="rfFile">選擇 CSV 檔</label><input type="file" id="rfFile" accept=".csv,.txt,.tsv,text/csv,text/plain" class="rf-sr"> <button type="button" class="rf-btn" id="rfDemo">先用範例試試</button> <button type="button" class="rf-btn" id="rfClear" hidden>清空名單</button> </div> <p class="rf-msg" id="rfMsg" role="status"></p> <p class="rf-hint">留言很多可以分批貼，重複的會自動略過。FB 和 IG 也可以加在同一份名單一起抽。</p> </section> <section class="tool-shell rf-card"> <h2><span class="rf-no">2</span>設定資格</h2> <div class="rf-grid"> <label class="rf-f wide">留言必須包含的文字<textarea id="rfKw" rows="2" placeholder="例如：我想要新年好禮（每行一個，留空就不檢查）"></textarea></label> <label class="rf-f">有好幾行時<select id="rfKwMode"><option value="all">每一行都要有</option><option value="any">有其中一行就算</option></select></label> <label class="rf-f">留言截止時間<input type="datetime-local" id="rfEnd"></label> <label class="rf-f">不參加抽獎的帳號<input id="rfBan" placeholder="例如自己的粉專，用「、」分開" autocomplete="off"></label> <div class="rf-f rf-checks"> <label><input type="checkbox" id="rfOne" checked>同一個名字只算一次</label> <label><input type="checkbox" id="rfTag">要標記好友</label> </div> </div> </section> <section class="tool-shell rf-card"> <h2><span class="rf-no">3</span>檢查名單</h2> <p id="rfEmpty" class="rf-hint">貼上留言之後，名單會列在這裡，可以逐一排除或加回。</p> <div id="rfListWrap" hidden> <div class="rf-tabs" role="group" aria-label="篩選名單" id="rfFilter"> <button type="button" data-f="ok" aria-pressed="true">符合資格 <b id="rfNok">0</b></button> <button type="button" data-f="warn" aria-pressed="false">要自己看 <b id="rfNwarn">0</b></button> <button type="button" data-f="out" aria-pressed="false">已排除 <b id="rfNout">0</b></button> </div> <p class="rf-hint" id="rfNote"></p> <ul id="rfList" class="rf-list"></ul> <button type="button" class="rf-btn" id="rfMore" hidden>顯示更多</button> </div> </section> <section class="tool-shell rf-card"> <h2><span class="rf-no">4</span>抽獎並錄影</h2> <div class="rf-grid"> <label class="rf-f wide">活動名稱<input id="rfTitle" maxlength="60" placeholder="例如：新年留言抽好禮" autocomplete="off"></label> <label class="rf-f wide">獎品（可不填）<input id="rfPrize" maxlength="60" placeholder="例如：限量托特包" autocomplete="off"></label> <label class="rf-f">抽幾位<input type="number" id="rfWin" min="1" max="50" value="3" inputmode="numeric"></label> <label class="rf-f">備取幾位<input type="number" id="rfBak" min="0" max="50" value="0" inputmode="numeric"></label> <label class="rf-f">影片尺寸<select id="rfSize"><option value="portrait">直式 9:16（限動、Reels）</option><option value="square">方形 1:1（貼文）</option><option value="landscape">橫式 16:9</option></select></label> <label class="rf-f">影片主色<input type="color" id="rfColor" value="#7c4241"></label> <div class="rf-f rf-checks"> <label><input type="checkbox" id="rfMask">影片裡的名字遮住中間（也不顯示留言）</label> <label><input type="checkbox" id="rfHideText">影片不顯示留言內容</label> <label><input type="checkbox" id="rfSound" checked>音效</label> </div> </div> <p class="rf-print" id="rfPrint" hidden>名單指紋 <b id="rfPrintV"></b><button type="button" id="rfPrintCopy">複製</button></p> <div class="rf-row"> <button type="button" class="rf-btn primary big" id="rfGo" disabled>開始抽獎並錄影</button> <button type="button" class="rf-btn" id="rfTry" disabled>預演一次（不算數）</button> <button type="button" class="rf-btn" id="rfStop" hidden>停止</button> </div> <p class="rf-msg" id="rfGoMsg" role="status"></p> <div id="rfStage" class="rf-stage" hidden> <canvas id="rfCanvas" role="img" aria-label="抽獎畫面"></canvas> <div class="rf-bar"><i id="rfBar"></i></div> </div> <div id="rfResult" class="rf-result" hidden> <h3 id="rfResultH" tabindex="-1">抽獎結果</h3> <ol id="rfWinners"></ol> <div id="rfBakWrap" hidden><h4>備取</h4><ol id="rfBackups"></ol></div> <div class="rf-row"> <a class="rf-btn primary" id="rfDlVideo" hidden>下載影片</a> <button type="button" class="rf-btn" id="rfDlPng">下載結果圖</button> <button type="button" class="rf-btn" id="rfDlCsv">下載名單</button> <button type="button" class="rf-btn" id="rfCopy">複製得獎公告</button> </div> <p class="rf-msg" id="rfResMsg" role="status"></p> <p class="rf-hint">公布前先點進得獎者的留言，確認有照活動辦法完成（例如附圖、標記好友）。不符合的話就由備取遞補。</p> </div> </section> </div> <section id="raffleGuide" class="reading-col mb-16"> <div class="prose-cn"> <h2 class="section-h2"> <span class="num">§ 01</span> <span>抽獎前先做這三件事</span> </h2> <ol> <li><strong>截止隔天早上先複製一次留言。</strong>Instagram 只顯示「3 天」「1 週」這種時間，拖太久就分不出誰超過截止時間。Facebook 複製出來有完整日期，比較不受影響。</li> <li><strong>多抽幾位備取。</strong>附圖、標記好友這些條件，程式看不出來，要人點進留言確認。有備取，就不用為了一位不符資格的人重抽。</li> <li><strong>先預演一次。</strong>確認活動名稱、尺寸和顏色都對，再正式抽。</li> </ol> <h2 class="section-h2"> <span class="num">§ 02</span> <span>哪些要自己看</span> </h2> <p>好友標記從 Facebook 複製出來只剩名字，沒有「@」。所以勾了「要標記好友」，Facebook 的留言只會提醒，不會自動排除。</p> <p>不同的人可能同名。被當成重複排除的名單請看一眼，需要的話按「加回」。同一個人在 Facebook 和 Instagram 都留言，因為名字不同，會算成兩筆。</p> <h2 class="section-h2"> <span class="num">§ 03</span> <span>常見問題</span> </h2> <div class="mt-6"> <details class="faq-item" open> <summary> <div><span class="tool-index-num mr-3">01</span><span class="font-serif-tc text-base md:text-lg font-bold tracking-cn">留言名單會不會被上傳？</span></div> <div class="faq-icon"><svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+</div> </summary> <div class="faq-body pl-9">不會。解析、抽獎、錄影都在你的瀏覽器裡完成，名單不會傳到任何伺服器，也不會存下來。重新整理或關掉頁面，名單就沒了，所以抽完記得先下載影片和名單。</div> </details><details class="faq-item"> <summary> <div><span class="tool-index-num mr-3">02</span><span class="font-serif-tc text-base md:text-lg font-bold tracking-cn">為什麼不能貼網址就自動抓留言？</span></div> <div class="faq-icon"><svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+</div> </summary> <div class="faq-body pl-9">自動抓留言要取得你的粉專管理權限。這個工具不碰你的帳號，改成你自己展開留言、複製、貼上。</div> </details><details class="faq-item"> <summary> <div><span class="tool-index-num mr-3">03</span><span class="font-serif-tc text-base md:text-lg font-bold tracking-cn">抽獎公平嗎？</span></div> <div class="faq-icon"><svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+</div> </summary> <div class="faq-body pl-9">得獎者由瀏覽器內建的密碼學亂數決定，每一筆符合資格的名單機率相同，抽中的人不會再被抽到。影片裡滾動閃過的名字只是動畫，不影響結果。</div> </details><details class="faq-item"> <summary> <div><span class="tool-index-num mr-3">04</span><span class="font-serif-tc text-base md:text-lg font-bold tracking-cn">影片上的「指紋」是什麼？</span></div> <div class="faq-icon"><svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+</div> </summary> <div class="faq-body pl-9">把符合資格的名單換算成一組 12 碼代號。名單多一個人、少一個字，代號就會不同。抽獎前先把代號貼在留言區，之後就能對照影片，證明名單沒有換過。</div> </details><details class="faq-item"> <summary> <div><span class="tool-index-num mr-3">05</span><span class="font-serif-tc text-base md:text-lg font-bold tracking-cn">對結果不滿意，可以重抽嗎？</span></div> <div class="faq-icon"><svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+</div> </summary> <div class="faq-body pl-9">可以，但影片會標示這是同一份名單的第幾次抽獎。只是想先看效果，請用「預演」，影片會蓋上「預演」字樣，也不計次數。次數記在這台電腦的瀏覽器裡，換一台電腦會重新算。</div> </details><details class="faq-item"> <summary> <div><span class="tool-index-num mr-3">06</span><span class="font-serif-tc text-base md:text-lg font-bold tracking-cn">為什麼影片下載下來是 WebM？</span></div> <div class="faq-icon"><svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+</div> </summary> <div class="faq-body pl-9">少數瀏覽器不能直接錄成 MP4。改用新版的 Chrome、Edge 或 Safari，就會存成 MP4。</div> </details> </div> </div> </section> <footer class="border-t" style="border-color: var(--tw-border);"> <div class="max-w-6xl mx-auto pt-8 pb-2"> <div class="grid md:grid-cols-12 gap-6 items-center"> <div class="md:col-span-5 flex items-center gap-2"> <div class="w-8 h-8 rounded grid place-items-center" style="background: var(--tw-hero-color);"> <span class="font-serif-tc text-white text-base font-black">T</span> </div> <span class="font-serif-tc font-bold text-xl tracking-cn">TWTools</span> <span class="font-mono-tc text-xs ml-2" style="color: var(--tw-text-muted);"> 留言抽獎 </span> </div> <div class="md:col-span-7 flex flex-wrap gap-x-6 gap-y-2 md:justify-end text-sm" style="color: var(--tw-text-secondary);"> <a href="/" class="grow-underline">回首頁</a> <a href="/blog/" class="grow-underline">編輯室</a> <a href="/about/" class="grow-underline">關於</a> <a href="https://dvdmaru.com/" target="_blank" rel="noopener" class="grow-underline">dvdmaru ↗</a> <a href="mailto:hi@twtools.cc" class="grow-underline">hi@twtools.cc</a> </div> </div> <div class="pt-5 mt-6 border-t flex flex-col md:flex-row md:items-baseline gap-x-6 gap-y-2" style="border-color: var(--tw-border);"> <span class="eyebrow shrink-0">姊妹站 · FAMILY</span> <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm" style="color: var(--tw-text-muted);"> <a href="https://aire.twtools.cc/" title="aire — AI Tool Atlas·AI 工具圖鑑" class="grow-underline whitespace-nowrap">aire — AI Tool Atlas·AI 工具圖鑑</a><a href="https://tree.twtools.cc/" title="樹洞21號 — 匿名 AI 心事平台" class="grow-underline whitespace-nowrap">樹洞21號 — 匿名 AI 心事平台</a><a href="https://foootball.twtools.cc/" title="@foootball — 2026 世界盃賽程" class="grow-underline whitespace-nowrap">@foootball — 2026 世界盃賽程</a><a href="https://baseball.twtools.cc/" title="@baseball — 中職 CPBL＋MLB 深度戰報" class="grow-underline whitespace-nowrap">@baseball — 中職 CPBL＋MLB 深度戰報</a><a href="https://basketball.twtools.cc/" title="籃球數據誌 — NBA・台灣職籃・HBL 戰績與數據" class="grow-underline whitespace-nowrap">籃球數據誌 — NBA・台灣職籃・HBL 戰績與數據</a><a href="https://racing.twtools.cc/" title="賽車數據誌 — F1 積分榜・台北時間賽曆・各站賽果" class="grow-underline whitespace-nowrap">賽車數據誌 — F1 積分榜・台北時間賽曆・各站賽果</a><a href="https://health.twtools.cc/" title="健檢數據誌 — 健檢報告上的數字，各機構判準並列" class="grow-underline whitespace-nowrap">健檢數據誌 — 健檢報告上的數字，各機構判準並列</a><a href="https://tender.twtools.cc/" title="標案雷達 — 網通設備標案查詢、押標金試算與規格預檢" class="grow-underline whitespace-nowrap">標案雷達 — 網通設備標案查詢、押標金試算與規格預檢</a><a href="https://geo.twtools.cc/" title="AI 能見度健檢 — 免費檢查網站 SEO 與 AI 搜尋能見度" class="grow-underline whitespace-nowrap">AI 能見度健檢 — 免費檢查網站 SEO 與 AI 搜尋能見度</a><a href="https://shhhh.cc/" title="Shhhh — 專業短網址管理平台" class="grow-underline whitespace-nowrap">Shhhh — 專業短網址管理平台</a><a href="https://dvdmaru.com/" title="dvdmaru — 把事實和敘事分開來看" class="grow-underline whitespace-nowrap">dvdmaru — 把事實和敘事分開來看</a> </div> </div> <div class="mt-6 pt-5 border-t flex flex-col md:flex-row md:items-center md:justify-between gap-2" style="border-color: var(--tw-border);"> <div class="font-mono-tc text-xs" style="color: var(--tw-text-muted);">
+© 2023–2026 TWTOOLS · MADE IN TAIWAN
+</div> <div class="flex items-center gap-2 eyebrow"> <span class="brand-dot"></span> 為打工牛馬而作
+</div> </div> </div> </footer> </main> </div> <script type="module" src="/_assets/raffle.astro_astro_type_script_index_0_lang.BRoqJmmY.js"></script>  <!-- Affiliates.One / Adotone Ad Link 網站驗證碼（須 is:inline 才會原樣輸出，勿移除 is:inline） -->   </body> </html>
