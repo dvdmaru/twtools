@@ -177,6 +177,7 @@
 <h2 id="三php-修補版本與支援終止日期對照">三、PHP 修補版本與支援終止日期對照</h2>
 <p>以下支援期限指 <strong>PHP 專案的上游支援</strong>。Linux 發行版或商業長期支援（LTS）可能有自己的合約與回補政策，須另外確認。</p>
 <h3 id="目前受支援的-4-個分支">目前受支援的 4 個分支</h3>
+<div style="overflow-x:auto;margin:24px 0">
 
 
 
@@ -211,12 +212,12 @@
 
 
 
-
-<table><thead><tr><th>PHP 分支</th><th>10/25 維護狀態</th><th>安全支援結束日期</th><th>10/21 兩個 CVE 修補版</th></tr></thead><tbody><tr><td>8.5</td><td>一般維護</td><td>2029-12-31</td><td>8.5.12</td></tr><tr><td>8.4</td><td>一般維護</td><td>2028-12-31</td><td>8.4.27</td></tr><tr><td>8.3</td><td>僅安全修補</td><td>2027-12-31</td><td>8.3.36</td></tr><tr><td>8.2</td><td>僅安全修補</td><td>2026-12-31</td><td>8.2.35</td></tr></tbody></table>
+<table style="margin:0"><thead><tr><th>PHP 分支</th><th>10/25 維護狀態</th><th>安全支援結束日期</th><th>10/21 兩個 CVE 修補版</th></tr></thead><tbody><tr><td>8.5</td><td>一般維護</td><td>2029-12-31</td><td>8.5.12</td></tr><tr><td>8.4</td><td>一般維護</td><td>2028-12-31</td><td>8.4.27</td></tr><tr><td>8.3</td><td>僅安全修補</td><td>2027-12-31</td><td>8.3.36</td></tr><tr><td>8.2</td><td>僅安全修補</td><td>2026-12-31</td><td>8.2.35</td></tr></tbody></table></div>
 <p>一般維護包含錯誤與安全修正；轉為安全維護後，主要處理重大安全問題。8.4 的一般維護到 2026-12-31，8.5 到 2027-12-31。<a href="https://www.php.net/supported-versions.php">PHP 官方支援表</a></p>
 <p>表列四版是 10 月 21 日兩個 CVE 的正式修補版本。使用上游版本者，應安裝該分支已發布的最新修正版；若主機商有套件回補，判定方式見下一段。8.2 雖有本次修正，安全支援將於今年底結束，修補後仍要規劃遷移。<a href="https://www.php.net/archive/2026.php#2026-10-21-5">PHP 安全公告</a></p>
 <p>PHP 8.6 目前是候選測試版，不應拿來當正式站的升級捷徑。<a href="https://www.php.net/archive/2026.php#2026-10-21-6">PHP 8.6 RC4 發布說明</a></p>
 <h3 id="已終止支援eol的舊分支">已終止支援（EOL）的舊分支</h3>
+<div style="overflow-x:auto;margin:24px 0">
 
 
 
@@ -265,8 +266,7 @@
 
 
 
-
-<table><thead><tr><th>PHP 分支</th><th>上游支援終止日期</th></tr></thead><tbody><tr><td>8.1</td><td>2025-12-31</td></tr><tr><td>8.0</td><td>2023-11-26</td></tr><tr><td>7.4</td><td>2022-11-28</td></tr><tr><td>7.3</td><td>2021-12-06</td></tr><tr><td>7.2</td><td>2020-11-30</td></tr><tr><td>7.1</td><td>2019-12-01</td></tr><tr><td>7.0</td><td>2019-01-10</td></tr><tr><td>5.6</td><td>2018-12-31</td></tr><tr><td>5.5</td><td>2016-07-21</td></tr><tr><td>5.4</td><td>2015-09-03</td></tr></tbody></table>
+<table style="margin:0"><thead><tr><th>PHP 分支</th><th>上游支援終止日期</th></tr></thead><tbody><tr><td>8.1</td><td>2025-12-31</td></tr><tr><td>8.0</td><td>2023-11-26</td></tr><tr><td>7.4</td><td>2022-11-28</td></tr><tr><td>7.3</td><td>2021-12-06</td></tr><tr><td>7.2</td><td>2020-11-30</td></tr><tr><td>7.1</td><td>2019-12-01</td></tr><tr><td>7.0</td><td>2019-01-10</td></tr><tr><td>5.6</td><td>2018-12-31</td></tr><tr><td>5.5</td><td>2016-07-21</td></tr><tr><td>5.4</td><td>2015-09-03</td></tr></tbody></table></div>
 <p>資料來源：<a href="https://www.php.net/eol.php">PHP 已終止支援分支表</a>。日期採官方列值，不另推算成台北某個時刻突然停止運作；EOL 代表上游停止支援，程式不會因此自動關機。</p>
 <p>本次有一項例外：PHP 安全團隊為 <strong>7.4、8.0、8.1</strong> 提供最小原始碼回補，協助自行編譯或沒有 LTS 供應商的使用者。這沒有恢復這 3 個分支的正常支援，也不能延伸成「8.1 以下都有補丁」。小站長應請主機商處理，不建議照網路片段自行編譯正式主機。<a href="https://www.php.net/archive/2026.php#2026-10-21-5">原廠回補說明</a></p>
 <h3 id="版號比較舊也可能已回補">版號比較舊，也可能已回補</h3>

@@ -166,6 +166,7 @@
 <p>拿示範地址來看，Address Line 1 可以放 No. 55, Sec. 2, Jinshan S. Rd.。你可以倒讀驗證一次：No. 55 對回五十五號，Sec. 2 對回二段，Jinshan S. Rd. 對回金山南路。三個片段各對應中文地址的一個層級，沒有漏掉的，也沒有塞進不該放的東西。順序也符合英文習慣，從小單位往大單位排，也就是門牌在前、路名在後。</p>
 <p>有一個很容易混淆的地方：中華郵政在國際郵件橫式信封的書寫說明裡，把收件資料分成姓名、街道門牌、鄉鎮縣市與郵遞區號、國名等幾行（參考：<a href="https://subservices.post.gov.tw/post/internet/Postal/index.jsp?ID=21003">中華郵政國際郵件橫式信封書寫方式</a>）。那是一封實體信件上的行數安排，和網店表單的 Address Line 1、Line 2 沒有相同的定義。信封第一行是姓名，但網店表單裡姓名有專屬的 Name 或 Recipient 欄，不要因為郵局範例第一行是姓名，就把姓名塞進 Address Line 1。</p>
 <p>實際操作時，可以用下面這張表快速檢查每個欄位該放什麼。</p>
+<div style="overflow-x:auto;margin:24px 0">
 
 
 
@@ -205,12 +206,12 @@
 
 
 
-
-<table><thead><tr><th>欄位</th><th>示範填法</th><th>判讀重點</th></tr></thead><tbody><tr><td>Country</td><td>Taiwan</td><td>先選，欄位可能因此重排</td></tr><tr><td>Address Line 1</td><td>No. 55, Sec. 2, Jinshan S. Rd.</td><td>門牌與路段（無 District 欄時區名接行末）</td></tr><tr><td>Address Line 2</td><td>無樓室就留空</td><td>有樓層、室號才填</td></tr><tr><td>City</td><td>Taipei City</td><td>依畫面是自由輸入或下拉決定</td></tr><tr><td>District</td><td>Da-an District</td><td>有專欄就填，沒有則併入街道行</td></tr><tr><td>Postal code</td><td>106409</td><td>以門牌核對的完整碼為準</td></tr></tbody></table>
+<table style="margin:0"><thead><tr><th>欄位</th><th>示範填法</th><th>判讀重點</th></tr></thead><tbody><tr><td>Country</td><td>Taiwan</td><td>先選，欄位可能因此重排</td></tr><tr><td>Address Line 1</td><td>No. 55, Sec. 2, Jinshan S. Rd.</td><td>門牌與路段（無 District 欄時區名接行末）</td></tr><tr><td>Address Line 2</td><td>無樓室就留空</td><td>有樓層、室號才填</td></tr><tr><td>City</td><td>Taipei City</td><td>依畫面是自由輸入或下拉決定</td></tr><tr><td>District</td><td>Da-an District</td><td>有專欄就填，沒有則併入街道行</td></tr><tr><td>Postal code</td><td>106409</td><td>以門牌核對的完整碼為準</td></tr></tbody></table></div>
 <p>這張表的前提是畫面真的有這幾個欄位。如果畫面少了某一欄，後面的段落會說明該放去哪裡。另外，若欄位旁標示字數限制或格式提示，一律以畫面提示為準，本文不替任何商店設定限制。</p>
 <h2 id="city-要填縣市還是區依畫面的選單層級決定">City 要填縣市還是區？依畫面的選單層級決定</h2>
 <p>City 是最容易被字面誤導的欄位。台灣的行政層級是縣市、區或鄉鎮市，而不少海外表單的 City 是為其他國家設計的，不一定剛好等於台灣的某一層。HTML 標準把行政層級定義成 address-level 1 到 4，並說明各層對應的行政單位依國家而異（參考：<a href="https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill">WHATWG HTML Standard 的表單自動填入規格</a>）。換句話說，不要只看到 City 就機械式地填「區」，也不要斷言全世界的 City 都是縣市，要看這個畫面給了你哪些層級。</p>
 <p>下面用示範地址，列出四種常見畫面的處理方式。</p>
+<div style="overflow-x:auto;margin:24px 0">
 
 
 
@@ -240,8 +241,7 @@
 
 
 
-
-<table><thead><tr><th>畫面狀況</th><th>建議放法</th><th>要核對什麼</th></tr></thead><tbody><tr><td>有 City 與 District 兩欄</td><td>City 填 Taipei City，District 填 Da-an District</td><td>兩欄各自只放一個層級</td></tr><tr><td>只有 City，且是自由輸入</td><td>City 填 Taipei City，區名接在街道行末</td><td>預覽畫面是否保留區名</td></tr><tr><td>縣市下拉加區下拉</td><td>依選單層級選縣市，再選區</td><td>選項拼法是否與你的譯名對應</td></tr><tr><td>另有 State 或 Province 且選填</td><td>無明示就不重複填</td><td>商家是否有文字指示</td></tr></tbody></table>
+<table style="margin:0"><thead><tr><th>畫面狀況</th><th>建議放法</th><th>要核對什麼</th></tr></thead><tbody><tr><td>有 City 與 District 兩欄</td><td>City 填 Taipei City，District 填 Da-an District</td><td>兩欄各自只放一個層級</td></tr><tr><td>只有 City，且是自由輸入</td><td>City 填 Taipei City，區名接在街道行末</td><td>預覽畫面是否保留區名</td></tr><tr><td>縣市下拉加區下拉</td><td>依選單層級選縣市，再選區</td><td>選項拼法是否與你的譯名對應</td></tr><tr><td>另有 State 或 Province 且選填</td><td>無明示就不重複填</td><td>商家是否有文字指示</td></tr></tbody></table></div>
 <p>第二列值得多說一點。假設畫面沒有 District 欄，City 又是自由輸入，你把 City 填 Taipei City，這時 Da-an District 不能就此丟掉，因為少了區名，地址的層級就斷了一層。比較穩妥的做法，是把它放在自由地址欄的街道行末，變成 No. 55, Sec. 2, Jinshan S. Rd., Da-an District，然後在最終確認畫面核對標籤有沒有完整顯示。</p>
 <p>第三列是下拉選單的情況。選單裡的縣市、區名拼法，可能和你手上的譯名略有出入，例如連字號或大小寫的差異。這時以選單為準去選，選到對應的那個項目，不要硬把你的拼法打進去。選不到對應項目時，先確認 Country 是不是 Taiwan，因為選錯國家，選單內容也會跟著錯。</p>
 <p>第四列談的是 State 或 Province。台灣地址沒有美國那種州，所以如果這一欄是選填，又沒有商家的文字指示，不需要硬塞縣市進去，也不要把縣市同時填在 City 與 State 兩處。若這欄是必填，而下拉清單只有美國各州，就代表這個畫面可能不是為台灣收件設計的，這時請看下一節對郵遞區號的處理建議，同樣先查商家的台灣配送說明。</p>

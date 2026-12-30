@@ -181,6 +181,7 @@
 <p>所以 2026 年該重新校準的觀念是：<strong>在 AI 搜尋介面這一塊，先追求「被引用（被看見）」，再追求「被點擊」。</strong> 把成功只定義成「流量進站」，你會嚴重低估自己在 AI 答案裡累積的品牌資產——也會因為「看不到立即流量」而誤判優化沒用，提早放棄。</p>
 <h2 id="三各家介面到底怎麼挑來源力氣該花在哪">三、各家介面到底怎麼挑來源？力氣該花在哪</h2>
 <p>不同介面的挑選機制不一樣。搞清楚差異，才不會把力氣花錯地方。下面這張表先給你全貌，後面再逐一展開。</p>
+<div style="overflow-x:auto;margin:24px 0">
 
 
 
@@ -209,8 +210,7 @@
 
 
 
-
-<table><thead><tr><th>介面</th><th>來源從哪來</th><th>觀察到的傾向</th><th>官方有無公開規則</th></tr></thead><tbody><tr><td>Google AI Overviews / AI Mode</td><td>Google 自家索引與排名系統</td><td>把問題拆成多個子查詢去廣泛檢索（query fan-out）</td><td>有立場、無「AI 專屬排名因子」</td></tr><tr><td>ChatGPT 搜尋</td><td>由 OAI-SearchBot 建立的搜尋索引</td><td>偏好結構清楚、直接回答、可驗證的內容</td><td>有爬蟲說明、無公開加權規則</td></tr><tr><td>Perplexity</td><td>即時檢索網路（RAG 流程）</td><td>重視權威來源／第三方媒體、結論先行、時效</td><td>無公開排名規則</td></tr></tbody></table>
+<table style="margin:0"><thead><tr><th>介面</th><th>來源從哪來</th><th>觀察到的傾向</th><th>官方有無公開規則</th></tr></thead><tbody><tr><td>Google AI Overviews / AI Mode</td><td>Google 自家索引與排名系統</td><td>把問題拆成多個子查詢去廣泛檢索（query fan-out）</td><td>有立場、無「AI 專屬排名因子」</td></tr><tr><td>ChatGPT 搜尋</td><td>由 OAI-SearchBot 建立的搜尋索引</td><td>偏好結構清楚、直接回答、可驗證的內容</td><td>有爬蟲說明、無公開加權規則</td></tr><tr><td>Perplexity</td><td>即時檢索網路（RAG 流程）</td><td>重視權威來源／第三方媒體、結論先行、時效</td><td>無公開排名規則</td></tr></tbody></table></div>
 <p>⚠️ 提醒：除了 Google 與 OpenAI 對「機制與爬蟲」有官方說明外，下面凡是講到「哪種內容比較容易被選上」，多半是業界逆向工程的<strong>觀察與推論，不是官方確認的排名因子</strong>。請當成「傾向」來參考，不要當成保證。</p>
 <h3 id="google-ai-overviews--ai-mode本質仍是把-seo-做好">Google AI Overviews / AI Mode：本質仍是把 SEO 做好</h3>
 <p>Google 在官方文件〈AI Features and Your Website〉裡講得很直白：要出現在 AI Overviews 或 AI Mode，頁面「必須已被索引、且符合在 Google 搜尋中以摘要形式顯示的資格」，而且「沒有額外要求，也不需要其他特殊優化」。Google 甚至明說，你不需要為此建立新的機器可讀檔案，也沒有任何特殊的 schema.org 結構化資料是「必須」加的。</p>
@@ -242,6 +242,7 @@
 <h3 id="6-確認-ai-爬蟲進得來最容易被忽略卻最致命的一步">6. 確認 AI 爬蟲進得來（最容易被忽略、卻最致命的一步）</h3>
 <p>前面所有努力，前提是 AI 介面的爬蟲抓得到你。打開 <code>你的網站.com/robots.txt</code>，確認沒有封鎖 <code>OAI-SearchBot</code>、<code>PerplexityBot</code>、<code>Googlebot</code> 等。很多 WordPress 安全外掛預設把非 Googlebot 的爬蟲全擋掉——<strong>你以為網站對所有人開放，其實 AI 介面根本進不來。</strong> 這一步沒做，上面五項全是白費。</p>
 <p>把上面六項對照傳統 SEO，差異可以這樣理解：</p>
+<div style="overflow-x:auto;margin:24px 0">
 
 
 
@@ -281,8 +282,7 @@
 
 
 
-
-<table><thead><tr><th>重點</th><th>傳統 SEO 在意</th><th>AI 搜尋介面（GEO／AEO）在意</th></tr></thead><tbody><tr><td>目標</td><td>排進前幾名、被點進來</td><td>先被放進 AI 答案（被引用／被看見）</td></tr><tr><td>內容單位</td><td>整個頁面的關鍵字覆蓋</td><td>可被「整段抽走」的自足段落</td></tr><tr><td>結構</td><td>title／H1／關鍵字密度</td><td>結論先行、問句標題、可驗證數字</td></tr><tr><td>權威來源</td><td>反向連結（backlinks）</td><td>具名作者、來源標註、第三方提及</td></tr><tr><td>爬蟲設定</td><td>通常只顧 Googlebot</td><td>還要顧 OAI-SearchBot／PerplexityBot 等</td></tr><tr><td>衡量成功</td><td>自然流量、排名</td><td>被引用次數、AI 曝光、品牌被記住</td></tr></tbody></table>
+<table style="margin:0"><thead><tr><th>重點</th><th>傳統 SEO 在意</th><th>AI 搜尋介面（GEO／AEO）在意</th></tr></thead><tbody><tr><td>目標</td><td>排進前幾名、被點進來</td><td>先被放進 AI 答案（被引用／被看見）</td></tr><tr><td>內容單位</td><td>整個頁面的關鍵字覆蓋</td><td>可被「整段抽走」的自足段落</td></tr><tr><td>結構</td><td>title／H1／關鍵字密度</td><td>結論先行、問句標題、可驗證數字</td></tr><tr><td>權威來源</td><td>反向連結（backlinks）</td><td>具名作者、來源標註、第三方提及</td></tr><tr><td>爬蟲設定</td><td>通常只顧 Googlebot</td><td>還要顧 OAI-SearchBot／PerplexityBot 等</td></tr><tr><td>衡量成功</td><td>自然流量、排名</td><td>被引用次數、AI 曝光、品牌被記住</td></tr></tbody></table></div>
 <p>注意最後一行——這正是下一節的主題。</p>
 <h2 id="六怎麼觀測自己有沒有被-ai-引用">六、怎麼觀測自己有沒有被 AI 引用？</h2>
 <p>做了優化，總得能量測。這個領域的工具還不成熟，以下從「最直接」到「最間接」排列，並標清楚各自的限制。</p>

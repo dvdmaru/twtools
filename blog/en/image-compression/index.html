@@ -124,6 +124,7 @@
 <li>⚠️ <strong>A common trap</strong>: iPhone users uploading photos to local Taiwan e-commerce sites, government portals, or LINE OA backends often get rejected because HEIC isn’t accepted. Go to <strong>Settings → Camera → Formats → Most Compatible (JPEG)</strong> to avoid this</li>
 </ul>
 <h2 id="when-to-use-which-format">When to use which format?</h2>
+<div style="overflow-x:auto;margin:24px 0">
 
 
 
@@ -173,8 +174,7 @@
 
 
 
-
-<table><thead><tr><th>Image type</th><th>Recommended format</th><th>Why</th></tr></thead><tbody><tr><td>Portraits, scenery, product shots (social upload)</td><td><strong>JPEG</strong></td><td>100% platform compatibility</td></tr><tr><td>Logos, icons, buttons (needs transparency)</td><td><strong>PNG</strong> or <strong>WebP</strong></td><td>Transparency + sharp edges</td></tr><tr><td>Website hero (no transparency)</td><td><strong>AVIF + WebP fallback</strong></td><td>Smallest files + broad compatibility</td></tr><tr><td>Website hero (needs transparency)</td><td><strong>WebP</strong> (primary) + PNG (fallback)</td><td>Transparency and compression together</td></tr><tr><td>Screenshots, UI mockups</td><td><strong>PNG</strong></td><td>Lossless, keeps detail sharp</td></tr><tr><td>Social media sharing</td><td><strong>JPEG</strong></td><td>Most universally compatible</td></tr><tr><td>Email attachments</td><td><strong>JPEG</strong></td><td>Most universally compatible, small files</td></tr><tr><td>iPhone photo backup</td><td><strong>HEIC</strong> (inside Apple) or <strong>JPEG</strong> (cross-platform)</td><td>Depends on your purpose</td></tr></tbody></table>
+<table style="margin:0"><thead><tr><th>Image type</th><th>Recommended format</th><th>Why</th></tr></thead><tbody><tr><td>Portraits, scenery, product shots (social upload)</td><td><strong>JPEG</strong></td><td>100% platform compatibility</td></tr><tr><td>Logos, icons, buttons (needs transparency)</td><td><strong>PNG</strong> or <strong>WebP</strong></td><td>Transparency + sharp edges</td></tr><tr><td>Website hero (no transparency)</td><td><strong>AVIF + WebP fallback</strong></td><td>Smallest files + broad compatibility</td></tr><tr><td>Website hero (needs transparency)</td><td><strong>WebP</strong> (primary) + PNG (fallback)</td><td>Transparency and compression together</td></tr><tr><td>Screenshots, UI mockups</td><td><strong>PNG</strong></td><td>Lossless, keeps detail sharp</td></tr><tr><td>Social media sharing</td><td><strong>JPEG</strong></td><td>Most universally compatible</td></tr><tr><td>Email attachments</td><td><strong>JPEG</strong></td><td>Most universally compatible, small files</td></tr><tr><td>iPhone photo backup</td><td><strong>HEIC</strong> (inside Apple) or <strong>JPEG</strong> (cross-platform)</td><td>Depends on your purpose</td></tr></tbody></table></div>
 <h3 id="picture-element-fallback-strategy-web-development">Picture element fallback strategy (web development)</h3>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="html"><code><span class="line"><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">picture</span><span style="color:#E1E4E8">></span></span>
 <span class="line"><span style="color:#E1E4E8">  &#x3C;</span><span style="color:#85E89D">source</span><span style="color:#B392F0"> srcset</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"hero.avif"</span><span style="color:#B392F0"> type</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"image/avif"</span><span style="color:#E1E4E8">></span></span>
@@ -210,6 +210,7 @@
 </ul>
 <p><strong>Golden rule</strong>: resize the image for its actual use first, then compress. In most cases, smaller dimensions help more than tweaking quality.</p>
 <h2 id="2026-social-platform-image-specs">2026 social platform image specs</h2>
+<div style="overflow-x:auto;margin:24px 0">
 
 
 
@@ -270,8 +271,7 @@
 
 
 
-
-<table><thead><tr><th>Platform</th><th>Post image</th><th>OG / share image</th><th>Story / Reels</th><th>Profile image</th></tr></thead><tbody><tr><td>Facebook</td><td>1,200 × 630</td><td>1,200 × 630</td><td>1,080 × 1,920</td><td>170 × 170</td></tr><tr><td>Instagram (square)</td><td>1,080 × 1,080</td><td>1,200 × 630</td><td>1,080 × 1,920</td><td>320 × 320</td></tr><tr><td>Instagram (portrait)</td><td>1,080 × 1,350</td><td>—</td><td>—</td><td>—</td></tr><tr><td>X (Twitter)</td><td>1,200 × 675</td><td>1,200 × 675</td><td>—</td><td>400 × 400</td></tr><tr><td>LINE post</td><td>1,200 × 1,200</td><td>—</td><td>—</td><td>240 × 240</td></tr><tr><td>Threads</td><td>1,080 × 1,080</td><td>1,200 × 630</td><td>—</td><td>320 × 320</td></tr><tr><td>LinkedIn</td><td>1,200 × 627</td><td>1,200 × 627</td><td>—</td><td>400 × 400</td></tr></tbody></table>
+<table style="margin:0"><thead><tr><th>Platform</th><th>Post image</th><th>OG / share image</th><th>Story / Reels</th><th>Profile image</th></tr></thead><tbody><tr><td>Facebook</td><td>1,200 × 630</td><td>1,200 × 630</td><td>1,080 × 1,920</td><td>170 × 170</td></tr><tr><td>Instagram (square)</td><td>1,080 × 1,080</td><td>1,200 × 630</td><td>1,080 × 1,920</td><td>320 × 320</td></tr><tr><td>Instagram (portrait)</td><td>1,080 × 1,350</td><td>—</td><td>—</td><td>—</td></tr><tr><td>X (Twitter)</td><td>1,200 × 675</td><td>1,200 × 675</td><td>—</td><td>400 × 400</td></tr><tr><td>LINE post</td><td>1,200 × 1,200</td><td>—</td><td>—</td><td>240 × 240</td></tr><tr><td>Threads</td><td>1,080 × 1,080</td><td>1,200 × 630</td><td>—</td><td>320 × 320</td></tr><tr><td>LinkedIn</td><td>1,200 × 627</td><td>1,200 × 627</td><td>—</td><td>400 × 400</td></tr></tbody></table></div>
 <p>⚠️ Every platform recompresses images after you upload them (lowering quality a bit). Compressing to quality 80–85 yourself before uploading keeps the platform’s final output acceptable.</p>
 <h2 id="practical-compression-workflow">Practical compression workflow</h2>
 <ol>
@@ -292,6 +292,7 @@
 </ul>
 <h2 id="real-world-test-one-4k-landscape-photo">Real-world test: one 4K landscape photo</h2>
 <p>Using a 3,840 × 2,160 landscape photo (original JPEG 8.2 MB) as the baseline, here’s what different format/quality combinations actually produce:</p>
+<div style="overflow-x:auto;margin:24px 0">
 
 
 
@@ -359,8 +360,7 @@
 
 
 
-
-<table><thead><tr><th>Format</th><th align="right">Quality</th><th align="right">File size</th><th align="right">Visual quality (by eye)</th><th>Best for</th></tr></thead><tbody><tr><td>JPEG</td><td align="right">100</td><td align="right">9.6 MB</td><td align="right">Truly lossless (larger than original)</td><td>Print</td></tr><tr><td>JPEG</td><td align="right">85</td><td align="right">1.3 MB</td><td align="right">No visible difference</td><td><strong>Web standard</strong></td></tr><tr><td>JPEG</td><td align="right">70</td><td align="right">720 KB</td><td align="right">Visible if you look closely</td><td>Thumbnails</td></tr><tr><td>WebP</td><td align="right">80</td><td align="right">950 KB</td><td align="right">No visible difference</td><td>Website galleries</td></tr><tr><td>WebP</td><td align="right">65</td><td align="right">580 KB</td><td align="right">Close to JPEG 80</td><td>Mobile-first</td></tr><tr><td>AVIF</td><td align="right">60</td><td align="right">420 KB</td><td align="right">No visible difference</td><td><strong>Recommended 2026 mainstream</strong></td></tr><tr><td>AVIF</td><td align="right">45</td><td align="right">280 KB</td><td align="right">Visible if you look closely</td><td>Aggressive mobile optimization</td></tr><tr><td>PNG-24</td><td align="right">(lossless)</td><td align="right">11.4 MB</td><td align="right">Truly lossless</td><td>Not suitable for photos</td></tr></tbody></table>
+<table style="margin:0"><thead><tr><th>Format</th><th align="right">Quality</th><th align="right">File size</th><th align="right">Visual quality (by eye)</th><th>Best for</th></tr></thead><tbody><tr><td>JPEG</td><td align="right">100</td><td align="right">9.6 MB</td><td align="right">Truly lossless (larger than original)</td><td>Print</td></tr><tr><td>JPEG</td><td align="right">85</td><td align="right">1.3 MB</td><td align="right">No visible difference</td><td><strong>Web standard</strong></td></tr><tr><td>JPEG</td><td align="right">70</td><td align="right">720 KB</td><td align="right">Visible if you look closely</td><td>Thumbnails</td></tr><tr><td>WebP</td><td align="right">80</td><td align="right">950 KB</td><td align="right">No visible difference</td><td>Website galleries</td></tr><tr><td>WebP</td><td align="right">65</td><td align="right">580 KB</td><td align="right">Close to JPEG 80</td><td>Mobile-first</td></tr><tr><td>AVIF</td><td align="right">60</td><td align="right">420 KB</td><td align="right">No visible difference</td><td><strong>Recommended 2026 mainstream</strong></td></tr><tr><td>AVIF</td><td align="right">45</td><td align="right">280 KB</td><td align="right">Visible if you look closely</td><td>Aggressive mobile optimization</td></tr><tr><td>PNG-24</td><td align="right">(lossless)</td><td align="right">11.4 MB</td><td align="right">Truly lossless</td><td>Not suitable for photos</td></tr></tbody></table></div>
 <p>⚠️ Bottom line: <strong>AVIF 60 matches the visual quality of JPEG 85 while cutting file size by two thirds</strong>. If 95% of your visitors are on current Chrome, Safari, Edge, or Firefox, AVIF + JPEG fallback is the 2026 best practice.</p>
 <h2 id="common-image-optimization-mistakes">Common image optimization mistakes</h2>
 <p>These traps tend to undermine even careful optimization work:</p>

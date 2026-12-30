@@ -212,6 +212,7 @@ English
 <li>⚠️ <strong>常見坑</strong>:iPhone 用戶上傳圖片到台灣本土電商、政府網站、Line OA 後台時常因 HEIC 不被接受而失敗。**設定 → 相機 → 格式 → 切換到「最相容(JPEG)」**可避免</li>
 </ul>
 <h2 id="什麼時候用哪種格式">什麼時候用哪種格式?</h2>
+<div style="overflow-x:auto;margin:24px 0">
 
 
 
@@ -261,8 +262,7 @@ English
 
 
 
-
-<table><thead><tr><th>圖片類型</th><th>推薦格式</th><th>原因</th></tr></thead><tbody><tr><td>人物、風景、產品照(社群上傳)</td><td><strong>JPEG</strong></td><td>平台相容性 100%</td></tr><tr><td>Logo、圖示、按鈕(需透明)</td><td><strong>PNG</strong> 或 <strong>WebP</strong></td><td>透明 + 線條清晰</td></tr><tr><td>網站主視覺(無透明)</td><td><strong>AVIF + WebP fallback</strong></td><td>最小檔案 + 廣相容</td></tr><tr><td>網站主視覺(需透明)</td><td><strong>WebP</strong>(主)+ PNG(降級)</td><td>同時支援透明與壓縮</td></tr><tr><td>截圖、UI 設計稿</td><td><strong>PNG</strong></td><td>無損,保留清晰度</td></tr><tr><td>社群媒體分享</td><td><strong>JPEG</strong></td><td>最廣泛相容</td></tr><tr><td>電子郵件圖片</td><td><strong>JPEG</strong></td><td>最廣泛相容,檔案小</td></tr><tr><td>iPhone 拍照備份</td><td><strong>HEIC</strong>(Apple 內部)或 <strong>JPEG</strong>(跨平台)</td><td>看用途</td></tr></tbody></table>
+<table style="margin:0"><thead><tr><th>圖片類型</th><th>推薦格式</th><th>原因</th></tr></thead><tbody><tr><td>人物、風景、產品照(社群上傳)</td><td><strong>JPEG</strong></td><td>平台相容性 100%</td></tr><tr><td>Logo、圖示、按鈕(需透明)</td><td><strong>PNG</strong> 或 <strong>WebP</strong></td><td>透明 + 線條清晰</td></tr><tr><td>網站主視覺(無透明)</td><td><strong>AVIF + WebP fallback</strong></td><td>最小檔案 + 廣相容</td></tr><tr><td>網站主視覺(需透明)</td><td><strong>WebP</strong>(主)+ PNG(降級)</td><td>同時支援透明與壓縮</td></tr><tr><td>截圖、UI 設計稿</td><td><strong>PNG</strong></td><td>無損,保留清晰度</td></tr><tr><td>社群媒體分享</td><td><strong>JPEG</strong></td><td>最廣泛相容</td></tr><tr><td>電子郵件圖片</td><td><strong>JPEG</strong></td><td>最廣泛相容,檔案小</td></tr><tr><td>iPhone 拍照備份</td><td><strong>HEIC</strong>(Apple 內部)或 <strong>JPEG</strong>(跨平台)</td><td>看用途</td></tr></tbody></table></div>
 <h3 id="picture-元素降級方案網站開發">picture 元素降級方案(網站開發)</h3>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="html"><code><span class="line"><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">picture</span><span style="color:#E1E4E8">></span></span>
 <span class="line"><span style="color:#E1E4E8">  &#x3C;</span><span style="color:#85E89D">source</span><span style="color:#B392F0"> srcset</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"hero.avif"</span><span style="color:#B392F0"> type</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"image/avif"</span><span style="color:#E1E4E8">></span></span>
@@ -298,6 +298,7 @@ English
 </ul>
 <p><strong>黃金法則</strong>:先按使用場景調整解析度,再做品質壓縮。大多數情況下,縮小尺寸的效果遠勝調整壓縮品質。</p>
 <h2 id="2026-主流社群平台規格表">2026 主流社群平台規格表</h2>
+<div style="overflow-x:auto;margin:24px 0">
 
 
 
@@ -358,8 +359,7 @@ English
 
 
 
-
-<table><thead><tr><th>平台</th><th>貼文圖</th><th>OG / 分享圖</th><th>Story / Reels</th><th>大頭貼</th></tr></thead><tbody><tr><td>Facebook</td><td>1,200 × 630</td><td>1,200 × 630</td><td>1,080 × 1,920</td><td>170 × 170</td></tr><tr><td>Instagram(方圖)</td><td>1,080 × 1,080</td><td>1,200 × 630</td><td>1,080 × 1,920</td><td>320 × 320</td></tr><tr><td>Instagram(直圖)</td><td>1,080 × 1,350</td><td>—</td><td>—</td><td>—</td></tr><tr><td>X(Twitter)</td><td>1,200 × 675</td><td>1,200 × 675</td><td>—</td><td>400 × 400</td></tr><tr><td>LINE 貼文</td><td>1,200 × 1,200</td><td>—</td><td>—</td><td>240 × 240</td></tr><tr><td>Threads</td><td>1,080 × 1,080</td><td>1,200 × 630</td><td>—</td><td>320 × 320</td></tr><tr><td>LinkedIn</td><td>1,200 × 627</td><td>1,200 × 627</td><td>—</td><td>400 × 400</td></tr></tbody></table>
+<table style="margin:0"><thead><tr><th>平台</th><th>貼文圖</th><th>OG / 分享圖</th><th>Story / Reels</th><th>大頭貼</th></tr></thead><tbody><tr><td>Facebook</td><td>1,200 × 630</td><td>1,200 × 630</td><td>1,080 × 1,920</td><td>170 × 170</td></tr><tr><td>Instagram(方圖)</td><td>1,080 × 1,080</td><td>1,200 × 630</td><td>1,080 × 1,920</td><td>320 × 320</td></tr><tr><td>Instagram(直圖)</td><td>1,080 × 1,350</td><td>—</td><td>—</td><td>—</td></tr><tr><td>X(Twitter)</td><td>1,200 × 675</td><td>1,200 × 675</td><td>—</td><td>400 × 400</td></tr><tr><td>LINE 貼文</td><td>1,200 × 1,200</td><td>—</td><td>—</td><td>240 × 240</td></tr><tr><td>Threads</td><td>1,080 × 1,080</td><td>1,200 × 630</td><td>—</td><td>320 × 320</td></tr><tr><td>LinkedIn</td><td>1,200 × 627</td><td>1,200 × 627</td><td>—</td><td>400 × 400</td></tr></tbody></table></div>
 <p>⚠️ 各平台會自動再壓一輪(再降畫質),所以上傳前自己用 80-85 品質壓一次,讓平台壓出來品質仍可接受。</p>
 <h2 id="實務壓縮步驟">實務壓縮步驟</h2>
 <ol>
@@ -380,6 +380,7 @@ English
 </ul>
 <h2 id="真實壓縮效果實測同一張-4k-風景照">真實壓縮效果實測(同一張 4K 風景照)</h2>
 <p>以一張 3,840 × 2,160 風景照(原檔 JPEG 8.2 MB)為基準,在不同格式 + 品質下的實測:</p>
+<div style="overflow-x:auto;margin:24px 0">
 
 
 
@@ -447,8 +448,7 @@ English
 
 
 
-
-<table><thead><tr><th>格式</th><th align="right">品質</th><th align="right">檔案大小</th><th align="right">視覺品質(肉眼)</th><th>適用</th></tr></thead><tbody><tr><td>JPEG</td><td align="right">100</td><td align="right">9.6 MB</td><td align="right">完全無損(比原檔還大)</td><td>印刷</td></tr><tr><td>JPEG</td><td align="right">85</td><td align="right">1.3 MB</td><td align="right">看不出差異</td><td><strong>網路標準</strong></td></tr><tr><td>JPEG</td><td align="right">70</td><td align="right">720 KB</td><td align="right">仔細看能注意到</td><td>縮圖</td></tr><tr><td>WebP</td><td align="right">80</td><td align="right">950 KB</td><td align="right">看不出差異</td><td>網站圖庫</td></tr><tr><td>WebP</td><td align="right">65</td><td align="right">580 KB</td><td align="right">接近 JPEG 80</td><td>行動版優先</td></tr><tr><td>AVIF</td><td align="right">60</td><td align="right">420 KB</td><td align="right">看不出差異</td><td><strong>2026 主流推薦</strong></td></tr><tr><td>AVIF</td><td align="right">45</td><td align="right">280 KB</td><td align="right">仔細看能注意到</td><td>行動版極致優化</td></tr><tr><td>PNG-24</td><td align="right">(無損)</td><td align="right">11.4 MB</td><td align="right">完全無損</td><td>不適合照片</td></tr></tbody></table>
+<table style="margin:0"><thead><tr><th>格式</th><th align="right">品質</th><th align="right">檔案大小</th><th align="right">視覺品質(肉眼)</th><th>適用</th></tr></thead><tbody><tr><td>JPEG</td><td align="right">100</td><td align="right">9.6 MB</td><td align="right">完全無損(比原檔還大)</td><td>印刷</td></tr><tr><td>JPEG</td><td align="right">85</td><td align="right">1.3 MB</td><td align="right">看不出差異</td><td><strong>網路標準</strong></td></tr><tr><td>JPEG</td><td align="right">70</td><td align="right">720 KB</td><td align="right">仔細看能注意到</td><td>縮圖</td></tr><tr><td>WebP</td><td align="right">80</td><td align="right">950 KB</td><td align="right">看不出差異</td><td>網站圖庫</td></tr><tr><td>WebP</td><td align="right">65</td><td align="right">580 KB</td><td align="right">接近 JPEG 80</td><td>行動版優先</td></tr><tr><td>AVIF</td><td align="right">60</td><td align="right">420 KB</td><td align="right">看不出差異</td><td><strong>2026 主流推薦</strong></td></tr><tr><td>AVIF</td><td align="right">45</td><td align="right">280 KB</td><td align="right">仔細看能注意到</td><td>行動版極致優化</td></tr><tr><td>PNG-24</td><td align="right">(無損)</td><td align="right">11.4 MB</td><td align="right">完全無損</td><td>不適合照片</td></tr></tbody></table></div>
 <p>⚠️ 結論:<strong>AVIF 60 = JPEG 85 的視覺品質,但檔案小 2/3</strong>。如果網站訪客 95% 用 Chrome/Safari/Edge/Firefox 最新版,直接用 AVIF + 提供 JPEG fallback 是 2026 最佳實踐。</p>
 <h2 id="常見的圖片優化錯誤">常見的圖片優化錯誤</h2>
 <p>很多人會掉進這幾個陷阱,讓圖片優化效果打折扣:</p>

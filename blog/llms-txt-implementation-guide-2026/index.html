@@ -164,6 +164,7 @@
 <p>要特別澄清一個常見誤解：llms.txt <strong>不是用來「擋」AI 的</strong>。擋不擋 AI 爬蟲是 robots.txt 的工作。llms.txt 從頭到尾都是「歡迎讀、而且我幫你整理好了」的善意提供，它沒有任何封鎖語意。</p>
 <h2 id="llmstxt-vs-robotstxt-vs-sitemapxml一張表看懂分工">llms.txt vs robots.txt vs sitemap.xml：一張表看懂分工</h2>
 <p>這三個檔都放在網站根目錄、都是給機器看的純文字檔，最容易被搞混。但它們的目的、格式、權威性完全不同：</p>
+<div style="overflow-x:auto;margin:24px 0">
 
 
 
@@ -216,8 +217,7 @@
 
 
 
-
-<table><thead><tr><th>比較項目</th><th>llms.txt</th><th>robots.txt</th><th>sitemap.xml</th></tr></thead><tbody><tr><td>主要目的</td><td>給語言模型一份「重點內容導覽」</td><td>告訴爬蟲哪些路徑可抓／不可抓</td><td>列出全站網址幫爬蟲發現頁面</td></tr><tr><td>格式</td><td>Markdown（人類也好讀）</td><td>純文字指令（User-agent／Allow／Disallow）</td><td>XML</td></tr><tr><td>語意</td><td>「歡迎讀，重點在這」（策展）</td><td>「請勿進入」或「歡迎進入」（門禁）</td><td>「我有這些頁」（清單）</td></tr><tr><td>標準地位</td><td>社群提案，<strong>非</strong>正式標準</td><td>RFC 9309 正式標準（2022）</td><td>sitemaps.org 業界協定</td></tr><tr><td>主流支援</td><td>各家 AI <strong>皆未承諾</strong>線上讀取</td><td>Google／Bing 等主流搜尋爬蟲通常遵守（是否遵守取決於各爬蟲）</td><td>Google／Bing 等搜尋引擎廣泛支援</td></tr><tr><td>放置位置</td><td><code>/llms.txt</code></td><td><code>/robots.txt</code></td><td><code>/sitemap.xml</code></td></tr><tr><td>不裝會怎樣</td><td>幾乎無差別（目前少有引擎讀）</td><td>AI 爬蟲視為「全開放」</td><td>搜尋引擎靠連結自行爬，發現較慢</td></tr></tbody></table>
+<table style="margin:0"><thead><tr><th>比較項目</th><th>llms.txt</th><th>robots.txt</th><th>sitemap.xml</th></tr></thead><tbody><tr><td>主要目的</td><td>給語言模型一份「重點內容導覽」</td><td>告訴爬蟲哪些路徑可抓／不可抓</td><td>列出全站網址幫爬蟲發現頁面</td></tr><tr><td>格式</td><td>Markdown（人類也好讀）</td><td>純文字指令（User-agent／Allow／Disallow）</td><td>XML</td></tr><tr><td>語意</td><td>「歡迎讀，重點在這」（策展）</td><td>「請勿進入」或「歡迎進入」（門禁）</td><td>「我有這些頁」（清單）</td></tr><tr><td>標準地位</td><td>社群提案，<strong>非</strong>正式標準</td><td>RFC 9309 正式標準（2022）</td><td>sitemaps.org 業界協定</td></tr><tr><td>主流支援</td><td>各家 AI <strong>皆未承諾</strong>線上讀取</td><td>Google／Bing 等主流搜尋爬蟲通常遵守（是否遵守取決於各爬蟲）</td><td>Google／Bing 等搜尋引擎廣泛支援</td></tr><tr><td>放置位置</td><td><code>/llms.txt</code></td><td><code>/robots.txt</code></td><td><code>/sitemap.xml</code></td></tr><tr><td>不裝會怎樣</td><td>幾乎無差別（目前少有引擎讀）</td><td>AI 爬蟲視為「全開放」</td><td>搜尋引擎靠連結自行爬，發現較慢</td></tr></tbody></table></div>
 <p>從這張表可以看出三件事：</p>
 <ol>
 <li><strong>robots.txt 是門禁，sitemap.xml 是清單，llms.txt 是導覽。</strong> 三者不衝突、也不互相取代。你可以三個都有。</li>
