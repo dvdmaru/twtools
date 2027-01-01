@@ -91,6 +91,17 @@ input:focus,select:focus,textarea:focus { outline:none; box-shadow:0 0 0 3px rgb
 <script type="text/babel">
 const { useState, useEffect, useRef, useCallback, useMemo, createContext, useContext } = React;
 
+// 旅程天數（含首尾日）；沒填齊或回程早於出發回 0，不硬補成 1 天
+const tripDays = (start, end) => {
+  const diff = (Date.parse(end) - Date.parse(start)) / 86400000;
+  return diff >= 0 ? Math.round(diff) + 1 : 0;
+};
+// 使用者當地的今天（不用 toISOString()，那是 UTC，台灣早上 8 點前會變成昨天）
+const localToday = () => {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+};
+
 // ═══════════════════════════════════════════
 // i18n System
 // ═══════════════════════════════════════════
@@ -116,6 +127,7 @@ const T = {
     startDate: '出發日',
     endDate: '回程日',
     daysNights: (d) => `共 ${d} 天 ${d-1} 夜`,
+    endBeforeStart: '回程日不能早於出發日，請重新選擇。',
     currency: '幣別',
     totalBudget: '總預算',
     perPerson: '每人總預算',
@@ -211,6 +223,7 @@ const T = {
     startDate: '出发日',
     endDate: '回程日',
     daysNights: (d) => `共 ${d} 天 ${d-1} 晚`,
+    endBeforeStart: '回程日不能早于出发日，请重新选择。',
     currency: '币种',
     totalBudget: '总预算',
     perPerson: '每人总预算',
@@ -306,6 +319,7 @@ const T = {
     startDate: 'Departure',
     endDate: 'Return',
     daysNights: (d) => `${d} days ${d-1} nights`,
+    endBeforeStart: 'The return date cannot be earlier than the departure date.',
     currency: 'Currency',
     totalBudget: 'Total Budget',
     perPerson: 'Budget per person',
@@ -746,11 +760,9 @@ function StepDestination({ data, onChange, onNext, lang }) {
 // ── Step 2 ──
 function StepDatesAndBudget({ data, onChange, onNext, onBack }) {
   const t = useT();
-  const numDays = useMemo(() => {
-    if (!data.startDate || !data.endDate) return 0;
-    return Math.max(1, Math.ceil((new Date(data.endDate) - new Date(data.startDate)) / 86400000) + 1);
-  }, [data.startDate, data.endDate]);
-  const today = new Date().toISOString().split('T')[0];
+  const numDays = tripDays(data.startDate, data.endDate);
+  const badDates = !!data.startDate && !!data.endDate && numDays === 0;
+  const today = localToday();
   return (
     <div className="fade-in">
       <h2 className="text-2xl font-bold text-gray-800 mb-2">{t.step2Title}</h2>
@@ -761,6 +773,7 @@ function StepDatesAndBudget({ data, onChange, onNext, onBack }) {
         <div><label className="block text-sm font-medium text-gray-600 mb-1.5">{t.endDate}</label>
           <input type="date" value={data.endDate} min={data.startDate||today} onChange={e => onChange({ endDate: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white" /></div>
       </div>
+      {badDates && <div role="alert" className="mb-6 px-4 py-2.5 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm font-medium">{t.endBeforeStart}</div>}
       {numDays > 0 && <div className="mb-6 px-4 py-2.5 bg-brand-50 rounded-lg text-brand-700 text-sm font-medium">{t.daysNights(numDays)}</div>}
       <div className="grid grid-cols-3 gap-4 mb-4">
         <div className="col-span-1"><label className="block text-sm font-medium text-gray-600 mb-1.5">{t.currency}</label>
@@ -800,7 +813,7 @@ function StepDatesAndBudget({ data, onChange, onNext, onBack }) {
       </div>
       <div className="flex gap-3">
         <button onClick={onBack} className="px-6 py-3.5 rounded-xl border border-gray-300 text-gray-600 font-medium hover:bg-gray-50">{t.prevBtn}</button>
-        <button onClick={onNext} disabled={!data.startDate||!data.endDate||!data.budget}
+        <button onClick={onNext} disabled={numDays===0||!data.budget}
           className="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 text-white font-semibold text-lg disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-lg shadow-brand-200">{t.nextBtn}</button>
       </div>
     </div>
@@ -866,7 +879,7 @@ function StepPreferences({ data, onChange, onNext, onBack }) {
 // ── Step 4 ──
 function StepReview({ data, onBack, onGenerate, apiKey, setApiKey, quota }) {
   const t = useT();
-  const numDays = Math.max(1, Math.ceil((new Date(data.endDate)-new Date(data.startDate))/86400000)+1);
+  const numDays = tripDays(data.startDate, data.endDate);
   const sym = CURRENCY_SYMBOLS[data.currency]||'';
   const needKey = quota && quota.remaining <= 0;
   return (
@@ -1380,10 +1393,7 @@ function App() {
       return next;
     });
   }, []);
-  const numDays = useMemo(() => {
-    if (!formData.startDate||!formData.endDate) return 0;
-    return Math.max(1, Math.ceil((new Date(formData.endDate)-new Date(formData.startDate))/86400000)+1);
-  }, [formData.startDate, formData.endDate]);
+  const numDays = tripDays(formData.startDate, formData.endDate);
 
   const handleGenerate = async () => {
     setLoading(true); setError(null);
