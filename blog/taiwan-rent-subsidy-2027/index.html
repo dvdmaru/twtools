@@ -1,0 +1,512 @@
+<!DOCTYPE html><html lang="zh-TW"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><script>(function(){try{var s=localStorage.getItem('tw-sidebar-collapsed');var c=s===null?false:s==='1';if(c){document.documentElement.classList.add('sidebar-collapsed');}}catch(e){}})();</script><title>2027 租金補貼舊戶續約要補件嗎？同址合租怎麼算戶數、合法房屋怎麼查 | TWTools</title><meta name="description" content="116 年租金補貼元旦開放。符合條件的舊案由系統帶入，原址續約仍要補上新約。用一間三人合租的房子，試算同址最高核定戶數，整理續約、搬家和第一次申請要核對的文件。"><link rel="canonical" href="https://twtools.cc/blog/taiwan-rent-subsidy-2027/"><link rel="icon" href="/favicon.png" type="image/png"><!-- RSS auto-discovery (Phase 1 Round 1 Task E) --><link rel="alternate" type="application/rss+xml" title="TWTools · Blog" href="/blog/rss.xml"><!-- Preconnect to critical third-party origins --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://www.googletagmanager.com"><!-- 2026-10-10 字重減重 10→8：去 Serif 500（0 用）、Mono 500（1 用→400）；Sans 300 保留（首頁 hero .accent 與放鬆頁副標是刻意的細體，拿掉會變常規字重）。每個 Noto 字重的 CSS 約 127KB raw。 --><!-- 2026-10-11 評估過字型自架（@fontsource 可變字重放 public/fonts，commit 7ced834）後回退：這頁本來就要抓 44 片／2.7MB 切片，
+       自架沒少 bytes，卻把它搬到 twtools.cc 同一條連線，把 island 的 JS chunk 餓到 55 秒才載完（DCL 3.3s→51.9s）。
+       GitHub Pages 自架不划算；要再減只能減字重或改設計。紀錄見 CoWork/Charlie/2026-10-10/twtools-review/README.md。 --><!-- Google Fonts: Noto Sans TC (UI/body) + Noto Serif TC (Hero/h2/編輯感) + JetBrains Mono (eyebrow/編號/mono 標籤) --><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400&display=swap"></noscript><!-- Open Graph --><meta property="og:type" content="article"><meta property="og:url" content="https://twtools.cc/blog/taiwan-rent-subsidy-2027/"><meta property="og:title" content="2027 租金補貼舊戶續約要補件嗎？同址合租怎麼算戶數、合法房屋怎麼查 | TWTools"><meta property="og:description" content="116 年租金補貼元旦開放。符合條件的舊案由系統帶入，原址續約仍要補上新約。用一間三人合租的房子，試算同址最高核定戶數，整理續約、搬家和第一次申請要核對的文件。"><meta property="og:image" content="https://twtools.cc/blog-images/taiwan-rent-subsidy-2027-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="2027 租金補貼舊戶續約要補件嗎？同址合租怎麼算戶數、合法房屋怎麼查"><meta property="og:locale" content="zh_TW"><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="2027 租金補貼舊戶續約要補件嗎？同址合租怎麼算戶數、合法房屋怎麼查 | TWTools"><meta name="twitter:description" content="116 年租金補貼元旦開放。符合條件的舊案由系統帶入，原址續約仍要補上新約。用一間三人合租的房子，試算同址最高核定戶數，整理續約、搬家和第一次申請要核對的文件。"><meta name="twitter:image" content="https://twtools.cc/blog-images/taiwan-rent-subsidy-2027-cover.jpg"><!-- Site-wide Organization JSON-LD(GEO/E-E-A-T signal, brand=schema source) --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TWTools","alternateName":["打工牛馬的線上工具箱","TWTools.cc"],"url":"https://twtools.cc/","logo":{"@type":"ImageObject","url":"https://twtools.cc/logo-full.png","width":363,"height":100},"sameAs":["https://github.com/dvdmaru","https://dvdmaru.substack.com","https://aire.twtools.cc"]}</script><!-- Google Analytics (async, non-blocking) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-0WTK2LJFTY"></script><script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    // 內部流量標記（2026-10-10）：開任何頁加 ?internal=1 會把本瀏覽器記成內部（?internal=0 取消），
+    // 之後所有事件帶 traffic_type=internal；GA4 後台「內部流量」資料篩選器啟用後就會排除。
+    // 用途＝Charlie 自己的裝置 + 我們用真瀏覽器驗頁面時的流量，不再灌進使用數據。
+    var twInternal = false;
+    try {
+      var twQ = new URLSearchParams(location.search).get('internal');
+      if (twQ === '1') localStorage.setItem('tw_internal', '1');
+      else if (twQ === '0') localStorage.removeItem('tw_internal');
+      twInternal = localStorage.getItem('tw_internal') === '1';
+    } catch (e) {}
+    gtag('config', 'G-0WTK2LJFTY', twInternal ? { traffic_type: 'internal' } : {});
+    // 全站工具內互動事件（2026-09-27）：一個事件名 tool_action，三個參數 tool／action／label，
+    // GA4 後台把三者註冊成事件範圍自訂維度即可分組看。React island 走 src/lib/track.js，inline script 直接呼叫 window.twTrack。
+    // 只在「離散動作」呼叫（按鈕、切 tab、選單改變），不要綁在每次打字上。
+    window.twTrack = function (tool, action, label, extra) {
+      try {
+        if (typeof gtag !== 'function') return;
+        var t = tool || (location.pathname.split('/').filter(Boolean)[0] || 'home');
+        var p = { tool: t, action: String(action || ''), label: label == null ? '' : String(label).slice(0, 100) };
+        if (extra && typeof extra === 'object') for (var k in extra) if (p[k] === undefined) p[k] = extra[k];
+        gtag('event', 'tool_action', p);
+      } catch (e) {}
+    };
+  </script><!-- Light mode only: remove dark class if present --><script>
+    document.documentElement.classList.remove('dark');
+  </script><!-- Tailwind：2026-10-10 起改 build-time（tailwind.config.cjs＋src/styles/tailwind.css），不再載 cdn.tailwindcss.com；
+       theme（brand／warm／accent 色票、darkMode class、typography plugin）原樣搬到 tailwind.config.cjs。 --><!-- Base styles + Theme CSS variables --><style>
+    body {
+      font-family: 'Noto Sans TC', -apple-system, 'PingFang TC', system-ui, sans-serif;
+      font-feature-settings: "palt" 1;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { loading: lazy; }
+    html { scroll-behavior: smooth; }
+
+    /* Lottery number grid */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+      gap: 5px;
+    }
+    @media (min-width: 640px) {
+      .num-grid {
+        grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+        gap: 6px;
+      }
+    }
+
+    /* Light-only — CSS variables for Morandi Warm 莫蘭迪柔粉底 */
+    :root {
+      --tw-page-bg: #faefee;
+      --tw-text-primary: #201914;
+      --tw-text-secondary: #5a4845;
+      --tw-text-muted: #786866;
+      --tw-surface: #fffbfa;
+      --tw-surface-hover: #f2e4e3;
+      --tw-border: #e5d3d1;
+      --tw-brand-text: #935e5c;
+      --tw-brand-accent: #7e5400;
+      --tw-hero-color: #7c4241;
+    }
+
+    body {
+      background-color: var(--tw-page-bg);
+      color: var(--tw-text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+  </style><link rel="stylesheet" href="/_assets/BaseLayout.lBJRRmsJ.css">
+<style>.db-callout[data-astro-cid-lqth5lif]{display:flex;align-items:center;gap:12px;border:1.5px solid var(--tw-hero-color);background:var(--tw-surface);padding:12px 16px;margin:0 0 20px;text-decoration:none;color:inherit;transition:transform .15s ease}.db-callout[data-astro-cid-lqth5lif]:hover{transform:translateY(-1px)}.db-callout-icon[data-astro-cid-lqth5lif]{font-size:22px;flex-shrink:0}.db-callout-text[data-astro-cid-lqth5lif]{display:flex;flex-direction:column;gap:1px;min-width:0}.db-callout-text[data-astro-cid-lqth5lif] strong[data-astro-cid-lqth5lif]{font-size:15px}.db-callout-text[data-astro-cid-lqth5lif] span[data-astro-cid-lqth5lif]{font-size:12.5px;color:var(--tw-text-secondary);line-height:1.5}.db-callout-go[data-astro-cid-lqth5lif]{margin-left:auto;flex-shrink:0;font-size:12px;color:var(--tw-hero-color);border:1px solid var(--tw-hero-color);padding:5px 10px;white-space:nowrap}
+.sb-group-toggle{cursor:pointer;background:transparent;border:0}.sb-group-chev{display:inline-block;font-size:.9rem;line-height:1;transition:transform .15s ease}.sb-group-toggle[aria-expanded=true] .sb-group-chev{transform:rotate(90deg)}.sb-group-toggle:focus-visible{outline:2px solid var(--tw-brand-accent);outline-offset:-2px}@media(min-width:768px){html.sidebar-collapsed [data-sidebar-panel] [data-group-items][hidden]{display:block}}@media(prefers-reduced-motion:reduce){.sb-group-chev{transition:none}}
+</style></head> <body class="min-h-screen paper-noise">   <button id="sidebar-hamburger" class="fixed top-3 left-3 z-50 md:hidden p-2 rounded-lg" style="background:var(--tw-surface);color:var(--tw-text-primary)">☰</button>  <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 z-30 md:hidden hidden"></div>  <aside id="sidebar-panel" data-sidebar-panel class="fixed top-0 left-0 h-full w-56 z-40 flex flex-col border-r transition-transform -translate-x-full md:translate-x-0" style="background:var(--tw-page-bg);border-color:var(--tw-border)"> <!-- Logo --> <div data-sidebar-logo class="p-4 border-b flex items-center justify-between" style="border-color:var(--tw-border)"> <a href="/" class="flex items-center no-underline"> <img src="/logo-icon-128.png" width="128" height="128" alt="TWTools" class="w-7 h-7 rounded-lg"> <span data-sidebar-brand class="text-sm font-bold ml-1.5" style="color:var(--tw-brand-accent)">TWTools</span> </a> <button id="sidebar-close" class="md:hidden text-lg leading-none" style="color:var(--tw-text-muted)">✕</button> </div> <!-- 桌機收合鈕（手機由漢堡鈕負責，此鈕於 <768px 隱藏） --> <button type="button" data-sidebar-toggle aria-controls="sidebar-panel" aria-expanded="true" class="w-full items-center justify-center py-2 border-b text-xs" style="border-color:var(--tw-border);color:var(--tw-text-muted)"> <span class="chev inline-block leading-none">«</span> <span data-sidebar-label class="ml-1.5">收合側欄</span> </button> <!-- Nav items grouped by category --> <nav data-sidebar-nav class="flex-1 py-2 overflow-y-auto"> <div> <button type="button" data-sidebar-group data-group-toggle="disaster" data-current="true" aria-expanded="true" aria-controls="sb-group-disaster" class="sb-group-toggle w-full px-4 pt-4 pb-1 text-xs font-semibold tracking-wide flex items-center justify-between text-left" style="color:var(--tw-text-muted);opacity:0.7"> <span>防災即時</span> <span class="sb-group-chev" aria-hidden="true">›</span> </button> <div id="sb-group-disaster" data-group-items> <a href="/typhoon/" data-sidebar-item title="颱風停班停課" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🌀</span> <span data-sidebar-label>颱風停班停課</span> </a><a href="/rain/" data-sidebar-item title="即時雨量" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">☔</span> <span data-sidebar-label>即時雨量</span> </a><a href="/dashboard/" data-sidebar-item title="防災儀表板" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🛡️</span> <span data-sidebar-label>防災儀表板</span> </a><a href="/reservoir/" data-sidebar-item title="水庫即時水情" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">💧</span> <span data-sidebar-label>水庫即時水情</span> </a><a href="/dingfengbo/" data-sidebar-item title="定風波 風雨時間軸" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🌧️</span> <span data-sidebar-label>定風波 風雨時間軸</span> </a><a href="/alerts/" data-sidebar-item title="災害即時告警" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🚨</span> <span data-sidebar-label>災害即時告警</span> </a><a href="/dashboard/wall/" data-sidebar-item title="颱風直播牆" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📡</span> <span data-sidebar-label>颱風直播牆</span> </a> </div> </div><div> <button type="button" data-sidebar-group data-group-toggle="life" data-current="false" aria-expanded="false" aria-controls="sb-group-life" class="sb-group-toggle w-full px-4 pt-4 pb-1 text-xs font-semibold tracking-wide flex items-center justify-between text-left" style="color:var(--tw-text-muted);opacity:0.7"> <span>生活查詢</span> <span class="sb-group-chev" aria-hidden="true">›</span> </button> <div id="sb-group-life" data-group-items hidden> <a href="/address/" data-sidebar-item title="地址中譯英" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🌐</span> <span data-sidebar-label>地址中譯英</span> </a><a href="/drone/" data-sidebar-item title="無人機管制區查詢" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🛸</span> <span data-sidebar-label>無人機管制區查詢</span> </a><a href="/lottery/" data-sidebar-item title="台灣彩券" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🎰</span> <span data-sidebar-label>台灣彩券</span> </a><a href="/lunar/" data-sidebar-item title="農曆國曆" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🌙</span> <span data-sidebar-label>農曆國曆</span> </a><a href="/postal/" data-sidebar-item title="郵遞區號" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📮</span> <span data-sidebar-label>郵遞區號</span> </a><a href="/clock/" data-sidebar-item title="翻頁時鐘" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🕐</span> <span data-sidebar-label>翻頁時鐘</span> </a><a href="/solar-terms/" data-sidebar-item title="二十四節氣" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">☀️</span> <span data-sidebar-label>二十四節氣</span> </a><a href="/currency/" data-sidebar-item title="匯率換算" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">💱</span> <span data-sidebar-label>匯率換算</span> </a><a href="/codex-reset/" data-sidebar-item title="Codex 額度重置監看" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🔄</span> <span data-sidebar-label>Codex 額度重置監看</span> </a> </div> </div><div> <button type="button" data-sidebar-group data-group-toggle="docs" data-current="false" aria-expanded="false" aria-controls="sb-group-docs" class="sb-group-toggle w-full px-4 pt-4 pb-1 text-xs font-semibold tracking-wide flex items-center justify-between text-left" style="color:var(--tw-text-muted);opacity:0.7"> <span>文件與計算</span> <span class="sb-group-chev" aria-hidden="true">›</span> </button> <div id="sb-group-docs" data-group-items hidden> <a href="/proofread/" data-sidebar-item title="錯別字檢查" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">✍️</span> <span data-sidebar-label>錯別字檢查</span> </a><a href="/image/" data-sidebar-item title="圖片工具" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🖼️</span> <span data-sidebar-label>圖片工具</span> </a><a href="/pdf/" data-sidebar-item title="PDF 工具" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📄</span> <span data-sidebar-label>PDF 工具</span> </a><a href="/datecalc/" data-sidebar-item title="日期計算器" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📅</span> <span data-sidebar-label>日期計算器</span> </a><a href="/countdown/" data-sidebar-item title="倒數計時器" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">⏳</span> <span data-sidebar-label>倒數計時器</span> </a><a href="/unit/" data-sidebar-item title="單位換算" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📏</span> <span data-sidebar-label>單位換算</span> </a> </div> </div><div> <button type="button" data-sidebar-group data-group-toggle="learn" data-current="false" aria-expanded="false" aria-controls="sb-group-learn" class="sb-group-toggle w-full px-4 pt-4 pb-1 text-xs font-semibold tracking-wide flex items-center justify-between text-left" style="color:var(--tw-text-muted);opacity:0.7"> <span>學習與檢測</span> <span class="sb-group-chev" aria-hidden="true">›</span> </button> <div id="sb-group-learn" data-group-items hidden> <a href="/seo/" data-sidebar-item title="SEO/GEO/AEO" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📊</span> <span data-sidebar-label>SEO/GEO/AEO</span> </a><a href="/vocabulary/" data-sidebar-item title="英文單字片語" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🎓</span> <span data-sidebar-label>英文單字片語</span> </a> </div> </div><div> <button type="button" data-sidebar-group data-group-toggle="relax" data-current="false" aria-expanded="false" aria-controls="sb-group-relax" class="sb-group-toggle w-full px-4 pt-4 pb-1 text-xs font-semibold tracking-wide flex items-center justify-between text-left" style="color:var(--tw-text-muted);opacity:0.7"> <span>放鬆小站</span> <span class="sb-group-chev" aria-hidden="true">›</span> </button> <div id="sb-group-relax" data-group-items hidden> <a href="/where-today/" data-sidebar-item title="今天在哪裡？" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">📍</span> <span data-sidebar-label>今天在哪裡？</span> </a><a href="/bee/" data-sidebar-item title="小蜜蜂" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🐝</span> <span data-sidebar-label>小蜜蜂</span> </a><a href="/midnight/" data-sidebar-item title="深夜宵夜所" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🌙</span> <span data-sidebar-label>深夜宵夜所</span> </a><a href="/woodenfish/" data-sidebar-item title="電子木魚" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🪵</span> <span data-sidebar-label>電子木魚</span> </a><a href="/breathe/" data-sidebar-item title="一起喘口氣" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">😮‍💨</span> <span data-sidebar-label>一起喘口氣</span> </a><a href="/invaders/" data-sidebar-item title="太空侵略者" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">👾</span> <span data-sidebar-label>太空侵略者</span> </a><a href="/sand/" data-sidebar-item title="指尖流沙" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">⌛</span> <span data-sidebar-label>指尖流沙</span> </a><a href="/moyu/" data-sidebar-item title="摸魚螢幕" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🐟</span> <span data-sidebar-label>摸魚螢幕</span> </a><a href="/coin/" data-sidebar-item title="別糾結" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🪙</span> <span data-sidebar-label>別糾結</span> </a><a href="/crab/" data-sidebar-item title="打螃蟹" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🦀</span> <span data-sidebar-label>打螃蟹</span> </a> </div> </div><div> <button type="button" data-sidebar-group data-group-toggle="records" data-current="false" aria-expanded="false" aria-controls="sb-group-records" class="sb-group-toggle w-full px-4 pt-4 pb-1 text-xs font-semibold tracking-wide flex items-center justify-between text-left" style="color:var(--tw-text-muted);opacity:0.7"> <span>公共紀錄</span> <span class="sb-group-chev" aria-hidden="true">›</span> </button> <div id="sb-group-records" data-group-items hidden> <a href="/council/" data-sidebar-item title="議員任內紀錄" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🏛️</span> <span data-sidebar-label>議員任內紀錄</span> </a><a href="/elections/" data-sidebar-item title="選舉結果存檔" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline hover:opacity-80" style="color:var(--tw-text-muted)"> <span class="text-base">🗳️</span> <span data-sidebar-label>選舉結果存檔</span> </a> </div> </div><div> <div data-sidebar-group class="px-4 pt-4 pb-1 text-xs font-semibold tracking-wide" style="color:var(--tw-text-muted);opacity:0.7">更多</div> <div id="sb-group-more" data-group-items> <a href="/blog/" data-sidebar-item title="知識文章" class="w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors no-underline border-r-2" style="background:rgba(107,115,148,0.15);color:var(--tw-brand-accent);border-color:var(--tw-brand-accent)"> <span class="text-base">📝</span> <span data-sidebar-label>知識文章</span> </a> </div> </div>   </nav> <div data-sidebar-footer class="p-3 border-t text-xs text-center space-y-1" style="border-color:var(--tw-border);color:var(--tw-text-muted)"> <div class="flex justify-center gap-3"> <a href="/about/" class="transition-colors hover:opacity-80 no-underline" style="color:var(--tw-brand-accent)">關於</a> <a href="/privacy/" class="transition-colors hover:opacity-80 no-underline" style="color:var(--tw-brand-accent)">隱私權</a> <a href="/terms/" class="transition-colors hover:opacity-80 no-underline" style="color:var(--tw-brand-accent)">條款</a> </div>
+打工牛馬的線上工具箱 © 2026
+</div> </aside>  <main class="flex-1 md:ml-56 p-4 sm:p-6 lg:p-8 min-h-screen" style="background:var(--tw-page-bg)">   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"2027 租金補貼舊戶續約要補件嗎？同址合租怎麼算戶數、合法房屋怎麼查","description":"116 年租金補貼元旦開放。符合條件的舊案由系統帶入，原址續約仍要補上新約。用一間三人合租的房子，試算同址最高核定戶數，整理續約、搬家和第一次申請要核對的文件。","image":"https://twtools.cc/blog-images/taiwan-rent-subsidy-2027-cover.jpg","datePublished":"2027-01-01T00:00:00+08:00","dateModified":"2027-01-01T00:00:00+08:00","author":{"@type":"Organization","name":"TWTools 編輯部","url":"https://twtools.cc"},"publisher":{"@type":"Organization","name":"TWTools","url":"https://twtools.cc","logo":{"@type":"ImageObject","url":"https://twtools.cc/favicon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://twtools.cc/blog/taiwan-rent-subsidy-2027/"},"inLanguage":"zh-Hant-TW","keywords":"116年租金補貼, 舊戶續約, 租金補貼2坪, 合租戶數"}</script>   <nav class="max-w-5xl mx-auto px-2 md:px-6 pt-2 pb-4 no-print" aria-label="breadcrumb"> <ol class="flex items-center gap-2 text-sm flex-wrap m-0 p-0 list-none" style="color: var(--tw-text-muted);"> <li><a href="/" class="grow-underline">首頁</a></li> <li><svg aria-hidden="true"
+  class="w-3.5 h-3.5 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</li> <li><a href="/blog/" class="grow-underline">編輯室</a></li> <li><svg aria-hidden="true"
+  class="w-3.5 h-3.5 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</li> <li><span style="color: var(--tw-text-primary);">生活知識</span></li> </ol> </nav>  <section class="max-w-5xl mx-auto px-2 md:px-6 pb-6"> <div class="article-col"> <div class="flex items-center gap-3 mb-5 flex-wrap"> <span class="brand-dot"></span> <span class="eyebrow">生活知識</span> <span class="printrule hidden md:inline">|</span> <span class="eyebrow">7 分鐘</span> <span class="printrule hidden md:inline">|</span> <span class="updated-pill"><span class="pulse-dot"></span>UPDATED · 2027 / 01 / 01</span> </div> <h1 class="font-serif-tc font-black tracking-cn" style="font-size: clamp(30px, 4.6vw, 52px); line-height: 1.15; color: var(--tw-hero-color); letter-spacing: -0.015em; margin: 0;"> 2027 租金補貼舊戶續約要補件嗎？同址合租怎麼算戶數、合法房屋怎麼查 </h1> <p class="font-serif-tc" style="margin: 24px 0 0; font-size: clamp(16px, 1.8vw, 19px); line-height: 1.65; color: var(--tw-text-secondary); font-weight: 400;"> 116 年租金補貼元旦開放。符合條件的舊案由系統帶入，原址續約仍要補上新約。用一間三人合租的房子，試算同址最高核定戶數，整理續約、搬家和第一次申請要核對的文件。 </p> <div class="mt-8 pt-6 border-t flex items-center gap-x-6 gap-y-2 flex-wrap text-sm no-print" style="border-color: var(--tw-border); color: var(--tw-text-muted);"> <span class="inline-flex items-center gap-2"> <span class="w-7 h-7 rounded-full grid place-items-center" style="background: var(--tw-hero-color); color: #fffbfa; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 12px;">編</span> <span style="color: var(--tw-text-secondary);">TWTools 編輯部</span> </span> <span class="printrule">|</span> <time datetime="2027-01-01">2027 / 01 / 01</time> <span class="ml-auto inline-flex items-center gap-3">  <button type="button" id="print-link" class="grow-underline inline-flex items-center gap-1.5" style="background: none; border: none; cursor: pointer; color: inherit; padding: 0; font: inherit;"> <svg aria-hidden="true"
+  class="w-3.5 h-3.5 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+  <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+  <rect x="6" y="14" width="12" height="8" rx="1" />
+</svg>
+列印
+</button> </span> </div> </div> </section>  <figure class="max-w-5xl mx-auto px-2 md:px-6 mb-8 figure"> <div class="article-col"> <img src="/blog-images/taiwan-rent-subsidy-2027-cover.jpg" alt="2027 租金補貼舊戶續約要補件嗎？同址合租怎麼算戶數、合法房屋怎麼查" class="hero-cover" style="width: 100%; object-fit: cover; background: var(--tw-surface);" loading="eager" fetchpriority="high"> <figcaption><em>2027 租金補貼舊戶續約要補件嗎？同址合租怎麼算戶數、合法房屋怎麼查</em> <span class="src">— ILLUSTRATION · TWTOOLS EDITORIAL</span></figcaption> </div> </figure> <article class="max-w-5xl mx-auto px-2 md:px-6 mb-12"> <div class="article-frame"> <aside class="article-margin no-print"> <div class="margin-label">生活知識 · 2027</div> </aside> <div class="prose-cn"> <!-- TOC --> <details class="toc-block no-print" open> <summary> <div class="toc-head"> <svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" />
+</svg>
+ <span class="eyebrow">CONTENTS · 目次</span> <h3>本文 6 個段落</h3> </div> <svg aria-hidden="true"
+  class="w-4 h-4 toc-chev lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+ </summary> <div class="toc-list"> <ol> <li> <a href="#元旦先查案件再看手上是哪一份租約"> <span class="toc-num">§ 01</span> <span class="toc-title">元旦先查案件，再看手上是哪一份租約</span> </a> </li><li> <a href="#簽了新約三個月從哪一天算"> <span class="toc-num">§ 02</span> <span class="toc-title">簽了新約，三個月從哪一天算？</span> </a> </li><li> <a href="#新聞裡的每戶-2-坪合租時怎麼算"> <span class="toc-num">§ 03</span> <span class="toc-title">新聞裡的每戶 2 坪，合租時怎麼算？</span> </a> </li><li> <a href="#舊戶在原址續租何時要重新算"> <span class="toc-num">§ 04</span> <span class="toc-title">舊戶在原址續租，何時要重新算？</span> </a> </li><li> <a href="#怎麼向房東確認是合法房屋"> <span class="toc-num">§ 05</span> <span class="toc-title">怎麼向房東確認是合法房屋？</span> </a> </li><li> <a href="#第一次送件按完存檔還有一步"> <span class="toc-num">§ 06</span> <span class="toc-title">第一次送件，按完存檔還有一步</span> </a> </li> </ol> </div> </details>  <p>去年八月領過租金補貼，租約寫到十二月三十一日。房東說可以原價再租一年，兩人簽好新約，連鑰匙都沒換。元旦早上打開申請網站，看到舊案會自動帶入。新簽的那張紙，可以收進抽屜了嗎？</p>
+<p><strong>先把新租約上傳。</strong> <a href="https://www.moi.gov.tw/News_Content.aspx?n=4&#x26;s=344125">內政部的元旦受理說明</a>特別提醒，民國 115 年已領補貼、年底約滿、留在原處完成續約的租客，要主動上傳 116 年仍有效的租約，系統帶入的資料才能生效。地址沒變，舊租約上的最後一天卻已經過了。</p>
+<p>今年還多了一件值得在續約前問清楚的事。要是同一個門牌下有幾個房間，各自租給不同的人，其他房客也要申請，這個地址最多可以核定幾戶？</p>
+<h2 id="元旦先查案件再看手上是哪一份租約">元旦先查案件，再看手上是哪一份租約</h2>
+<p>116 年（2027 年）受理時間從 <strong>1 月 1 日上午 9 時到 12 月 31 日下午 5 時</strong>，均為台灣時間。<a href="https://has.nlma.gov.tw/house300e/">租金補貼申請專區</a>首頁有進度查詢、線上補件和申請入口。去年就送過資料的人，先選對年度，再決定要按哪個按鈕。</p>
+<div style="overflow-x:auto;margin:24px 0">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table style="margin:0"><thead><tr><th>你手上的資料</th><th>接下來怎麼做</th></tr></thead><tbody><tr><td>已確認是帶入的舊案，原租約跨到 116 年，還住在原址</td><td>查 116 年受理進度，核對租約迄日、留意補件通知，無須再提一件新申請</td></tr><tr><td>115 年已領，年底到期，在原址續約</td><td>上傳 116 年有效的新約。再查系統是否收到</td></tr><tr><td>舊約已結束，搬去別處租屋</td><td>備好新地址和新約，向承辦單位確認案件怎麼接續。跨縣市要說明原租屋縣市和新縣市</td></tr><tr><td>以前送過件，現在查不到帶入紀錄</td><td>找出申請日期、審查結果、核撥月份和租約期間，請租屋所在地政府查案</td></tr><tr><td>第一次申請</td><td>核對資格及房屋條件，備妥文件後走新戶申請</td></tr></tbody></table></div>
+<p>舉兩個可以直接對照<a href="https://www.nlma.gov.tw/ch/legislation/regsearch/7312">國土署受理公告</a>的例子。甲是 115 年核定戶，八月有核撥紀錄，已附上跨年的有效租約。乙在 115 年 9 月 1 日至 12 月 31 日間申請，審查合格，也已附上 116 年有效租約。兩人都符合公告列的舊戶情形，由系統帶入。</p>
+<p>如果你只記得年底帳戶曾經多一筆錢，先別拿那天當申請日。申請日、核撥紀錄和入帳日是不同資料。查案時可以直接問承辦人：「我這件有沒有帶到 116 年？你們手上那份租約到哪一天？」第一個答案決定是否要另提申請，第二個答案能幫你找出少了哪份文件。</p>
+<h2 id="簽了新約三個月從哪一天算">簽了新約，三個月從哪一天算？</h2>
+<p>依<a href="https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032189/ch02/type3/gov10/num5/Eg.htm">行政院公報刊登的 116 年受理公告</a>第四點，舊戶應在租賃契約消滅三個月內檢附符合規定、於 116 年仍有效的新租約。請把舊約何時結束記下來。手機何時收到提醒，或你哪一天想起來登入，都不會把公告上的起算點往後推。</p>
+<p>翻出新約，從第一頁對到簽名頁。出租人和承租人的姓名、承租人的身分證統一編號、租屋地址、租金和租期都要核對。若封面只有地址、最後一頁只有簽名，拍這兩頁就會漏掉中間寫租金和租期的條款。多頁文件怎麼合併、檔案超過限制怎麼壓縮，可看<a href="https://has.nlma.gov.tw/house300e/front/faq">申請專區常見問題</a>。</p>
+<p>搬家的人再多做一步。把舊約結束日、新約起租日排在一起，中間如果有一段時間沒有租房子，先把那段空檔從預算裡扣掉。公告說明，沒有租賃房屋的期間不予核撥，當月租屋天數不足整月則按該月日數比例計算。<a href="https://has.nlma.gov.tw/house300e/front/applyAInfo">跨縣市搬家另有程序</a>，別只把通訊地址改掉就當作辦完。</p>
+<h2 id="新聞裡的每戶-2-坪合租時怎麼算">新聞裡的每戶 2 坪，合租時怎麼算？</h2>
+<p>內政部新聞稿用「每戶租屋面積至少應達 2 坪」說明新制。幾個人分租同一個地址，要算那裡能核定幾戶，請翻到受理公告第二點（五）第 9 款，找出<strong>房屋稅籍總面積</strong>。這項計算使用平方公尺。</p>
+<p><strong>同一租賃地址最高核定戶數＝房屋稅籍總面積 ÷ 6.88 平方公尺，取整數，剩下不足一戶的部分捨去。</strong></p>
+<p>6.88 是公告寫進戶數公式的除數。別把它當成坪與平方公尺之間的換算值，也別將租屋廣告標的房間坪數直接代入。房東帶你看的那一間臥室，和稅籍資料裡這個地址的總面積，描述的範圍可能差很多。</p>
+<p>假設三名互不相干的房客分租同址，各自打算申請一戶，三件都適用上述戶數限制。看下面三種假設，差一點點面積就可能差一個名額。</p>
+<div style="overflow-x:auto;margin:24px 0">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table style="margin:0"><thead><tr><th>假設稅籍總面積</th><th>試算</th><th>最多核定</th></tr></thead><tbody><tr><td>20 平方公尺</td><td>容得下兩份 6.88，還剩 6.24</td><td>2 戶</td></tr><tr><td>20.64 平方公尺</td><td>6.88 乘 3，剛好整除</td><td>3 戶</td></tr><tr><td>27 平方公尺</td><td>算完三戶剩下 6.36，湊不到第四戶</td><td>3 戶</td></tr></tbody></table></div>
+<p>第一間房子即使隔了三間、各簽一份租約，照這個公式也只有兩戶的空間。第二間算得出三戶，只表示沒超過這一項上限。每一件仍要各自通過資格審查。</p>
+<p>還有一種情況很容易讓室友措手不及。如果數件的申請時間相同，合計又超過上限，依公告，地方主辦機關會書面通知各申請人，限期協議由部分人撤回。逾期沒談妥，同時申請的案件都會被駁回。收到通知時，先確認期限，把各自的通知拿出來對，別以為系統會自動替大家挑出其中兩件。</p>
+<h2 id="舊戶在原址續租何時要重新算">舊戶在原址續租，何時要重新算？</h2>
+<p>把同一棟房子裡兩位租客的租約攤開來看。假設兩人都是 115 年已核定、同址帶入 116 年的舊戶。一位原約到今年六月，另一位去年十二月底到期，今年一月起接續新約。</p>
+<p>前者在原租約期間內，適用公告的例外，暫時不受上述同址戶數限制。後者已經續訂租約，新約就得符合限制。前者如果五月先搬走，也要拿新地址重看。<strong>能沿用多久，跟原約還有多久、地址有沒有變，都有關係。</strong></p>
+<p>這個例外只處理戶數。至於房子能不能申請，一般新舊戶都要另外看房屋條件。</p>
+<h2 id="怎麼向房東確認是合法房屋">怎麼向房東確認是合法房屋？</h2>
+<p>從專區進入<a href="https://has.nlma.gov.tw/house300e/front/rental">房東（客）資格查詢</a>，選承租人，可以找到地籍圖資網路便民服務系統的入口。先把租約地址和房東提供的建物資料對起來，再核對下面三件事。</p>
+<ul>
+<li><strong>房屋稅籍</strong>。詢問房東這個地址有沒有房屋稅籍。若為合租，也請協助確認稅籍總面積。</li>
+<li><strong>合法建物文件</strong>。確認建物已完成保存登記，或取得建築物合法證明文件。只有繳房屋稅這項資訊，還少了這一層證明。</li>
+<li><strong>用途</strong>。看房屋稅單或稅捐單位證明是否有全部或部分按住家用稅率課徵，或看建物登記主要用途有沒有「住」、「農舍」、「套房」、「公寓」或「宿舍」。租約如果寫了用途，也要包括居住使用。</li>
+</ul>
+<p>上述是一般情形。公告對 115 年核定、同址帶入、具有法定經濟或社會弱勢身分且專案報經內政部同意的案件，另有房屋條件例外。若在 116 年補貼期間搬家，換去的房子仍須符合該項規定。</p>
+<h2 id="第一次送件按完存檔還有一步">第一次送件，按完存檔還有一步</h2>
+<p>新戶準備定期租約影本或電子契約，以及載有戶名、帳號的金融機構帳戶證明等文件。租約在申請日已起租，或從申請日起六十日內起租且起租日不超過計畫年度，才符合公告列的租期要求。還在看屋的話，可先對照<a href="/blog/first-time-renting-apartment-guide-2026/">第一次租屋的簽約檢查重點</a>。</p>
+<p>線上填完，回頭核對手機號碼和承租人資料。確認無誤後，<strong>存檔還要按送出</strong>，依專區常見問題，送出後 8 至 24 小時內會取得案件編號，收到後請留存。若選紙本，可掛號郵寄到租屋所在地的地方政府，或在行政機關上班日臨櫃辦理。申請資格、應附文件與個案審查，以當年度公告及受理機關認定為準。</p>   <!-- Reactions --> <div class="reactions no-print"> <div class="ask">這篇對你有幫助嗎？</div> <div class="react-buttons"> <button type="button" class="react-btn" data-react="useful"> <svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
+  <path d="M7 10v12" />
+</svg>
+ <span>覺得有用</span> <span class="count" data-react-count="useful">—</span> </button> <button type="button" class="react-btn" data-react="bookmark"> <svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+</svg>
+ <span>收藏</span> <span class="count" data-react-count="bookmark">—</span> </button> </div> <span class="meta">PUBLISHED · 2027 / 01 / 01</span> </div> <!-- Full CTA --> <div class="cta-full no-print"> <div class="cta-head"> <h4>把這篇帶走</h4> <span class="eyebrow">SAVE · SHARE · FEED</span> </div> <div class="cta-grid"> <a href="#" class="cta-cell" data-action="copy-link"> <div class="icon-box"><svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+</div> <div> <div class="label">複製連結 <span class="kbd">⌘ C</span></div> <div class="desc">把這篇 URL 存到 Notion、Pocket，或直接傳給朋友。</div> </div> </a> <a href="/blog/taiwan-rent-subsidy-2027/index.md" class="cta-cell" data-action="copy-md"> <div class="icon-box"><svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+</div> <div> <div class="label">複製 Markdown</div> <div class="desc">原始 .md 內容，餵 Gemini Notebook、ChatGPT 當研究素材。</div> </div> </a> <a href="https://notebook.google.com/?import=https%3A%2F%2Ftwtools.cc%2Fblog%2Ftaiwan-rent-subsidy-2027%2F" target="_blank" rel="noopener" class="cta-cell"> <div class="icon-box"><svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
+  <path d="M9 13a4.5 4.5 0 0 0 3-4" />
+  <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" />
+  <path d="M3.477 10.896a4 4 0 0 1 .585-.396" />
+  <path d="M6 18a4 4 0 0 1-1.967-.516" />
+  <path d="M12 13h4" />
+  <path d="M12 18h6a2 2 0 0 1 2 2v1" />
+  <path d="M12 8h8" />
+  <path d="M16 8V5a2 2 0 0 1 2-2" />
+  <circle cx="16" cy="13" r=".5" />
+  <circle cx="18" cy="3" r=".5" />
+  <circle cx="20" cy="21" r=".5" />
+  <circle cx="20" cy="8" r=".5" />
+</svg>
+</div> <div> <div class="label">送進 Gemini Notebook</div> <div class="desc">一鍵把本文加入你的 Gemini Notebook（原 NotebookLM）來源。</div> </div> </a> <a href="/blog/rss.xml" class="cta-cell"> <div class="icon-box"><svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 11a9 9 0 0 1 9 9" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <circle cx="5" cy="19" r="1" />
+</svg>
+</div> <div> <div class="label">訂閱 RSS</div> <div class="desc">每週一篇，更新就推到你的 Reader。</div> </div> </a> </div> </div> </div> <aside class="article-margin no-print"> <div class="margin-label">TWTOOLS / EDITORIAL</div> </aside> </div> </article>  <script data-blog-tool-click>
+    document.addEventListener('click', function (e) {
+      try {
+        var a = e.target && e.target.closest ? e.target.closest('article a[href]') : null;
+        if (!a) return;
+        var u = new URL(a.getAttribute('href'), location.href);
+        if (u.origin !== location.origin) return;
+        var seg = u.pathname.split('/').filter(Boolean)[0] || '';
+        if (!seg || seg === 'blog') return;
+        if (typeof window.twTrack === 'function') window.twTrack('blog', 'click', seg);
+      } catch (err) {}
+    }, { passive: true });
+  </script>  <section class="no-print"> <div class="adjacent"> <a href="/blog/ig-fb-comment-raffle/"> <div class="arrow-row"> <svg aria-hidden="true"
+  class="w-4 h-4 lucide"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+ <span class="eyebrow">PREV · 上一篇</span> </div> <div class="post-title">IG 抽獎、FB 抽獎怎麼抽？留言貼上就能抽，過程錄成影片公布</div> </a> <div style="background: var(--tw-page-bg);"></div> </div> </section> <div class="max-w-6xl mx-auto pb-2"> <div class="pt-5 mt-6 border-t flex flex-col md:flex-row md:items-baseline gap-x-6 gap-y-2" style="border-color: var(--tw-border);"> <span class="eyebrow shrink-0">姊妹站 · FAMILY</span> <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm" style="color: var(--tw-text-muted);"> <a href="https://aire.twtools.cc/" title="aire — AI Tool Atlas·AI 工具圖鑑" class="grow-underline whitespace-nowrap">aire — AI Tool Atlas·AI 工具圖鑑</a><a href="https://tree.twtools.cc/" title="樹洞21號 — 匿名 AI 心事平台" class="grow-underline whitespace-nowrap">樹洞21號 — 匿名 AI 心事平台</a><a href="https://foootball.twtools.cc/" title="@foootball — 2026 世界盃賽程" class="grow-underline whitespace-nowrap">@foootball — 2026 世界盃賽程</a><a href="https://baseball.twtools.cc/" title="@baseball — 中職 CPBL＋MLB 深度戰報" class="grow-underline whitespace-nowrap">@baseball — 中職 CPBL＋MLB 深度戰報</a><a href="https://basketball.twtools.cc/" title="籃球數據誌 — NBA・台灣職籃・HBL 戰績與數據" class="grow-underline whitespace-nowrap">籃球數據誌 — NBA・台灣職籃・HBL 戰績與數據</a><a href="https://racing.twtools.cc/" title="賽車數據誌 — F1 積分榜・台北時間賽曆・各站賽果" class="grow-underline whitespace-nowrap">賽車數據誌 — F1 積分榜・台北時間賽曆・各站賽果</a><a href="https://health.twtools.cc/" title="健檢數據誌 — 健檢報告上的數字，各機構判準並列" class="grow-underline whitespace-nowrap">健檢數據誌 — 健檢報告上的數字，各機構判準並列</a><a href="https://tender.twtools.cc/" title="標案雷達 — 網通設備標案查詢、押標金試算與規格預檢" class="grow-underline whitespace-nowrap">標案雷達 — 網通設備標案查詢、押標金試算與規格預檢</a><a href="https://geo.twtools.cc/" title="AI 能見度健檢 — 免費檢查網站 SEO 與 AI 搜尋能見度" class="grow-underline whitespace-nowrap">AI 能見度健檢 — 免費檢查網站 SEO 與 AI 搜尋能見度</a><a href="https://shhhh.cc/" title="Shhhh — 專業短網址管理平台" class="grow-underline whitespace-nowrap">Shhhh — 專業短網址管理平台</a><a href="https://dvdmaru.com/" title="dvdmaru — 把事實和敘事分開來看" class="grow-underline whitespace-nowrap">dvdmaru — 把事實和敘事分開來看</a> </div> </div> </div> </main>  <script type="module" src="/_assets/SidebarLayout.astro_astro_type_script_index_0_lang.qtscrtdu.js"></script> <script>
+    (function() {
+      var hamburger = document.getElementById('sidebar-hamburger');
+      var overlay = document.getElementById('sidebar-overlay');
+      var panel = document.getElementById('sidebar-panel');
+      var closeBtn = document.getElementById('sidebar-close');
+
+      // 手機開合。與 Sidebar.jsx（React 版）行為必須一致——2026-07-31 前兩者已漂移：
+      // React 版有 Escape 關閉與背景捲動鎖，本檔沒有，同一顆漢堡鈕兩種手感。
+      // 改任一邊時請同步另一邊（或更好：把行為再往下沉到共用層）。
+      function isOpen() {
+        return overlay && !overlay.classList.contains('hidden');
+      }
+      function openSidebar() {
+        panel.classList.remove('-translate-x-full');
+        panel.classList.add('translate-x-0');
+        overlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';   // 選單開著時鎖住背景捲動
+      }
+      function closeSidebar() {
+        panel.classList.remove('translate-x-0');
+        panel.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      if (hamburger) hamburger.addEventListener('click', openSidebar);
+      if (overlay) overlay.addEventListener('click', closeSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+
+      // Escape 關閉。只在開啟時作用,避免無謂地重設 body.overflow 干擾其他元件。
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) closeSidebar();
+      });
+
+      // ── 桌機收合 ──────────────────────────────────────────────
+      // 狀態的唯一真相是 <html> 的 class(BaseLayout boot script 已於繪製前套好),
+      // 這裡只負責切換與寫回偏好。手機不走這條(鈕在 <768px 由 CSS 隱藏)。
+      var toggle = document.querySelector('[data-sidebar-toggle]');
+      if (toggle) {
+        var root = document.documentElement;
+        var syncLabel = function () {
+          var collapsed = root.classList.contains('sidebar-collapsed');
+          toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+          toggle.setAttribute('aria-label', collapsed ? '展開側欄' : '收合側欄');
+        };
+        toggle.addEventListener('click', function () {
+          var collapsed = root.classList.toggle('sidebar-collapsed');
+          try { localStorage.setItem('tw-sidebar-collapsed', collapsed ? '1' : '0'); } catch (e) {}
+          syncLabel();
+        });
+        syncLabel();
+      }
+    })();
+  </script>  <!-- Affiliates.One / Adotone Ad Link 網站驗證碼（須 is:inline 才會原樣輸出，勿移除 is:inline） --> <script>var ConverlyCustomData = {channelId: null};</script> <script async defer src="https://cdn.adotone.com/production/adlinks/676dd203e573377526b0bfa14fb812f5265fb0db262acf5759eaf3acb67f8e66.js"></script> </body> </html> <script>
+  (function () {
+    // Print
+    var printBtn = document.getElementById('print-link');
+    if (printBtn) {
+      printBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.print();
+      });
+    }
+
+    // TOC smooth scroll
+    document.querySelectorAll('details.toc-block .toc-list a').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var target = document.querySelector(a.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        var y = target.getBoundingClientRect().top + window.scrollY - 24;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+        if (history.replaceState) history.replaceState(null, '', a.getAttribute('href'));
+      });
+    });
+
+    // Mobile TOC collapse by default
+    if (window.matchMedia('(max-width: 768px)').matches) {
+      var toc = document.querySelector('details.toc-block');
+      if (toc) toc.removeAttribute('open');
+    }
+
+    // Reactions — localStorage-backed toggle (per-slug)
+    var slug = location.pathname.replace(/\/+$/, '').split('/').pop() || 'post';
+    var STORAGE_KEY = 'twtools.reactions.' + slug;
+    var BASE = { useful: 0, bookmark: 0 };
+    function readState() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return { useful: false, bookmark: false };
+    }
+    function writeState(state) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+    function renderCount(key, state) {
+      var el = document.querySelector('[data-react-count="' + key + '"]');
+      if (!el) return;
+      el.textContent = String(BASE[key] + (state[key] ? 1 : 0));
+    }
+    function renderActive(key, state) {
+      var btn = document.querySelector('[data-react="' + key + '"]');
+      if (!btn) return;
+      btn.classList.toggle('is-active', !!state[key]);
+    }
+    var state = readState();
+    Object.keys(BASE).forEach(function (k) { renderCount(k, state); renderActive(k, state); });
+    document.querySelectorAll('[data-react]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-react');
+        state[key] = !state[key];
+        writeState(state);
+        renderCount(key, state);
+        renderActive(key, state);
+      });
+    });
+
+    // CTA: copy link
+    var copyLink = document.querySelector('[data-action="copy-link"]');
+    if (copyLink) {
+      copyLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(location.href).then(function () {
+            var label = copyLink.querySelector('.label');
+            if (!label) return;
+            var orig = label.innerHTML;
+            label.textContent = '已複製 ✓';
+            setTimeout(function () { label.innerHTML = orig; }, 1400);
+          });
+        }
+      });
+    }
+  })();
+</script>
